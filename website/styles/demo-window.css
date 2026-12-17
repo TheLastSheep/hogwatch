@@ -1,0 +1,328 @@
+@layer site {
+  .demo-shell {
+    margin-top: clamp(28px, 4vw, 44px);
+  }
+
+  .demo-style-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .style-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .style-pill {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--stroke);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+  .style-pill:hover { color: var(--ink); border-color: var(--stroke-2); }
+  .style-pill[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: transparent;
+    font-weight: 600;
+  }
+
+  /* Interactive macOS Window Replica */
+  .kd-window {
+    background: var(--dw-bg);
+    color: var(--dw-ink);
+    border: var(--dw-bw) solid var(--dw-border);
+    border-radius: max(var(--dw-radius), 10px);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    font-size: 12px;
+  }
+
+  .kd-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--dw-divider);
+  }
+
+  .mac-lights {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .mac-light {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .mac-light.red { background: #ff5f57; }
+  .mac-light.yellow { background: #febc2e; }
+  .mac-light.green { background: #28c840; }
+
+  .kd-brand-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-inline-start: 10px;
+    font-weight: 620;
+    font-size: 12.5px;
+  }
+  .kd-brand-mini img {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+  }
+
+  .kd-search {
+    flex: 0 1 320px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border-radius: var(--dw-radius);
+    border: var(--dw-bw) solid var(--dw-border);
+    background: var(--dw-elevated);
+  }
+  .kd-search input {
+    width: 100%;
+    outline: none;
+    font-size: 11.5px;
+    color: var(--dw-ink);
+  }
+  .kd-keycap {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: var(--dw-badge-radius);
+    border: 1px solid var(--dw-border);
+    color: var(--dw-ink-3);
+  }
+
+  .kd-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    height: 36px;
+    border-bottom: 1px solid var(--dw-divider);
+    gap: 8px;
+  }
+  .kd-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .kd-tab {
+    position: relative;
+    padding: 7px 11px;
+    font-size: 12px;
+    color: var(--dw-ink-2);
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .kd-tab[aria-selected="true"] {
+    color: var(--dw-ink);
+    font-weight: 600;
+  }
+  .kd-tab[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 0;
+    height: 2px;
+    background: var(--dw-accent);
+  }
+
+  /* 5-Card Live Overview Strip */
+  .kd-overview {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px 14px;
+  }
+  .kd-stat-card {
+    position: relative;
+    background: var(--dw-card);
+    border: var(--dw-bw) solid var(--dw-border);
+    border-radius: var(--dw-radius);
+    box-shadow: var(--dw-card-shadow);
+    padding: 9px 10px 8px;
+    min-height: 92px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .kd-stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.5px;
+    color: var(--dw-ink-2);
+  }
+  .kd-stat-title { display: inline-flex; align-items: center; gap: 5px; font-weight: 550; }
+  .kd-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+  .kd-stat-val {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.15;
+    margin-top: 4px;
+  }
+  .kd-stat-sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--dw-ink-3);
+  }
+  .kd-spark {
+    display: block;
+    width: 100%;
+    height: 28px;
+    margin-top: 6px;
+    pointer-events: none;
+  }
+
+  /* Main Split Body */
+  .kd-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 10px;
+    padding: 0 14px 12px;
+  }
+  .kd-panel {
+    min-width: 0;
+    background: var(--dw-card);
+    border: var(--dw-bw) solid var(--dw-border);
+    border-radius: var(--dw-radius);
+    box-shadow: var(--dw-card-shadow);
+    overflow: hidden;
+  }
+
+  .kd-table-head, .kd-table-row {
+    display: grid;
+    grid-template-columns: 1.8fr 62px 70px 84px 74px 66px;
+    align-items: center;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+  .kd-table-head {
+    border-bottom: 1px solid var(--dw-divider);
+    color: var(--dw-ink-3);
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+  .kd-table-head button {
+    text-align: end;
+    cursor: pointer;
+  }
+  .kd-table-head button:first-child { text-align: start; }
+  .kd-table-head button.is-sorted { color: var(--dw-accent); }
+  .kd-table-row {
+    border-bottom: 1px solid var(--dw-divider);
+    font-size: 11.5px;
+  }
+  .kd-table-row:last-child { border-bottom: 0; }
+  .kd-proc-name {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .kd-proc-pill {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    padding: 1px 5px;
+    border-radius: var(--dw-badge-radius);
+    background: var(--dw-elevated);
+    border: 1px solid var(--dw-border);
+    color: var(--dw-ink-2);
+  }
+  .kd-num {
+    font-family: var(--mono);
+    text-align: end;
+    padding: 2px 5px;
+    border-radius: var(--dw-badge-radius);
+  }
+
+  /* Specs Inspector & Performance / History Subviews */
+  .kd-specs {
+    padding: 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .kd-spec-card {
+    background: var(--dw-elevated);
+    border: 1px solid var(--dw-divider);
+    border-radius: var(--dw-radius);
+    padding: 8px 10px;
+  }
+  .kd-spec-label { font-size: 10px; color: var(--dw-ink-3); margin-bottom: 2px; }
+  .kd-spec-val { font-size: 11.5px; font-weight: 560; }
+
+  .kd-core-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+    padding: 12px;
+  }
+  .kd-core-tile {
+    background: var(--dw-elevated);
+    border: 1px solid var(--dw-border);
+    border-radius: var(--dw-radius);
+    padding: 7px;
+  }
+  .kd-core-bar {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--dw-divider);
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  .kd-core-bar > span { display: block; height: 100%; }
+
+  .kd-statusbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border-top: 1px solid var(--dw-divider);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--dw-ink-3);
+  }
+
+  @media (max-width: 980px) {
+    .kd-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kd-body { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .kd-search { display: none; }
+    .kd-nav .kd-proc-pill { display: none; }
+    .kd-tabs { overflow-x: auto; max-width: 100%; }
+    .kd-tab { padding: 7px 9px; }
+    .kd-table-head, .kd-table-row { grid-template-columns: minmax(0, 1.45fr) 48px 58px 70px; }
+    .kd-table-head > :nth-child(5), .kd-table-head > :nth-child(6),
+    .kd-table-row > :nth-child(5), .kd-table-row > :nth-child(6) { display: none; }
+    .kd-core-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+}

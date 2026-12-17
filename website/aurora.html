@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-stage-mood="auroraGlass">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var savedScheme = localStorage.getItem("color-scheme");
+      if (savedScheme === "dark" || savedScheme === "light") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch (_) {}
+  </script>
+  <title>HogWatch · 空间极光版 · 原生 macOS 系统监控工作台</title>
+  <meta name="description" content="HogWatch 空间极光视觉版：WebGL2 流体极光与 visionOS 空间玻璃工作台，实时展现 Apple Silicon 性能曲线、7 套主题与本地只读 AI MCP 服务。">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/sections.css">
+  <link rel="stylesheet" href="styles/demo-window.css">
+  <link rel="stylesheet" href="styles/aurora-theme.css">
+</head>
+<body class="theme-aurora">
+  <canvas id="auroraCanvas" class="aurora-backdrop" aria-hidden="true"></canvas>
+  <a class="skip" href="#main" data-i18n="skip">跳到主要内容</a>
+
+  <header class="site-header aurora-header">
+    <div class="site-wrap header-inner">
+      <a class="brand" href="#top">
+        <img class="brand-icon" src="assets/app-icon.png" alt="HogWatch" width="26" height="26" fetchpriority="high">
+        <span>HogWatch</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features" data-i18n="nav.features">原生能力</a>
+        <a href="#themes" data-i18n="nav.themes">7 套主题</a>
+        <a href="#mcp" data-i18n="nav.mcp">AI 接入</a>
+        <a href="#pricing" data-i18n="nav.pricing">开源与版本</a>
+        <a href="#faq" data-i18n="nav.faq">常见问题</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="variant-switch" role="navigation" aria-label="Visual Edition">
+          <a class="variant-link" href="index.html" data-i18n="variant.silicon">芯片脉搏 · A</a>
+          <a class="variant-link is-active" href="aurora.html" data-i18n="variant.aurora" aria-current="page">空间极光 · C</a>
+        </div>
+        <button id="langToggleBtn" type="button" class="btn is-small">EN</button>
+        <button id="themeToggleBtn" type="button" class="btn is-small is-icon" aria-label="Toggle color theme"></button>
+        <a class="btn is-primary is-small" href="#pricing" data-i18n="nav.download">下载 DMG</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="site-wrap">
+        <div class="hero-copy">
+          <h1 data-i18n="hero.title">更快、更通透、懂 Apple Silicon 的 macOS 任务管理器</h1>
+          <p class="hero-sub" data-i18n="hero.sub">直接调用 Darwin / Mach 与 IOKit 原生接口，实时绘制 P/E 核曲线与进程热力图；内置 30 天 SQLite 历史回溯、文件占用定位、7 套视觉主题与本地只读 AI MCP 服务。</p>
+          <div class="hero-cta">
+            <a class="btn is-primary" href="#pricing" data-i18n="hero.ctaPrimary">下载已公证版（Apple Silicon）</a>
+            <a class="btn" href="#pricing" data-i18n="hero.ctaSecondary">源码自编译（AGPL-3.0）</a>
+          </div>
+          <p class="hero-meta" data-i18n="hero.meta">macOS 14 Sonoma 及以上 · M1–M5 &amp; Intel · 零云端上报</p>
+        </div>
+
+        <div class="demo-shell">
+          <div class="demo-style-bar">
+            <span style="font-size:0.82rem;color:var(--ink-2)" data-i18n="demo.styleLabel">交互体验 7 套界面风格：</span>
+            <div class="style-pills" role="group" aria-label="Demo UI Theme Styles">
+              <button type="button" class="style-pill" data-set-style="obsidianDeck" aria-pressed="false">曜石</button>
+              <button type="button" class="style-pill" data-set-style="appleVibrancy" aria-pressed="false">Apple 通透</button>
+              <button type="button" class="style-pill" data-set-style="auroraGlass" aria-pressed="true">极光玻璃</button>
+              <button type="button" class="style-pill" data-set-style="carbonPrecision" aria-pressed="false">Carbon</button>
+              <button type="button" class="style-pill" data-set-style="materialTonal" aria-pressed="false">Material You</button>
+              <button type="button" class="style-pill" data-set-style="swissEditorial" aria-pressed="false">瑞士极简</button>
+              <button type="button" class="style-pill" data-set-style="neoBrutal" aria-pressed="false">新粗野</button>
+            </div>
+          </div>
+
+          <div class="spatial-stage" data-tilt>
+            <div class="spatial-bezel">
+              <div class="spatial-glass-shell">
+                <div id="kdDemoWindow" class="kd-window" data-demo-style="auroraGlass">
+                  <div class="kd-titlebar">
+                    <div style="display:flex;align-items:center">
+                      <span class="mac-lights" aria-hidden="true">
+                        <span class="mac-light red"></span>
+                        <span class="mac-light yellow"></span>
+                        <span class="mac-light green"></span>
+                      </span>
+                      <span class="kd-brand-mini">
+                        <img src="assets/favicon.png" alt="" width="18" height="18">
+                        <span>HogWatch</span>
+                      </span>
+                    </div>
+
+                    <label class="kd-search">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--dw-ink-3);flex-shrink:0" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                      <input id="demoSearchInput" type="search" data-i18n-placeholder="demo.searchPlaceholder" placeholder="搜索进程、PID 或端口...">
+                      <span class="kd-keycap">⌘F</span>
+                    </label>
+
+                    <button id="demoPauseBtn" type="button" class="btn is-small" style="height:26px;font-size:11px" data-i18n="demo.pause">暂停采样</button>
+                  </div>
+
+                  <div class="kd-nav">
+                    <div class="kd-tabs" role="tablist">
+                      <button type="button" class="kd-tab" role="tab" data-demo-tab="processes" aria-selected="true" data-i18n="demo.tab.processes">进程</button>
+                      <button type="button" class="kd-tab" role="tab" data-demo-tab="performance" aria-selected="false" data-i18n="demo.tab.performance">性能</button>
+                      <button type="button" class="kd-tab" role="tab" data-demo-tab="connections" aria-selected="false" data-i18n="demo.tab.connections">连接</button>
+                      <button type="button" class="kd-tab" role="tab" data-demo-tab="history" aria-selected="false" data-i18n="demo.tab.history">历史</button>
+                    </div>
+                    <span class="kd-proc-pill figures">Apple M5 · 4P + 6E</span>
+                  </div>
+
+                  <div class="kd-overview figures">
+                    <div class="kd-stat-card">
+                      <div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-accent)"></span>CPU</span><span>100%</span></div>
+                      <div id="statCpuVal" class="kd-stat-val">41%</div>
+                      <div id="statCpuSub" class="kd-stat-sub">3.42 GHz · 28 W</div>
+                      <canvas id="sparkCpu" class="kd-spark" aria-hidden="true"></canvas>
+                    </div>
+                    <div class="kd-stat-card">
+                      <div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-mem)"></span>Memory</span><span>32 GiB</span></div>
+                      <div id="statMemVal" class="kd-stat-val">22.1 GiB</div>
+                      <div id="statMemSub" class="kd-stat-sub">69% · 32.0 GiB</div>
+                      <canvas id="sparkMem" class="kd-spark" aria-hidden="true"></canvas>
+                    </div>
+                    <div class="kd-stat-card">
+                      <div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-disk)"></span>Disk</span><span>100 MiB/s</span></div>
+                      <div id="statDiskVal" class="kd-stat-val">18.4 MiB/s</div>
+                      <div id="statDiskSub" class="kd-stat-sub">NVMe · 7% active</div>
+                      <canvas id="sparkDisk" class="kd-spark" aria-hidden="true"></canvas>
+                    </div>
+                    <div class="kd-stat-card">
+                      <div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-net)"></span>Network</span><span>50 MiB/s</span></div>
+                      <div id="statNetVal" class="kd-stat-val">14.2 MiB/s</div>
+                      <div id="statNetSub" class="kd-stat-sub">Rx 9.9 · Tx 4.3</div>
+                      <canvas id="sparkNet" class="kd-spark" aria-hidden="true"></canvas>
+                    </div>
+                    <div class="kd-stat-card">
+                      <div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-gpu)"></span>GPU</span><span>100%</span></div>
+                      <div id="statGpuVal" class="kd-stat-val">24%</div>
+                      <div id="statGpuSub" class="kd-stat-sub">Apple M5 10C · 50 °C</div>
+                      <canvas id="sparkGpu" class="kd-spark" aria-hidden="true"></canvas>
+                    </div>
+                  </div>
+
+                  <div class="kd-body">
+                    <div id="kdDemoContent" class="kd-panel"></div>
+
+                    <aside class="kd-panel kd-specs" aria-label="Host Specifications">
+                      <strong style="font-size:12px">本机配置 / Mac</strong>
+                      <div class="kd-spec-card">
+                        <div class="kd-spec-label">处理器 / Chip</div>
+                        <div class="kd-spec-val">Apple M5 · 10 核 (4P + 6E) · arm64</div>
+                      </div>
+                      <div class="kd-spec-card">
+                        <div class="kd-spec-label">统一内存 / Memory</div>
+                        <div class="kd-spec-val">32.0 GiB LPDDR5 · macOS 27.0</div>
+                      </div>
+                      <div class="kd-spec-card">
+                        <div class="kd-spec-label">存储 / NVMe SSD</div>
+                        <div class="kd-spec-val">APPLE SSD AP1024Z · 1 TB · TRIM</div>
+                      </div>
+                      <div class="kd-spec-card">
+                        <div class="kd-spec-label">图形处理器 / GPU</div>
+                        <div class="kd-spec-val">Apple M5 · 10 Core AGXMetal</div>
+                      </div>
+                    </aside>
+                  </div>
+
+                  <div class="kd-statusbar">
+                    <span>v0.1.0 · Threads 5,777 · Open FDs 11,649 · Swap 18.4 GiB</span>
+                    <span>1.0s Live · Local Only</span>
+                  </div>
+                </div>
+                <div class="stage-glare" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section spatial-unfold">
+      <div class="site-wrap">
+        <div class="section-head">
+          <h2 data-i18n="pillars.title">从采集到绘制，全链路 macOS 原生</h2>
+          <p class="section-desc" data-i18n="pillars.desc">告别 Electron 内存膨胀与 Activity Monitor 的 60 秒失忆，把整台 Mac 的真实算力脉搏放回桌面。</p>
+        </div>
+
+        <div class="pillar-grid">
+          <article class="card pillar-card" data-spotlight>
+            <div class="pillar-stat figures">4P + 6E</div>
+            <h3 data-i18n="p1.title">Apple Silicon 全拓扑</h3>
+            <p data-i18n="p1.desc">精确区分性能核（P-Core）与能效核（E-Core）负载，实时读取 IOHID 芯片温度、封装功耗与 AGX GPU 利用率。</p>
+          </article>
+          <article class="card pillar-card" data-spotlight>
+            <div class="pillar-stat figures">30 Days</div>
+            <h3 data-i18n="p2.title">30 天本地历史引擎</h3>
+            <p data-i18n="p2.desc">SQLite WAL 每 5 秒聚合写入，不占后台算力。点击历史曲线任意时刻，立即回看当时是谁吃满了 CPU 或内存。</p>
+          </article>
+          <article class="card pillar-card" data-spotlight>
+            <div class="pillar-stat figures">15 MiB</div>
+            <h3 data-i18n="p3.title">高效诊断工具链</h3>
+            <p data-i18n="p3.desc">文件无法删除？拖入窗口 1 秒定位占用句柄；TCP/UDP 端口一键筛选；支持 launchd 服务与能效模式规则。</p>
+          </article>
+          <article class="card pillar-card" data-spotlight>
+            <div class="pillar-stat figures">7 Styles</div>
+            <h3 data-i18n="p4.title">7 套设计语言随心切换</h3>
+            <p data-i18n="p4.desc">曜石、Apple 原生通透、极光玻璃、Carbon 工业、Material You、瑞士极简、新粗野主义，全面支持深浅色。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="themes" class="section spatial-unfold">
+      <div class="site-wrap">
+        <div class="section-head">
+          <h2 data-i18n="themes.title">实机渲染 · 7 套 UI 主题风格一览</h2>
+          <p class="section-desc" data-i18n="themes.desc">以下均为 HogWatch 在 macOS 实机（Apple M5）直接导出的 1440×900 真实运行截图，点击切换对比材质、圆角与配色。</p>
+        </div>
+
+        <div class="gallery-tabs" role="tablist">
+          <button type="button" class="gallery-tab" role="tab" data-gallery-id="obsidian" aria-selected="true">曜石控制台</button>
+          <button type="button" class="gallery-tab" role="tab" data-gallery-id="apple" aria-selected="false">Apple 原生通透</button>
+          <button type="button" class="gallery-tab" role="tab" data-gallery-id="aurora" aria-selected="false">极光玻璃态</button>
+          <button type="button" class="gallery-tab" role="tab" data-gallery-id="carbon" aria-selected="false">碳素工业网格</button>
+          <button type="button" class="gallery-tab" role="tab" data-gallery-id="material" aria-selected="false">质感莫兰迪</button>
+          <button type="button" class="gallery-tab" role="tab" data-gallery-id="swiss" aria-selected="false">瑞士极简网格</button>
+          <button type="button" class="gallery-tab" role="tab" data-gallery-id="neobrutal" aria-selected="false">新粗野主义</button>
+          <button type="button" class="gallery-tab" role="tab" data-gallery-id="gallery" aria-selected="false">设置画廊</button>
+        </div>
+
+        <div id="galleryStage" class="gallery-stage">
+          <img id="galleryImg" src="assets/screens/processes-dark.png" alt="HogWatch macOS screenshot" width="1280" height="800" loading="lazy">
+          <div class="gallery-caption">
+            <span id="galleryCaption">曜石控制台 · 深空高对比度精密进程视图</span>
+            <span class="figures">1440 × 900 · Native SwiftUI Capture</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section spatial-unfold">
+      <div class="site-wrap">
+        <div class="section-head">
+          <h2 data-i18n="bento.title">文件占用、端口连接与后台守护，一屏解决</h2>
+          <p class="section-desc" data-i18n="bento.desc">不再为了一个无法卸载的磁盘或占用的 8080 端口打开三个终端窗口。</p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="card drop-sim" data-spotlight>
+            <h3 style="font-weight:620;font-size:1.05rem" data-i18n="locker.title">拖入或点击文件，立即查出谁在占用</h3>
+            <div id="dropSimZone" class="drop-zone">
+              <div style="font-size:0.86rem;color:var(--ink-2)" data-i18n="locker.hint">支持任意文件或目录，底层直连 libproc PROC_PIDFDVNODEPATHINFO 与 lsof</div>
+              <div class="sample-files">
+                <button type="button" class="file-chip is-active" data-sample-file="Q4-Design.fig">Q4-Design.fig</button>
+                <button type="button" class="file-chip" data-sample-file="Release-Build.dmg">Release-Build.dmg</button>
+                <button type="button" class="file-chip" data-sample-file="docker-data.img">docker-data.img</button>
+              </div>
+            </div>
+            <div id="lockerResults" class="locker-list"></div>
+          </div>
+
+          <div class="mini-stack">
+            <article class="card" data-spotlight>
+              <h3 style="font-weight:620;margin-bottom:6px" data-i18n="feat.trayTitle">5 款菜单栏托盘与桌面 HUD</h3>
+              <p style="font-size:0.88rem;color:var(--ink-2)" data-i18n="feat.trayDesc">包含实时柱状走势、双环仪表、数字百分比与 CPU 速率驱动奔跑小猫，可常驻悬浮透明 HUD。</p>
+            </article>
+            <article class="card" data-spotlight>
+              <h3 style="font-weight:620;margin-bottom:6px" data-i18n="feat.svcTitle">launchd 服务与启动项治理</h3>
+              <p style="font-size:0.88rem;color:var(--ink-2)" data-i18n="feat.svcDesc">统一管理用户/全局 LaunchAgents、系统守护进程、登录项与 Crontab，自动标出失效二进制路径。</p>
+            </article>
+            <article class="card" data-spotlight>
+              <h3 style="font-weight:620;margin-bottom:6px" data-i18n="feat.ruleTitle">进程自动化规则与能效核调度</h3>
+              <p style="font-size:0.88rem;color:var(--ink-2)" data-i18n="feat.ruleDesc">为编译工具或后台同步进程配置规则，启动时自动调整 Nice 优先级或切入能效核心（PRIO_DARWIN_BG）。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mcp" class="section spatial-unfold">
+      <div class="site-wrap">
+        <div class="section-head">
+          <h2 data-i18n="mcp.title">让 Claude / Cursor / Codex 直接读懂你的 Mac 状态</h2>
+          <p class="section-desc" data-i18n="mcp.desc">内置 --mcp 只读服务，默认严格关闭。开启后通过权限 0600 的本机 Unix Socket 响应查询，隐私字段全量脱敏。</p>
+        </div>
+
+        <div class="mcp-grid">
+          <div>
+            <div class="mcp-prompts">
+              <button type="button" class="prompt-btn is-active" data-mcp-prompt="0">“我电脑 15:08 突然发烫掉帧，刚才发生了什么？”</button>
+              <button type="button" class="prompt-btn" data-mcp-prompt="1">“当前谁把统一内存吃到了 86%？给我优化建议。”</button>
+              <button type="button" class="prompt-btn" data-mcp-prompt="2">“检查一下有哪些无效启动项或异常后台服务。”</button>
+            </div>
+            <p style="font-size:0.86rem;color:var(--ink-2);line-height:1.6" data-i18n="mcp.privacy">安全边界：绝不向 AI 暴露命令行参数、系统用户名、真实 IP/MAC、硬件序列号与打开文件列表，主目录自动脱敏为 ~。</p>
+          </div>
+
+          <div class="mcp-terminal">
+            <span id="mcpToolOut" class="mcp-tool-tag">tools/call -&gt; history_anomalies</span>
+            <pre id="mcpAnswerOut" class="mcp-answer"></pre>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <span style="font-size:0.75rem;color:#94a3b8">MCP Client Config (~/.claude.json / Cursor)</span>
+              <button type="button" class="btn is-small" data-copy-target="mcpConfigCode" style="height:26px;font-size:11px;color:#f1f5f9;border-color:rgba(255,255,255,0.2)" data-i18n="mcp.copyConfig">复制 MCP 配置</button>
+            </div>
+            <pre id="mcpConfigCode" class="code-box">{
+  "mcpServers": {
+    "hogwatch": {
+      "command": "/Applications/HogWatch.app/Contents/MacOS/HogWatch",
+      "args": ["--mcp"]
+    }
+  }
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section spatial-unfold">
+      <div class="site-wrap">
+        <div class="section-head">
+          <h2 data-i18n="pricing.title">透明开源内核 · 零套路买断发行</h2>
+          <p class="section-desc" data-i18n="pricing.desc">源码遵循 GNU AGPL-3.0 协议完全公开，欢迎自由编译与审计；若你不想折腾 Xcode 签名与手动更新，可选择官方已公证发行版。</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="card price-card" data-spotlight>
+            <span class="price-badge" data-i18n="tier1.badge">AGPL-3.0 开源</span>
+            <h3 style="font-size:1.12rem;font-weight:640" data-i18n="tier1.name">源码自编译版</h3>
+            <div>
+              <div class="price-amount figures" data-i18n="tier1.price">¥0</div>
+              <div class="price-sub" data-i18n="tier1.sub">永久免费 · GitHub 源码直出</div>
+            </div>
+            <div class="price-list">
+              <span data-i18n="tier1.f1">• 完整 SwiftPM 源码开放可审计</span>
+              <span data-i18n="tier1.f2">• 含全部 7 套主题与 9 大核心页面</span>
+              <span data-i18n="tier1.f3">• 需自行准备 Xcode 工具链编译打包</span>
+            </div>
+            <a class="btn" href="#build-cli" data-i18n="tier1.cta">查看构建命令</a>
+          </article>
+
+          <article class="card price-card is-featured" data-spotlight>
+            <span class="price-badge" data-i18n="tier2.badge">最受欢迎 · 早鸟买断</span>
+            <h3 style="font-size:1.12rem;font-weight:640" data-i18n="tier2.name">官方公证个人版</h3>
+            <div>
+              <div class="price-amount figures" data-i18n="tier2.price">¥98 / $15</div>
+              <div class="price-sub" data-i18n="tier2.sub">一次性买断 · 含 1 年更新 · 2 台 Mac</div>
+            </div>
+            <div class="price-list">
+              <span data-i18n="tier2.f1">• Apple Developer ID 签名与公证 DMG，双击即用</span>
+              <span data-i18n="tier2.f2">• 内置 Sparkle 自动增量更新推送</span>
+              <span data-i18n="tier2.f3">• 含 14 天全功能免费试用（免绑卡）</span>
+            </div>
+            <a class="btn is-primary" href="#build-cli" data-i18n="tier2.cta">下载 DMG 试用 14 天</a>
+          </article>
+
+          <article class="card price-card" data-spotlight>
+            <span class="price-badge" data-i18n="tier3.badge">支持持续开发</span>
+            <h3 style="font-size:1.12rem;font-weight:640" data-i18n="tier3.name">极客终身赞助版</h3>
+            <div>
+              <div class="price-amount figures" data-i18n="tier3.price">¥298 / $49</div>
+              <div class="price-sub" data-i18n="tier3.sub">终身大版本更新 · 最多 5 台 Mac</div>
+            </div>
+            <div class="price-list">
+              <span data-i18n="tier3.f1">• 含未来多机局域网监控与 Pro 扩展</span>
+              <span data-i18n="tier3.f2">• 优先体验新硬件传感器与测试通道</span>
+              <span data-i18n="tier3.f3">• 含企业定制支持与优先技术响应</span>
+            </div>
+            <a class="btn" href="#build-cli" data-i18n="tier3.cta">获取终身授权</a>
+          </article>
+        </div>
+
+        <div id="build-cli" class="cli-strip">
+          <code id="buildCmdCode">bash scripts/build-dmg.sh</code>
+          <button type="button" class="btn is-small" data-copy-target="buildCmdCode" data-i18n="dialogCopy">复制</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section spatial-unfold">
+      <div class="site-wrap">
+        <div class="section-head">
+          <h2 data-i18n="faq.title">常见问题</h2>
+        </div>
+
+        <div class="accordion">
+          <details open>
+            <summary data-i18n="faq.q1">HogWatch 需要管理员权限或内核扩展（Kext）吗？</summary>
+            <div class="faq-body" data-i18n="faq.a1">不需要。HogWatch 仅使用 macOS 标准用户态公开接口（libproc、Mach host_statistics64、IOKit、IOHID）采集信息，无需关闭 SIP，也不会安装任何内核驱动；仅当操作少数系统级守护进程时会按系统机制提示授权。</div>
+          </details>
+          <details>
+            <summary data-i18n="faq.q2">它和苹果自带的「活动监视器」及开源工具 Stats 有何不同？</summary>
+            <div class="faq-body" data-i18n="faq.a2">活动监视器仅保留最近 60 秒数据且缺少 30 天历史归因、文件占用拖放排查、MCP AI 查询与主题定制；相比纯菜单栏插件，HogWatch 提供完整的进程三视图、launchd 服务治理、端口连接表和 30 天历史分析工作台。</div>
+          </details>
+          <details>
+            <summary data-i18n="faq.q3">开启 AI 访问（--mcp）会把我的敏感信息发给大模型吗？</summary>
+            <div class="faq-body" data-i18n="faq.a3">AI 访问默认关闭。开启后，所有响应在发出前经过强制脱敏器处理：过滤完整命令行参数、本地用户名、IP/MAC 地址、设备序列号以及打开文件句柄路径；只有聚合指标、进程名、脱敏路径（~）与历史时间段供本地 AI 客户端只读调用。</div>
+          </details>
+          <details>
+            <summary data-i18n="faq.q4">为什么开源代码是免费的，官网 DMG 却提供买断授权？</summary>
+            <div class="faq-body" data-i18n="faq.a4">这是经过验证的独立软件可持续模式（类似 Aseprite / Ardour）：源码完全透明（GNU AGPL-3.0），任何人都可以用 swift build 免费编译自用；付费面向希望免装 Xcode、直接获得 Apple 公证签名安装包与 Sparkle 自动更新的用户，并资助长期维护与新芯片适配。注：HogWatch 名称与小猪图标保留商标权利。</div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-wrap footer-inner">
+      <span data-i18n="footer.copy">GNU AGPL-3.0 · Copyright © 2026 HogWatch · 零遥测纯本地 macOS 系统工作台</span>
+      <div class="footer-links">
+        <a href="#mcp" data-i18n="footer.mcp">MCP 工具文档</a>
+        <a href="#faq" data-i18n="footer.privacy">隐私声明：零上报</a>
+        <a href="#pricing" data-i18n="footer.license">AGPL-3.0 开源协议</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="scripts/i18n.js" defer></script>
+  <script src="scripts/demo-engine.js" defer></script>
+  <script src="scripts/interactions.js" defer></script>
+  <script src="scripts/fx-aurora-webgl.js" defer></script>
+</body>
+</html>
