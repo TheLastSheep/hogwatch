@@ -182,7 +182,7 @@ pub(crate) fn send_signal(pid: u32, sig: libc::c_int, op: &'static str) -> Resul
 
 pub(crate) fn set_process_nice(pid: u32, nice: i8) -> Result<(), WinSysError> {
     let clamped = i32::from(nice.clamp(-20, 19));
-    let rc = unsafe { libc::setpriority(libc::PRIO_PROCESS, pid as libc::id_t, clamped) };
+    let rc = unsafe { libc::setpriority(libc::PRIO_PROCESS, pid, clamped) };
     if rc == 0 {
         Ok(())
     } else {

@@ -53,6 +53,7 @@ pub(crate) fn collect_disks(state: &mut LinuxDeltaState, dt_secs: f64) -> Vec<Di
             .unwrap_or(0)
             .saturating_mul(512);
         let model = fs::read_to_string(format!("{blk}/device/model"))
+            .ok()
             .map(|s| s.trim().to_string())
             .filter(|s| !s.is_empty())
             .unwrap_or_else(|| sample.device_name.clone());
@@ -113,16 +114,17 @@ fn read_block_mounts() -> Vec<(String, String, String)> {
         .collect()
 }
 
+#[allow(clippy::unnecessary_cast)]
 fn statvfs_volume(mount_point: &str, fs_type: &str) -> Option<DiskVolumeTelemetry> {
     let c_path = std::ffi::CString::new(mount_point).ok()?;
     let mut st: libc::statvfs = unsafe { std::mem::zeroed() };
     if unsafe { libc::statvfs(c_path.as_ptr(), &mut st) } != 0 {
         return None;
     }
-    let frsize = u64::from(st.f_frsize).max(1);
-    let total = u64::from(st.f_blocks).saturating_mul(frsize);
-    let avail = u64::from(st.f_bavail).saturating_mul(frsize);
-    let free = u64::from(st.f_bfree).saturating_mul(frsize);
+    let frsize = (st.f_frsize as u64).max(1);
+    let total = (st.f_blocks as u64).saturating_mul(frsize);
+    let avail = (st.f_bavail as u64).saturating_mul(frsize);
+    let free = (st.f_bfree as u64).saturating_mul(frsize);
     Some(DiskVolumeTelemetry {
         mount_point: mount_point.to_string(),
         label: mount_point.to_string(),
@@ -206,10 +208,24 @@ fn collect_interface_ips() -> HashMap<String, Vec<String>> {
                 .into_owned();
             let family = unsafe { (*ifa.ifa_addr).sa_family } as i32;
             let ip_str = if family == libc::AF_INET {
-                let sin = unsafe { &*(ifa.ifa_addr as *const libc::sockaddr_in) };
+                let mut sin: libc::sockaddr_in = unsafe { std::mem::zeroed() };
+                unsafe {
+                    std::ptr::copy_nonoverlapping(
+                        ifa.ifa_addr.cast::<u8>(),
+                        std::ptr::from_mut(&mut sin).cast::<u8>(),
+                        std::mem::size_of::<libc::sockaddr_in>(),
+                    );
+                }
                 Some(Ipv4Addr::from(u32::from_be(sin.sin_addr.s_addr)).to_string())
             } else if family == libc::AF_INET6 {
-                let sin6 = unsafe { &*(ifa.ifa_addr as *const libc::sockaddr_in6) };
+                let mut sin6: libc::sockaddr_in6 = unsafe { std::mem::zeroed() };
+                unsafe {
+                    std::ptr::copy_nonoverlapping(
+                        ifa.ifa_addr.cast::<u8>(),
+                        std::ptr::from_mut(&mut sin6).cast::<u8>(),
+                        std::mem::size_of::<libc::sockaddr_in6>(),
+                    );
+                }
                 Some(Ipv6Addr::from(sin6.sin6_addr.s6_addr).to_string())
             } else {
                 None

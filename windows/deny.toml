@@ -36,6 +36,7 @@ allow = [
     "Apache-2.0 WITH LLVM-exception", # target-lexicon, rustix, linux-raw-sys, wasi
     "BSL-1.0",                        # clipboard-win, error-code (Win32 clipboard via arboard/eframe)
     "CC0-1.0",                        # hexf-parse (transitive via egui/glow/ab_glyph)
+    "Unlicense",                      # ksni (pure-Rust Linux D-Bus StatusNotifierItem tray)
 ]
 confidence-threshold = 0.8
 unused-allowed-license = "allow"
