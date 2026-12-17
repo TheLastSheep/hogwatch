@@ -1,13 +1,14 @@
 (() => {
+  const ASSET_BASE = document.documentElement.dataset.assetBase || "";
   const galleryItems = [
-    { id: "obsidian", src: "assets/screens/processes-dark.png", zh: "曜石控制台 · 深空高对比度精密进程视图", en: "Obsidian Deck · High-contrast slate telemetry & heatmaps" },
-    { id: "apple", src: "assets/screens/theme-apple-vibrancy-dark.png", zh: "Apple 原生通透 · macOS 毛玻璃穿透材质", en: "Apple HIG Vibrancy · Translucent macOS vibrancy material" },
-    { id: "aurora", src: "assets/screens/theme-aurora-glass-dark.png", zh: "极光玻璃态 · 多层径向光晕与高光磨砂卡片", en: "Aurora Glassmorphism · Radial aura glow & frosted glass cards" },
-    { id: "carbon", src: "assets/screens/theme-carbon-dark.png", zh: "碳素工业网格 · 2pt 硬朗工程切角与蓝绿仪表色", en: "Carbon Precision · 2pt engineering grid & neutral hierarchy" },
-    { id: "material", src: "assets/screens/theme-material-light.png", zh: "质感莫兰迪 · 16pt 有机圆角与无阴影色阶分层", en: "Material You Tonal · 16pt organic curves & tonal surfaces" },
-    { id: "swiss", src: "assets/screens/theme-swiss-light.png", zh: "瑞士极简网格 · 0pt 直角、零阴影与信号朱红", en: "Swiss Editorial · 0pt sharp rules, zero shadow & vermilion" },
-    { id: "neobrutal", src: "assets/screens/theme-neobrutal-light.png", zh: "新粗野主义 · 2px 粗描边与硬偏移块状阴影", en: "Neo-Brutalism · 2px solid ink borders & hard offset shadows" },
-    { id: "gallery", src: "assets/screens/theme-settings-gallery-dark.png", zh: "设置画廊 · 7 套设计体系实时微缩预览", en: "Settings Gallery · Live miniature previews of all 7 styles" }
+    { id: "obsidian", src: "assets/screens/processes-dark.webp", zh: "曜石控制台 · 深空高对比度精密进程视图", en: "Obsidian Deck · High-contrast slate telemetry & heatmaps" },
+    { id: "apple", src: "assets/screens/theme-apple-vibrancy-dark.webp", zh: "Apple 原生通透 · macOS 毛玻璃穿透材质", en: "Apple HIG Vibrancy · Translucent macOS vibrancy material" },
+    { id: "aurora", src: "assets/screens/theme-aurora-glass-dark.webp", zh: "极光玻璃态 · 多层径向光晕与高光磨砂卡片", en: "Aurora Glassmorphism · Radial aura glow & frosted glass cards" },
+    { id: "carbon", src: "assets/screens/theme-carbon-dark.webp", zh: "碳素工业网格 · 2pt 硬朗工程切角与蓝绿仪表色", en: "Carbon Precision · 2pt engineering grid & neutral hierarchy" },
+    { id: "material", src: "assets/screens/theme-material-light.webp", zh: "质感莫兰迪 · 16pt 有机圆角与无阴影色阶分层", en: "Material You Tonal · 16pt organic curves & tonal surfaces" },
+    { id: "swiss", src: "assets/screens/theme-swiss-light.webp", zh: "瑞士极简网格 · 0pt 直角、零阴影与信号朱红", en: "Swiss Editorial · 0pt sharp rules, zero shadow & vermilion" },
+    { id: "neobrutal", src: "assets/screens/theme-neobrutal-light.webp", zh: "新粗野主义 · 2px 粗描边与硬偏移块状阴影", en: "Neo-Brutalism · 2px solid ink borders & hard offset shadows" },
+    { id: "gallery", src: "assets/screens/theme-settings-gallery-dark.webp", zh: "设置画廊 · 7 套设计体系实时微缩预览", en: "Settings Gallery · Live miniature previews of all 7 styles" }
   ];
 
   const fileLocks = new Map([
@@ -94,9 +95,13 @@
     const update = (id) => {
       activeId = id;
       const item = galleryItems.find((g) => g.id === id) || galleryItems[0];
-      const lang = window.HogWatchI18n ? window.HogWatchI18n.getLang() : "zh-CN";
-      if (img) img.src = item.src;
-      if (cap) cap.textContent = lang === "zh-CN" ? item.zh : item.en;
+      const lang = window.HogWatchI18n ? window.HogWatchI18n.getLang() : "en";
+      const label = lang === "zh-CN" ? item.zh : item.en;
+      if (img) {
+        img.src = ASSET_BASE + item.src;
+        img.alt = label;
+      }
+      if (cap) cap.textContent = label;
       if (stage) stage.dataset.galleryMood = id;
       document.querySelectorAll("[data-gallery-id]").forEach((t) => {
         t.setAttribute("aria-selected", String(t.getAttribute("data-gallery-id") === id));
@@ -122,7 +127,7 @@
       });
       if (!list) return;
       const items = fileLocks.get(file) || [];
-      const lang = window.HogWatchI18n ? window.HogWatchI18n.getLang() : "zh-CN";
+      const lang = window.HogWatchI18n ? window.HogWatchI18n.getLang() : "en";
       const relText = window.HogWatchI18n.t("locker.release", lang);
       const doneText = window.HogWatchI18n.t("locker.released", lang);
 
@@ -187,7 +192,7 @@
     const render = (idx) => {
       activeIdx = idx;
       const sample = mcpSamples[idx];
-      const lang = window.HogWatchI18n ? window.HogWatchI18n.getLang() : "zh-CN";
+      const lang = window.HogWatchI18n ? window.HogWatchI18n.getLang() : "en";
       if (toolEl) toolEl.textContent = sample.tool;
       if (ansEl) ansEl.textContent = lang === "zh-CN" ? sample.zhAnswer : sample.enAnswer;
       document.querySelectorAll("[data-mcp-prompt]").forEach((b, i) => {
@@ -358,16 +363,8 @@
   }
 
   window.addEventListener("DOMContentLoaded", () => {
-    const langBtn = document.getElementById("langToggleBtn");
     const initLang = window.HogWatchI18n.getLang();
     window.HogWatchI18n.apply(initLang);
-
-    if (langBtn) {
-      langBtn.addEventListener("click", () => {
-        const next = window.HogWatchI18n.getLang() === "zh-CN" ? "en" : "zh-CN";
-        window.HogWatchI18n.apply(next);
-      });
-    }
 
     setupColorSchemeToggle();
     setupGallery();

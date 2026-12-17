@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="website/assets/app-icon.png" width="104" height="104" alt="HogWatch 标志">
+<img src="website/assets/app-icon.png" width="104" height="104" alt="HogWatch Logo">
 
 # HogWatch
 
-**高密度实时跨平台系统监视与性能诊断工作台 · macOS · Windows 10/11 · Linux**
+**Zero-Electron Native System Monitor &amp; Task Manager Alternative · macOS · Windows 10/11 · Linux**
 
 <p align="center">
-  <a href="#hogwatch"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/zh-CN-active-dark.svg"><img src="docs/images/languages/zh-CN-active-light.svg" alt="简体中文" height="32"></picture></a>
+  <a href="#hogwatch"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/en-active-dark.svg"><img src="docs/images/languages/en-active-light.svg" alt="English" height="32"></picture></a>
+  <a href="readme/README.zh-CN.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/zh-CN-inactive-dark.svg"><img src="docs/images/languages/zh-CN-inactive-light.svg" alt="简体中文" height="32"></picture></a>
   <a href="readme/README.zh-TW.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/zh-TW-inactive-dark.svg"><img src="docs/images/languages/zh-TW-inactive-light.svg" alt="繁體中文" height="32"></picture></a>
-  <a href="readme/README.en.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/en-inactive-dark.svg"><img src="docs/images/languages/en-inactive-light.svg" alt="English" height="32"></picture></a>
   <a href="readme/README.ja.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/ja-inactive-dark.svg"><img src="docs/images/languages/ja-inactive-light.svg" alt="日本語" height="32"></picture></a>
   <br>
   <a href="readme/README.ko.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/ko-inactive-dark.svg"><img src="docs/images/languages/ko-inactive-light.svg" alt="한국어" height="32"></picture></a>
@@ -18,16 +18,16 @@
   <a href="readme/README.fr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/languages/fr-inactive-dark.svg"><img src="docs/images/languages/fr-inactive-light.svg" alt="Français" height="32"></picture></a>
 </p>
 
-<a href="https://thelastsheep.github.io/hogwatch/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/website/zh-CN-dark.svg"><img src="docs/images/website/zh-CN-light.svg" alt="访问官网 & 在线交互体验" height="40"></picture></a>
+<a href="https://thelastsheep.github.io/hogwatch/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/website/en-dark.svg"><img src="docs/images/website/en-light.svg" alt="Website & Interactive Demo" height="40"></picture></a>
 
-[![最新版本](https://img.shields.io/github/v/release/TheLastSheep/hogwatch?include_prereleases&sort=semver&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=2f80ed)](https://github.com/TheLastSheep/hogwatch/releases)
-[![下载量](https://img.shields.io/github/downloads/TheLastSheep/hogwatch/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F&color=2ea44f)](https://github.com/TheLastSheep/hogwatch/releases)
-[![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-macOS%20%C2%B7%20Win%2010%2F11%20%C2%B7%20Linux-0ea5e9)](#download)
-[![许可证](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-AGPL--3.0--only-A42E2B?logo=gnu&logoColor=white)](LICENSE)
+[![Latest Release](https://img.shields.io/github/v/release/TheLastSheep/hogwatch?include_prereleases&sort=semver&label=Release&color=2f80ed)](https://github.com/TheLastSheep/hogwatch/releases)
+[![Downloads](https://img.shields.io/github/downloads/TheLastSheep/hogwatch/total?label=Downloads&color=2ea44f)](https://github.com/TheLastSheep/hogwatch/releases)
+[![Platforms](https://img.shields.io/badge/Platforms-macOS%20%C2%B7%20Win%2010%2F11%20%C2%B7%20Linux-0ea5e9)](#download)
+[![License](https://img.shields.io/badge/License-AGPL--3.0--only-A42E2B?logo=gnu&logoColor=white)](LICENSE)
 [![Windows CI](https://github.com/TheLastSheep/hogwatch/actions/workflows/windows-ci.yml/badge.svg)](https://github.com/TheLastSheep/hogwatch/actions/workflows/windows-ci.yml)
 [![Linux CI](https://github.com/TheLastSheep/hogwatch/actions/workflows/linux-ci.yml/badge.svg)](https://github.com/TheLastSheep/hogwatch/actions/workflows/linux-ci.yml)
 
-[特性](#features) · [对比](#comparison) · [7 套主题](#themes) · [下载](#download) · [快捷键](#shortcuts) · [从源码构建](#build) · [AI MCP](#mcp)
+[Features](#features) · [Comparison](#comparison) · [7 Themes](#themes) · [Download](#download) · [Shortcuts](#shortcuts) · [Build](#build) · [AI MCP](#mcp) · [Privacy](PRIVACY.md)
 
 </div>
 
@@ -35,59 +35,59 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="website/assets/screens/processes-dark.png">
-  <img src="website/assets/screens/processes-light.png" alt="HogWatch 主进程监控界面，支持深浅色自适应与实时热力图着色">
+  <img src="website/assets/screens/processes-light.png" alt="HogWatch Processes view featuring dark/light auto adaptation and real-time heatmap shading">
 </picture>
 
 <br>
 
-**HogWatch** 是基于同一套跨平台契约规格（[`spec/`](spec/README.md)）打造的原生系统监视与性能诊断工作台：macOS 端（[`Sources/`](Sources)）采用 Swift 6 + SwiftUI 直连 Darwin / Mach / `libproc` / IOKit；Windows 10/11（[`windows/`](windows)）与 Linux（[`windows/crates/hogwatch-win-sys/src/linux/`](windows/crates/hogwatch-win-sys/src/linux)）则依据 [`spec/`](spec/README.md) 采用 **Clean-Room（洁净室）** Rust 独立构建，统一共享 7 套设计主题、30 天 SQLite 历史回溯与本地只读 AI MCP 服务——完全免费开源，零遥测上报。
+**HogWatch** is a free, open-source, zero-Electron **Activity Monitor, Windows Task Manager, and desktop `htop`/`btop` alternative** built from a unified cross-platform specification ([`spec/`](spec/README.md)): macOS ([`Sources/`](Sources)) uses Swift 6 + SwiftUI talking directly to Darwin / Mach / `libproc` / IOKit, while Windows 10/11 ([`windows/`](windows)) and Linux ([`windows/crates/hogwatch-win-sys/src/linux/`](windows/crates/hogwatch-win-sys/src/linux)) are **Clean-Room** Rust implementations built strictly against [`spec/`](spec/README.md)—sharing 7 UI themes, 30-day SQLite history, drag-and-drop file-lock detection, and a local read-only AI MCP server with zero telemetry ([Privacy Policy](PRIVACY.md)).
 
 <a id="comparison"></a>
 
-## ⚡ 与自带任务管理器对比
+## ⚡ Compared with Built-in Task Managers
 
-| 能力维度 | HogWatch | 系统自带任务管理器 / 活动监视器 |
+| Capability | HogWatch | Built-in Task Manager / Activity Monitor |
 | --- | --- | --- |
-| **跨平台覆盖** | macOS + Windows 10/11 (`x64`/`x86`/`ARM64`) + Linux (`x86_64`/`ARM64`) | 仅绑定单一操作系统 |
-| **历史回溯** | 本地 SQLite WAL 每 5 秒聚合存储，保留 30 天与休眠间隙及 30×24 热力图 | 仅显示最近数十秒实时曲线，重启或关闭即清空 |
-| **混合核与硬件遥测** | 自动识别 Apple / Intel / ARM 大小核（P/E）、封装功耗、温度、GPU 与磁盘卷 | 部分平台缺失 P/E 核细粒度分组、功耗或单盘队列指标 |
-| **深度排查工具** | 拖入文件 1 秒查出占用进程、TCP/UDP 连接表、多视图切换与 60 秒单进程曲线 | 需额外启动资源监视器或第三方命令行工具（`lsof` / `netstat`） |
-| **界面与后台形态** | 7 套主题 × 深浅色实时切换、5 款托盘样式（含奔跑小猫）、透明桌面悬浮 HUD | 样式固定，缺少桌面常驻悬浮条与多风格动画托盘 |
-| **AI MCP 接入** | 内置默认关闭的本地只读 `--mcp` 服务端，自动脱敏命令行、用户名、IP/MAC 与 SID | 无原生 AI 只读诊断接口 |
+| **OS Coverage** | macOS + Windows 10/11 (`x64`/`x86`/`ARM64`) + Linux (`x86_64`/`ARM64`) | Tied to a single operating system |
+| **Telemetry History** | SQLite WAL 5s rollups, 30-day retention, sleep-gap markers & 30×24 heatmaps | Only shows ~60s live sparklines; history disappears on restart |
+| **Hybrid Core & Sensors** | P/E core breakdowns, package watts, CPU thermals, GPU VRAM & volume stats | Limited per-core efficiency grouping, power, or disk health metrics |
+| **Diagnostics & Locks** | Drag-and-drop file-lock inspector, live TCP/UDP sockets, 60s per-process curves | Requires separate tools (`Resource Monitor`, `lsof`, `netstat`) |
+| **Themes & Ambient HUD** | 7 dark/light themes, 5 tray styles (incl. Running Cat), floating translucent HUD | Fixed OS chrome without customizable HUDs or animated tray modes |
+| **AI MCP Integration** | Opt-in local read-only `--mcp` server with strict path/IP/SID redaction | No native read-only AI inspection protocol |
 
 <a id="features"></a>
 
-## ✨ 特性
+## ✨ Features
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<b>🧩 进程管理与热力图视图</b><br>
-提供「按应用分组 / 进程树 / 平铺列表」三种视图与实时热力图着色；点选即可查看 60 秒 CPU/内存趋势曲线、句柄数与泄漏提示，支持一键结束、暂停恢复、优先级调整与节能模式（macOS <code>PRIO_DARWIN_BG</code>、Windows <code>EcoQoS</code>、Linux <code>nice</code> + <code>SCHED_BATCH</code>）。
+<b>🧩 Processes &amp; Heatmap Views</b><br>
+Switch cleanly between Grouped-by-App, Process Tree, and Flat lists with heatmap cell shading, 60-second per-process sparklines, and leak flags. Supports Terminate, Suspend/Resume, Priority, and Eco Mode (macOS <code>PRIO_DARWIN_BG</code>, Windows <code>EcoQoS</code>, Linux <code>nice</code> + <code>SCHED_BATCH</code>).
 </td>
 <td width="50%" valign="top">
-<b>📊 性能与混合核心拓扑</b><br>
-完整绘制每一颗物理与逻辑核心实时负载并区分性能核（P-Core）与能效核（E-Core），同步展示主频、封装功耗、核心温度、内存组成分布、磁盘吞吐与卷容量、网络速率（<code>B/s</code> / <code>bps</code>）及 GPU / 电池健康度。
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<b>🕰️ 30 天历史回溯与异常热力图</b><br>
-依托 SQLite WAL 引擎以 5 秒粒度持续记录全局曲线与 Top 进程快照（含 25 秒休眠间隙自动标记与 30 天自动滚动清理），支持按时间轴回看任一历史时刻最消耗资源的进程以及 30×24 时段热力分布。
-</td>
-<td width="50%" valign="top">
-<b>🔍 文件占用排查与连接审计</b><br>
-删不掉的文件直接拖入窗口，立即通过 <code>libproc</code> / Windows Restart Manager / <code>/proc/&lt;pid&gt;/fd</code> 定位锁定进程并安全解除；连接页实时列出 TCP/UDP/IPv6 本地与远端端口及所属进程，支持按端口或进程名秒查。
+<b>📊 Performance &amp; Hybrid P/E Topology</b><br>
+Visualizes per-core loads split into Performance (P-Core) and Efficiency (E-Core) clusters alongside clock speed, package wattage, core thermals, memory composition bars, disk throughput &amp; volumes, network rates (<code>B/s</code> / <code>bps</code>), GPUs, and battery health.
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<b>🛠️ 系统服务与开机启动项</b><br>
-分平台原生接入 macOS <code>launchd</code>、Windows <code>SCM</code> 服务与 <code>Run</code>/计划任务启动项、Linux <code>systemd</code> 与 XDG <code>.desktop</code>/<code>crontab</code>，可在同一界面内快速启停服务或开关开机自启项。
+<b>🕰️ 30-Day SQLite History &amp; Heatmaps</b><br>
+Records 5-second aggregated snapshots in SQLite WAL mode with automatic 25-second sleep-gap markers and 30-day retention. Click any historical timestamp to inspect peak resource consumers and 30×24 activity heatmaps.
 </td>
 <td width="50%" valign="top">
-<b>🐱 5 款托盘样式与桌面 HUD</b><br>
-支持百分比文字、迷你柱状图、奔跑小猫动画（随 CPU 占用动态变速）等 5 种状态栏托盘样式，可配合 <code>--hidden</code> 静默驻留后台；内置独立桌面透明悬浮 HUD 与 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd> / <kbd>⌃⌥⎋</kbd> 全局呼出。
+<b>🔍 File Lock Inspector &amp; Sockets</b><br>
+Drop any locked file or folder into the window to identify holding processes in seconds via <code>libproc</code>, Windows Restart Manager, or <code>/proc/&lt;pid&gt;/fd</code> &amp; <code>maps</code>. Inspect live TCP/UDP/IPv6 sockets filtered by port or PID.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<b>🛠️ System Services &amp; Startup</b><br>
+Manages native macOS <code>launchd</code> agents, Windows <code>SCM</code> services / <code>Run</code> registry / Scheduled Tasks, and Linux <code>systemd</code> / XDG <code>.desktop</code> / <code>crontab</code> startup items inside one unified workflow.
+</td>
+<td width="50%" valign="top">
+<b>🐱 5 Tray Styles &amp; Desktop HUD</b><br>
+Choose from numeric percentage, mini bar charts, animated Running Cat (speed scales with CPU%), and more, with <code>--hidden</code> background startup, floating translucent desktop HUD, and global <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd> / <kbd>⌃⌥⎋</kbd> toggle.
 </td>
 </tr>
 </table>
@@ -95,11 +95,11 @@
 <a id="mcp"></a>
 
 <details>
-<summary><b>🤖 在 AI 客户端中添加 HogWatch（本地只读 AI MCP · 点击展开）</b></summary>
+<summary><b>🤖 Connect HogWatch to AI Clients (Local Read-Only AI MCP · Expand)</b></summary>
 
 <br>
 
-在软件 **设置 → AI 访问** 中开启授权开关后，即可通过 `--mcp` 标准输入输出或本机安全 IPC（macOS / Linux 使用 `0600` 本地 Unix Socket；Windows 使用当前用户 SID DACL + `PIPE_REJECT_REMOTE_CLIENTS` Named Pipe）连接 Claude Desktop、Cursor 或任意 MCP 客户端：
+Toggle **AI Access** in Settings, then register `--mcp` with your MCP client (macOS & Linux bind `0600` local Unix sockets; Windows creates a current-user SID DACL Named Pipe with `PIPE_REJECT_REMOTE_CLIENTS`):
 
 ```json
 {
@@ -112,71 +112,71 @@
 }
 ```
 
-- **macOS 路径**：`/Applications/HogWatch.app/Contents/MacOS/HogWatch`
-- **Windows 路径**：`C:\\Program Files\\HogWatch\\hogwatch-app.exe`
-- **10 个内置只读工具**：`system_overview`、`query_processes`、`inspect_process`、`history_catalog`、`history_timeseries`、`history_anomalies`、`history_top_processes`、`history_snapshot_at`、`launchd_services`、`login_and_startup_items`。
-- **隐私脱敏契约**：所有返回默认自动屏蔽命令行参数敏感凭据、用户名路径（`/Users/<user>`、`/home/<user>`、`C:\Users\<user>`）、IP / MAC、Windows SID、设备序列号与打开文件清单；MCP 全程仅提供只读查询，不能结束进程或改动系统配置。
+- **macOS binary path**: `/Applications/HogWatch.app/Contents/MacOS/HogWatch`
+- **Windows binary path**: `C:\\Program Files\\HogWatch\\hogwatch-app.exe`
+- **10 Read-Only Tools**: `system_overview`, `query_processes`, `inspect_process`, `history_catalog`, `history_timeseries`, `history_anomalies`, `history_top_processes`, `history_snapshot_at`, `launchd_services`, `login_and_startup_items`.
+- **Privacy Redaction Contract**: Redacts CLI secrets, usernames (`/Users/<user>`, `/home/<user>`, `C:\Users\<user>`), IP/MAC addresses, SIDs, hardware serials, and open file lists. Read-only by design—AI clients can never kill processes or modify settings.
 
 </details>
 
 <a id="themes"></a>
 
-## 🎨 7 套设计主题画廊
+## 🎨 7 UI Themes Gallery
 
-由 [`spec/theme-tokens.json`](spec/theme-tokens.json) 统一驱动色板、圆角、阴影与热力图公式，7 套风格均支持自动跟随系统深浅色切换：
+Driven by [`spec/theme-tokens.json`](spec/theme-tokens.json) for consistent palettes, corner radii, elevation, and heatmap scales in both Light and Dark appearances:
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="website/assets/screens/processes-light.png" alt="Obsidian Deck Light"><br><b>曜石控制台 · 浅色 (Obsidian Deck Light)</b> — 高对比度精密表格与清透留白</td>
-<td width="50%" valign="top"><img src="website/assets/screens/theme-apple-vibrancy-dark.png" alt="Apple Vibrancy"><br><b>Apple 原生通透 (Apple Vibrancy)</b> — 原生半透明层次与左上角青色氛围光晕</td>
+<td width="50%" valign="top"><img src="website/assets/screens/processes-light.png" alt="Obsidian Deck Light"><br><b>Obsidian Deck · Light</b> — Crisp contrast, compact numeric tables, balanced breathing room</td>
+<td width="50%" valign="top"><img src="website/assets/screens/theme-apple-vibrancy-dark.png" alt="Apple Vibrancy"><br><b>Apple Vibrancy</b> — Native translucent depth with a subtle cyan corner wash</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="website/assets/screens/theme-aurora-glass-dark.png" alt="Aurora Glass"><br><b>极光玻璃态 (Aurora Glass)</b> — 3 组径向氛围光斑与通透玻璃卡片</td>
-<td width="50%" valign="top"><img src="website/assets/screens/theme-carbon-dark.png" alt="Carbon Precision"><br><b>碳素工业网格 (Carbon Precision)</b> — 低眩光暖炭灰界面与 1px 硬朗边界</td>
+<td width="50%" valign="top"><img src="website/assets/screens/theme-aurora-glass-dark.png" alt="Aurora Glass"><br><b>Aurora Glass</b> — Three radial ambient orbs layered beneath frosted cards</td>
+<td width="50%" valign="top"><img src="website/assets/screens/theme-carbon-dark.png" alt="Carbon Precision"><br><b>Carbon Precision</b> — Warm charcoal low-glare surfaces with sharp 1px borders</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="website/assets/screens/theme-material-light.png" alt="Material Tonal"><br><b>质感莫兰迪 (Material Tonal)</b> — 无投影多层色彩深度与胶囊控件</td>
-<td width="50%" valign="top"><img src="website/assets/screens/theme-swiss-light.png" alt="Swiss Editorial"><br><b>瑞士极简网格 (Swiss Editorial)</b> — 直角纸张质感、纯黑细线与克制用色</td>
+<td width="50%" valign="top"><img src="website/assets/screens/theme-material-light.png" alt="Material Tonal"><br><b>Material Tonal</b> — Shadowless tonal surface elevation with pill controls</td>
+<td width="50%" valign="top"><img src="website/assets/screens/theme-swiss-light.png" alt="Swiss Editorial"><br><b>Swiss Editorial</b> — Paper-like flatness, hairline grids, and restrained accents</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="website/assets/screens/theme-neobrutal-light.png" alt="Neo-Brutalism"><br><b>新粗野主义 (Neo-Brutalism)</b> — 高饱和撞色、加粗黑框与硬偏移投影</td>
-<td width="50%" valign="top"><img src="website/assets/screens/theme-settings-gallery-dark.png" alt="Settings Gallery"><br><b>7 套主题设置画廊 (Settings Gallery)</b> — 支持单步预览、热切换与导出/导入配置</td>
+<td width="50%" valign="top"><img src="website/assets/screens/theme-neobrutal-light.png" alt="Neo-Brutalism"><br><b>Neo-Brutalism</b> — High-saturation contrast, thick ink borders, hard drop shadows</td>
+<td width="50%" valign="top"><img src="website/assets/screens/theme-settings-gallery-dark.png" alt="Settings Gallery"><br><b>Settings Gallery</b> — Live 7-theme preview cards plus JSON export/import</td>
 </tr>
 </table>
 
 <a id="download"></a>
 
-## 📦 下载与支持平台
+## 📦 Download & Supported Platforms
 
-前往 [GitHub Releases](https://github.com/TheLastSheep/hogwatch/releases/latest) 获取各架构预编译产物与 `SHA256SUMS.txt` 校验摘要，或在 [官方交互展示页](https://thelastsheep.github.io/hogwatch/) 预览界面风格与构建说明。
+Download pre-built binaries and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/TheLastSheep/hogwatch/releases/latest), or explore interactive demos on the [Official Website](https://thelastsheep.github.io/hogwatch/).
 
-| 平台 | 目标架构 | 源码目录 | 运行后端与系统要求 |
+| Platform | Target | Source Dir | Stack & OS Support |
 | --- | --- | --- | --- |
-| **macOS 14+** (Apple Silicon & Intel) | `arm64`, `x86_64` | [`Sources/`](Sources) | SwiftUI + Mach / IOKit / `libproc`、`launchd`、`PRIO_DARWIN_BG` |
+| **macOS 14+** (Apple Silicon & Intel) | `arm64`, `x86_64` | [`Sources/`](Sources) | SwiftUI + Mach / IOKit / `libproc`, P/E cores, `launchd`, `PRIO_DARWIN_BG` |
 | **Windows 10/11 64-bit (`x64`)** | `x86_64-pc-windows-msvc` | [`windows/`](windows) | Clean-Room Rust + Win32 / DXGI / PDH / Mica & Acrylic |
-| **Windows 10/11 32-bit (`x86`)** | `i686-pc-windows-msvc` | [`windows/`](windows) | 原生 32 位与 WOW64 全兼容（`GetNativeSystemInfo` + WOW6432 注册表） |
-| **Windows 10/11 `ARM64` / `ARM64EC`** | `aarch64` / `arm64ec` | [`windows/`](windows) | ARM64 原生可执行；推荐启用 `--features wgpu-renderer`（DX12 / WARP） |
-| **Linux (`x86_64`)** | `x86_64-unknown-linux-gnu` | [`windows/`](windows) | X11 / Wayland、`/proc` & `/sys`、DRM GPU、RAPL、`systemd`、`ksni` 托盘 |
-| **Linux `ARM64`** | `aarch64-unknown-linux-gnu` | [`windows/`](windows) | Raspberry Pi / ARM 服务器与大小核（`cpu_capacity`）原生适配 |
+| **Windows 10/11 32-bit (`x86`)** | `i686-pc-windows-msvc` | [`windows/`](windows) | Full native 32-bit & WOW64 (`GetNativeSystemInfo` + WOW6432 registry) |
+| **Windows 10/11 `ARM64` / `ARM64EC`** | `aarch64` / `arm64ec` | [`windows/`](windows) | Native ARM64 executables; `--features wgpu-renderer` recommended (DX12 / WARP) |
+| **Linux (`x86_64`)** | `x86_64-unknown-linux-gnu` | [`windows/`](windows) | X11 / Wayland, `/proc` & `/sys`, DRM GPU, RAPL, `systemd`, `ksni` tray |
+| **Linux `ARM64`** | `aarch64-unknown-linux-gnu` | [`windows/`](windows) | Raspberry Pi / ARM servers with native `cpu_capacity` big.LITTLE detection |
 
 <a id="shortcuts"></a>
 
-## 🔑 快捷键
+## 🔑 Keyboard Shortcuts
 
-| 操作 | macOS | Windows & Linux |
+| Action | macOS | Windows & Linux |
 | --- | --- | --- |
-| 切换 9 个功能页面 | <kbd>⌘</kbd>+<kbd>1</kbd> … <kbd>⌘</kbd>+<kbd>9</kbd> | <kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>Ctrl</kbd>+<kbd>9</kbd> |
-| 上一页 / 下一页 | <kbd>⌃</kbd>+<kbd>⇧</kbd>+<kbd>Tab</kbd> / <kbd>⌃</kbd>+<kbd>Tab</kbd> | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd> / <kbd>Ctrl</kbd>+<kbd>Tab</kbd> |
-| 全局呼出或隐藏窗口 | <kbd>⌃</kbd>+<kbd>⌥</kbd>+<kbd>⎋</kbd> | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd> |
-| 聚焦搜索框 / 运行新任务 | <kbd>⌘</kbd>+<kbd>F</kbd> / <kbd>⌘</kbd>+<kbd>N</kbd> | <kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>Ctrl</kbd>+<kbd>N</kbd> |
-| 温和结束 / 强制结束进程 | <kbd>⌘</kbd>+<kbd>⌫</kbd> / <kbd>⇧</kbd>+<kbd>⌘</kbd>+<kbd>⌫</kbd> | <kbd>Delete</kbd> / <kbd>Shift</kbd>+<kbd>Delete</kbd> |
-| 冻结排序 / 关闭抽屉弹窗 | 按住 <kbd>⌥</kbd> / <kbd>Esc</kbd> | 按住 <kbd>Alt</kbd> / <kbd>Esc</kbd> |
+| Switch 9 Pages | <kbd>⌘</kbd>+<kbd>1</kbd> … <kbd>⌘</kbd>+<kbd>9</kbd> | <kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>Ctrl</kbd>+<kbd>9</kbd> |
+| Previous / Next Page | <kbd>⌃</kbd>+<kbd>⇧</kbd>+<kbd>Tab</kbd> / <kbd>⌃</kbd>+<kbd>Tab</kbd> | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd> / <kbd>Ctrl</kbd>+<kbd>Tab</kbd> |
+| Global Show / Hide Window | <kbd>⌃</kbd>+<kbd>⌥</kbd>+<kbd>⎋</kbd> | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd> |
+| Focus Search / Run New Task | <kbd>⌘</kbd>+<kbd>F</kbd> / <kbd>⌘</kbd>+<kbd>N</kbd> | <kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>Ctrl</kbd>+<kbd>N</kbd> |
+| Gentle / Force Quit Process | <kbd>⌘</kbd>+<kbd>⌫</kbd> / <kbd>⇧</kbd>+<kbd>⌘</kbd>+<kbd>⌫</kbd> | <kbd>Delete</kbd> / <kbd>Shift</kbd>+<kbd>Delete</kbd> |
+| Freeze Sort / Dismiss Sheet | Hold <kbd>⌥</kbd> / <kbd>Esc</kbd> | Hold <kbd>Alt</kbd> / <kbd>Esc</kbd> |
 
 <a id="build"></a>
 
-## 🔧 从源码构建
+## 🔧 Build from Source
 
-### 1. macOS（Xcode 16+ / Swift 6 / macOS 14+）
+### 1. macOS (Xcode 16+ / Swift 6 / macOS 14+)
 
 ```bash
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test
@@ -184,18 +184,18 @@ bash scripts/build-app.sh
 open dist/HogWatch.app
 ```
 
-### 2. Windows 10 / 11（Rust + MSVC Build Tools）
+### 2. Windows 10 / 11 (Rust + MSVC Build Tools)
 
 ```powershell
 cd windows
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
-cargo build --release -p hogwatch-app          # 默认后端（OpenGL）
+cargo build --release -p hogwatch-app          # Default OpenGL backend
 cargo build --release -p hogwatch-app --features wgpu-renderer  # DX12 / Vulkan / WARP
-.\scripts\build-all-windows.ps1                 # 一键交叉/本机构建 x64 + x86 + ARM64
+.\scripts\build-all-windows.ps1                 # Build x64 + x86 + ARM64
 ```
 
-### 3. Linux（X11 / Wayland，Ubuntu / Debian / Arch 等）
+### 3. Linux (X11 / Wayland, Ubuntu / Debian / Arch)
 
 ```bash
 cd windows
@@ -205,33 +205,33 @@ cargo build --release -p hogwatch-app
 ./target/release/hogwatch-app --hidden
 ```
 
-> 仓库结构：[`Sources/`](Sources) & [`Tests/`](Tests)（macOS SwiftUI 客户端与测试）、[`windows/`](windows)（Windows & Linux 5-crate Rust 工作区，验证指南见 [`windows/WINDOWS-VERIFICATION.md`](windows/WINDOWS-VERIFICATION.md)）、[`spec/`](spec)（跨平台统一契约）、[`website/`](website)（静态双语官网）与 [`.github/workflows/`](.github/workflows)（CI 与自动发版）。
+> Repository map: [`Sources/`](Sources) & [`Tests/`](Tests) (macOS SwiftUI app), [`windows/`](windows) (5-crate Rust workspace for Windows & Linux; see [`windows/WINDOWS-VERIFICATION.md`](windows/WINDOWS-VERIFICATION.md)), [`spec/`](spec) (shared contracts), [`website/`](website) (static showcase), [`.github/workflows/`](.github/workflows) (CI & releases), [`CHANGELOG.md`](CHANGELOG.md), and [`PRIVACY.md`](PRIVACY.md).
 
-## 🙏 致谢与技术栈
+## 🙏 Acknowledgements & Stack
 
-| 技术组件 / 参考项目 | 用途与致谢 |
+| Component / Inspiration | Role |
 | --- | --- |
-| [Swift / SwiftUI](https://developer.apple.com/) | macOS 原生界面渲染、Darwin Mach / IOKit 与 `libproc` 采集 |
-| [egui / eframe](https://github.com/emilk/egui) | Windows 与 Linux 高帧率跨平台即时模式 UI 引擎 |
-| [windows-rs](https://github.com/microsoft/windows-rs) & [libc](https://github.com/rust-lang/libc) | Win32 / Wdk / DXGI / PDH 与 Linux `/proc`・`statvfs`・`getifaddrs` 系统调用绑定 |
-| [rusqlite](https://github.com/rusqlite/rusqlite) & [tray-icon](https://github.com/tauri-apps/tray-icon) (`ksni`) | 内嵌 SQLite WAL 30 天历史引擎、Win32 与纯 Rust Linux D-Bus 托盘 |
-| [cargo-deny](https://github.com/EmbarkStudios/cargo-deny) | 通过 [`windows/deny.toml`](windows/deny.toml) 强校验所有第三方依赖许可合规 |
-| [Ray-lea/Argus](https://github.com/Ray-lea/Argus) & `top` / `htop` | 产品交互与本地只读 AI MCP 设计灵感来源 |
+| [Swift / SwiftUI](https://developer.apple.com/) | Native macOS UI plus Darwin Mach / IOKit / `libproc` collectors |
+| [egui / eframe](https://github.com/emilk/egui) | High-FPS immediate-mode GUI across Windows & Linux |
+| [windows-rs](https://github.com/microsoft/windows-rs) & [libc](https://github.com/rust-lang/libc) | Win32 / Wdk / DXGI / PDH and Linux `/proc`·`statvfs`·`getifaddrs` bindings |
+| [rusqlite](https://github.com/rusqlite/rusqlite) & [tray-icon](https://github.com/tauri-apps/tray-icon) (`ksni`) | Embedded 30-day SQLite WAL history engine & pure-Rust Linux D-Bus tray |
+| [cargo-deny](https://github.com/EmbarkStudios/cargo-deny) | Automated license policy gate via [`windows/deny.toml`](windows/deny.toml) |
+| [Ray-lea/Argus](https://github.com/Ray-lea/Argus) & `top` / `htop` | Product workflow & local read-only AI MCP design inspiration |
 
-## ⭐ Star 趋势
+## ⭐ Star History
 
-如果 HogWatch 对你的日常开发与系统排查有所帮助，欢迎点亮右上角 Star ⭐ 支持项目持续迭代：
+If HogWatch helps keep your systems fast and transparent, consider giving it a Star ⭐:
 
 <a href="https://www.star-history.com/#TheLastSheep/hogwatch&Date">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=TheLastSheep/hogwatch&type=Date&theme=dark">
-    <img src="https://api.star-history.com/svg?repos=TheLastSheep/hogwatch&type=Date" alt="HogWatch Star 数量变化趋势">
+    <img src="https://api.star-history.com/svg?repos=TheLastSheep/hogwatch&type=Date" alt="HogWatch Star History">
   </picture>
 </a>
 
-## 📄 许可证与商标
+## 📄 License & Trademarks
 
-HogWatch 是完全免费开源的自由软件，依据 [GNU Affero General Public License v3.0 (`AGPL-3.0-only`)](LICENSE) 发布，零商业付费墙、零遥测上报；名称与小猪吉祥物商标规范请查阅 [TRADEMARKS.md](TRADEMARKS.md)。
+HogWatch is free and open-source software licensed under the [GNU Affero General Public License v3.0 (`AGPL-3.0-only`)](LICENSE)—zero paywalls, zero telemetry ([`PRIVACY.md`](PRIVACY.md)). Release notes are in [`CHANGELOG.md`](CHANGELOG.md); name and mascot guidelines are documented in [TRADEMARKS.md](TRADEMARKS.md).
 
 <div align="center">
 <br>

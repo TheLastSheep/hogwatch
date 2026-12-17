@@ -1,0 +1,36 @@
+# HogWatch
+
+> HogWatch is a free, open-source, zero-Electron native system monitor and Activity Monitor / Windows Task Manager / desktop `htop`/`btop` alternative for **macOS**, **Windows 10/11**, and **Linux** (GNU AGPL-3.0-only), combining hybrid core telemetry, 30-day SQLite WAL history, drag-and-drop file-lock detection, 7 UI themes, and a local read-only AI MCP server with zero telemetry.
+
+## Key Facts
+- **Latest Version**: `v1.0.0` (2026-12-16)
+- **License**: GNU Affero General Public License v3.0 (`AGPL-3.0-only`)
+- **Pricing**: 100% free and open source; zero paywalls, trials, or tracking
+- **Official Website (English)**: https://thelastsheep.github.io/hogwatch/
+- **Official Website (简体中文)**: https://thelastsheep.github.io/hogwatch/zh-CN/
+- **Source Repository**: https://github.com/TheLastSheep/hogwatch
+- **Pre-built Releases**: https://github.com/TheLastSheep/hogwatch/releases/latest
+
+## Supported Platforms & Implementations
+- **macOS 14+ (`Sources/`, Swift 6 + SwiftUI)**: Native Darwin / Mach / `libproc` / IOKit telemetry, Apple Silicon P/E-core topology, IOHID thermals, AGX GPU, `launchd`, `PRIO_DARWIN_BG`. Binaries: `HogWatch-macos-arm64.zip` (Apple Silicon), `HogWatch-macos-x86_64.zip` (Intel x64).
+- **Windows 10/11 (`windows/`, Clean-Room Rust + `egui`/`eframe`)**: Native Win32 / Wdk / DXGI / PDH / Restart Manager / SCM services / `EcoQoS` / Mica & Acrylic / optional `wgpu` DX12 renderer. Binaries: `hogwatch-windows-x86_64.exe`, `hogwatch-windows-i686.exe` (32-bit/WOW64), `hogwatch-windows-aarch64.exe` (ARM64).
+- **Linux (`windows/crates/hogwatch-win-sys/src/linux/`, Clean-Room Rust)**: Native `/proc`, `/sys`, `cpu_capacity` big.LITTLE detection, DRM GPU, RAPL package power, `libc::statvfs`, `getifaddrs`, `systemd`, XDG `.desktop` & `crontab` startup items, `/proc/<pid>/fd` & `maps` file-lock lookup, and pure-Rust D-Bus `ksni` tray. Binaries: `hogwatch-linux-x86_64.tar.gz`, `hogwatch-linux-aarch64.tar.gz`.
+
+## Core Capabilities
+1. **Processes & Control**: Grouped-by-App, Process Tree, and Flat views with heatmap cell shading, 60-second sparklines, leak diagnostics, Terminate, Suspend/Resume, Priority, and Efficiency Mode.
+2. **Performance & Hardware Topology**: Real-time P/E core splits, clocks, power watts, thermals, memory breakdown, disk throughput/volumes, network rates, GPU, and battery health.
+3. **30-Day SQLite History**: Writes 5-second aggregated snapshots into SQLite WAL with automatic 25-second sleep-gap markers and 30×24 activity heatmaps.
+4. **File Lock Inspector & Sockets**: Drag-and-drop locked files to identify holding PIDs (`libproc` / Restart Manager / `/proc/fd`), plus live TCP/UDP/IPv6 connection filtering.
+5. **7 Design Themes & 5 Tray Styles**: Obsidian Deck, Apple Vibrancy, Aurora Glass, Carbon Precision, Material Tonal, Swiss Editorial, Neo-Brutalism; numeric/spark/Running Cat tray icons & floating desktop HUD (`--hidden` silent startup).
+
+## Local Read-Only AI MCP Server (`--mcp`)
+- **Security & Privacy**: Disabled by default. Binds only to a `0600` local Unix socket on macOS/Linux or a current-user SID DACL Named Pipe (`PIPE_REJECT_REMOTE_CLIENTS`) on Windows. Strictly read-only: cannot kill processes or change settings.
+- **Automatic Redaction**: Redacts CLI secrets, usernames (`/Users/<user>`, `/home/<user>`, `C:\Users\<user>` -> `~`), IP/MAC addresses, Windows SIDs, serial numbers, and open file lists.
+- **10 Read-Only MCP Tools**: `system_overview`, `query_processes`, `inspect_process`, `history_catalog`, `history_timeseries`, `history_anomalies`, `history_top_processes`, `history_snapshot_at`, `launchd_services`, `login_and_startup_items`.
+
+## Documentation & Trust Links
+- [Privacy Policy](https://github.com/TheLastSheep/hogwatch/blob/main/PRIVACY.md)
+- [Changelog](https://github.com/TheLastSheep/hogwatch/blob/main/CHANGELOG.md)
+- [Cross-Platform Specification](https://github.com/TheLastSheep/hogwatch/blob/main/spec/README.md)
+- [MCP Tool Contract](https://github.com/TheLastSheep/hogwatch/blob/main/spec/mcp-tools.json)
+- [License (GNU AGPL-3.0)](https://github.com/TheLastSheep/hogwatch/blob/main/LICENSE)

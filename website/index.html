@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-stage-mood="auroraGlass">
+<html lang="en" data-stage-mood="auroraGlass" data-asset-base="">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,24 +12,59 @@
       }
     } catch (_) {}
   </script>
-  <title>HogWatch · 跨平台开源系统监控工作台（macOS · Windows · Linux）</title>
-  <meta name="description" content="HogWatch 是完全免费开源的跨平台原生系统监控工作台（WebGL2 流体极光与空间玻璃界面），支持 macOS（Swift）与 Windows 10/11 / Linux（Clean-Room Rust）、30 天历史回溯、7 套主题与本地只读 AI MCP 服务。">
+  <title>HogWatch — Native System Monitor for macOS, Windows &amp; Linux</title>
+  <meta name="description" content="Free open-source Activity Monitor &amp; Task Manager alternative for macOS, Windows &amp; Linux. 7 UI themes, 30-day SQLite history, file-lock finder &amp; local AI MCP.">
   <link rel="canonical" href="https://thelastsheep.github.io/hogwatch/">
+  <link rel="alternate" hreflang="en" href="https://thelastsheep.github.io/hogwatch/">
+  <link rel="alternate" hreflang="zh-CN" href="https://thelastsheep.github.io/hogwatch/zh-CN/">
+  <link rel="alternate" hreflang="x-default" href="https://thelastsheep.github.io/hogwatch/">
   <meta name="theme-color" content="#060A14" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#F5F7FB" media="(prefers-color-scheme: light)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="HogWatch">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:url" content="https://thelastsheep.github.io/hogwatch/">
-  <meta property="og:title" content="HogWatch · Cross-Platform Native System Monitor (macOS · Windows · Linux)">
-  <meta property="og:description" content="Zero-Electron native monitor powered by Swift &amp; Clean-Room Rust: 7 UI themes, 30-day SQLite history, file-lock inspector, and local read-only AI MCP under GNU AGPL-3.0.">
+  <meta property="og:title" content="HogWatch — Native System Monitor for macOS, Windows &amp; Linux">
+  <meta property="og:description" content="Zero-Electron Activity Monitor &amp; Task Manager alternative powered by Swift &amp; Clean-Room Rust: 7 UI themes, 30-day SQLite history, file-lock finder, and local read-only AI MCP under GNU AGPL-3.0.">
   <meta property="og:image" content="https://thelastsheep.github.io/hogwatch/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="HogWatch cross-platform system monitor interface and feature preview">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="HogWatch · Native System Monitor for macOS, Windows &amp; Linux">
-  <meta name="twitter:description" content="7 UI themes, hybrid P/E topology, 30-day SQLite history, file-lock trace, and privacy-redacted local AI MCP under GNU AGPL-3.0.">
+  <meta name="twitter:title" content="HogWatch — Native System Monitor for macOS, Windows &amp; Linux">
+  <meta name="twitter:description" content="7 UI themes, hybrid P/E core topology, 30-day SQLite history, file-lock trace, and privacy-redacted local AI MCP under GNU AGPL-3.0.">
   <meta name="twitter:image" content="https://thelastsheep.github.io/hogwatch/assets/og-card.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "HogWatch",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS 14+, Windows 10, Windows 11, Linux",
+        "softwareVersion": "1.0.0",
+        "url": "https://thelastsheep.github.io/hogwatch/",
+        "downloadUrl": "https://github.com/TheLastSheep/hogwatch/releases/latest",
+        "codeRepository": "https://github.com/TheLastSheep/hogwatch",
+        "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+        "screenshot": "https://thelastsheep.github.io/hogwatch/assets/screens/processes-dark.webp",
+        "description": "Zero-Electron cross-platform native system monitor, Activity Monitor and Windows Task Manager alternative with 7 UI themes, 30-day SQLite history, file-lock inspector, and local read-only AI MCP.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Does HogWatch require kernel drivers or disabling SIP?", "acceptedAnswer": { "@type": "Answer", "text": "No. macOS uses user-space Darwin APIs without disabling SIP; Windows uses user-mode Win32/Wdk/DXGI/PDH/Restart Manager; Linux reads user-space /proc, /sys, and systemctl with zero kernel drivers." } },
+          { "@type": "Question", "name": "How does it compare to built-in OS monitors?", "acceptedAnswer": { "@type": "Answer", "text": "Built-in monitors lack 30-day SQLite drill-down, drag-and-drop file lock inspection, 7 consistent visual themes, process efficiency rules, and local read-only MCP AI diagnostics." } },
+          { "@type": "Question", "name": "Does enabling AI MCP access leak sensitive system data?", "acceptedAnswer": { "@type": "Answer", "text": "AI access is disabled by default. When enabled, macOS/Linux use a 0600 Unix socket and Windows uses a current-user SID DACL Named Pipe; responses redact command lines, usernames, IPs/MACs, and serial numbers." } },
+          { "@type": "Question", "name": "Is HogWatch completely free and how is the Rust codebase licensed?", "acceptedAnswer": { "@type": "Answer", "text": "Yes—100% free and open source under GNU AGPL-3.0 with zero paid tiers or telemetry. Windows & Linux editions live under windows/ as clean-room Rust gated by cargo-deny permissive third-party licenses." } }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/layout.css">
@@ -39,7 +74,7 @@
 </head>
 <body class="theme-aurora">
   <canvas id="auroraCanvas" class="aurora-backdrop" aria-hidden="true"></canvas>
-  <a class="skip" href="#main" data-i18n="skip">跳到主要内容</a>
+  <a class="skip" href="#main" data-i18n="skip">Skip to main content</a>
 
   <header class="site-header aurora-header">
     <div class="site-wrap header-inner">
@@ -47,24 +82,22 @@
         <img class="brand-icon" src="assets/app-icon.png" alt="HogWatch" width="26" height="26" fetchpriority="high">
         <span>HogWatch</span>
       </a>
-
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#features" data-i18n="nav.features">原生能力</a>
-        <a href="#themes" data-i18n="nav.themes">7 套主题</a>
-        <a href="#mcp" data-i18n="nav.mcp">AI 接入</a>
-        <a href="#pricing" data-i18n="nav.pricing">免费下载</a>
-        <a href="#faq" data-i18n="nav.faq">常见问题</a>
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#themes" data-i18n="nav.themes">7 Themes</a>
+        <a href="#mcp" data-i18n="nav.mcp">AI MCP</a>
+        <a href="#download" data-i18n="nav.pricing">Downloads</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
       </nav>
-
       <div class="header-actions">
         <a id="githubStarBtn" class="btn is-small btn-github-star" href="https://github.com/TheLastSheep/hogwatch" target="_blank" rel="noopener" aria-label="Star HogWatch on GitHub">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 16.89 6.16 19.96l1.11-6.5-4.72-4.6 6.53-.95L12 2z"/></svg>
           <span data-i18n="nav.star">Star</span>
           <span id="githubStarCount" class="star-count figures" hidden></span>
         </a>
-        <button id="langToggleBtn" type="button" class="btn is-small">EN</button>
+        <a id="langToggleBtn" class="btn is-small" href="zh-CN/" hreflang="zh-CN" aria-label="切换到简体中文">中文</a>
         <button id="themeToggleBtn" type="button" class="btn is-small is-icon" aria-label="Toggle color theme"></button>
-        <a class="btn is-primary is-small" href="https://github.com/TheLastSheep/hogwatch/releases" target="_blank" rel="noopener" data-i18n="nav.download">下载发行版</a>
+        <a class="btn is-primary is-small" href="https://github.com/TheLastSheep/hogwatch/releases" target="_blank" rel="noopener" data-i18n="nav.download">Downloads</a>
       </div>
     </div>
   </header>
@@ -73,26 +106,26 @@
     <section id="top" class="hero">
       <div class="site-wrap">
         <div class="hero-copy">
-          <h1 data-i18n="hero.title">更快、更通透的 macOS、Windows 与 Linux 原生任务管理器</h1>
-          <p class="hero-sub" data-i18n="hero.sub">macOS 直连 Darwin / Mach / IOKit，Windows 10/11（x64/x86/ARM64）与 Linux（x86_64/ARM64）采用 Clean-Room Rust 原生采集器；共享 30 天 SQLite 历史回溯、7 套视觉主题与本地只读 AI MCP 服务。</p>
+          <h1 data-i18n="hero.title">A faster, richer native monitor for macOS, Windows &amp; Linux</h1>
+          <p class="hero-sub" data-i18n="hero.sub">Direct Darwin Mach/IOKit probes on macOS and clean-room Rust collectors on Windows 10/11 (x64, x86, ARM64) &amp; Linux (x86_64, ARM64), unified with 30-day SQLite history, 7 design styles, and local read-only MCP AI access.</p>
           <div class="hero-cta">
-            <a class="btn is-primary" href="https://github.com/TheLastSheep/hogwatch/releases" target="_blank" rel="noopener" data-i18n="hero.ctaPrimary">下载开源发行版（全平台免费）</a>
-            <a class="btn" href="#build-cli" data-i18n="hero.ctaSecondary">源码自编译（AGPL-3.0）</a>
+            <a class="btn is-primary" href="https://github.com/TheLastSheep/hogwatch/releases" target="_blank" rel="noopener" data-i18n="hero.ctaPrimary">Download Free Releases (All Platforms)</a>
+            <a class="btn" href="#build-cli" data-i18n="hero.ctaSecondary">Build from Source (AGPL-3.0)</a>
           </div>
-          <p class="hero-meta" data-i18n="hero.meta">macOS 14+ · Windows 10/11 (x64/x86/ARM64) · Linux (x86_64/ARM64) · 完全开源零遥测</p>
+          <p class="hero-meta" data-i18n="hero.meta">macOS 14+ · Windows 10/11 (x64/x86/ARM64) · Linux (x86_64/ARM64) · Open Source</p>
         </div>
 
         <div class="demo-shell">
           <div class="demo-style-bar">
-            <span style="font-size:0.82rem;color:var(--ink-2)" data-i18n="demo.styleLabel">交互体验 7 套界面风格：</span>
+            <span style="font-size:0.82rem;color:var(--ink-2)" data-i18n="demo.styleLabel">Try all 7 UI design styles live:</span>
             <div class="style-pills" role="group" aria-label="Demo UI Theme Styles">
-              <button type="button" class="style-pill" data-set-style="obsidianDeck" aria-pressed="false">曜石</button>
-              <button type="button" class="style-pill" data-set-style="appleVibrancy" aria-pressed="false">Apple 通透</button>
-              <button type="button" class="style-pill" data-set-style="auroraGlass" aria-pressed="true">极光玻璃</button>
+              <button type="button" class="style-pill" data-set-style="obsidianDeck" aria-pressed="false">Obsidian</button>
+              <button type="button" class="style-pill" data-set-style="appleVibrancy" aria-pressed="false">Apple Vibrancy</button>
+              <button type="button" class="style-pill" data-set-style="auroraGlass" aria-pressed="true">Aurora Glass</button>
               <button type="button" class="style-pill" data-set-style="carbonPrecision" aria-pressed="false">Carbon</button>
               <button type="button" class="style-pill" data-set-style="materialTonal" aria-pressed="false">Material You</button>
-              <button type="button" class="style-pill" data-set-style="swissEditorial" aria-pressed="false">瑞士极简</button>
-              <button type="button" class="style-pill" data-set-style="neoBrutal" aria-pressed="false">新粗野</button>
+              <button type="button" class="style-pill" data-set-style="swissEditorial" aria-pressed="false">Swiss</button>
+              <button type="button" class="style-pill" data-set-style="neoBrutal" aria-pressed="false">Neo-Brutal</button>
             </div>
           </div>
 
@@ -102,96 +135,49 @@
                 <div id="kdDemoWindow" class="kd-window" data-demo-style="auroraGlass">
                   <div class="kd-titlebar">
                     <div style="display:flex;align-items:center">
-                      <span class="mac-lights" aria-hidden="true">
-                        <span class="mac-light red"></span>
-                        <span class="mac-light yellow"></span>
-                        <span class="mac-light green"></span>
-                      </span>
-                      <span class="kd-brand-mini">
-                        <img src="assets/favicon.png" alt="" width="18" height="18">
-                        <span>HogWatch</span>
-                      </span>
+                      <span class="mac-lights" aria-hidden="true"><span class="mac-light red"></span><span class="mac-light yellow"></span><span class="mac-light green"></span></span>
+                      <span class="kd-brand-mini"><img src="assets/favicon.png" alt="" width="18" height="18"><span>HogWatch</span></span>
                     </div>
-
                     <label class="kd-search">
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--dw-ink-3);flex-shrink:0" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                      <input id="demoSearchInput" type="search" data-i18n-placeholder="demo.searchPlaceholder" placeholder="搜索进程、PID 或端口...">
+                      <input id="demoSearchInput" type="search" data-i18n-placeholder="demo.searchPlaceholder" placeholder="Filter process, PID, or port...">
                       <span class="kd-keycap">⌘F</span>
                     </label>
-
-                    <button id="demoPauseBtn" type="button" class="btn is-small" style="height:26px;font-size:11px" data-i18n="demo.pause">暂停采样</button>
+                    <button id="demoPauseBtn" type="button" class="btn is-small" style="height:26px;font-size:11px" data-i18n="demo.pause">Pause</button>
                   </div>
 
                   <div class="kd-nav">
                     <div class="kd-tabs" role="tablist">
-                      <button type="button" class="kd-tab" role="tab" data-demo-tab="processes" aria-selected="true" data-i18n="demo.tab.processes">进程</button>
-                      <button type="button" class="kd-tab" role="tab" data-demo-tab="performance" aria-selected="false" data-i18n="demo.tab.performance">性能</button>
-                      <button type="button" class="kd-tab" role="tab" data-demo-tab="connections" aria-selected="false" data-i18n="demo.tab.connections">连接</button>
-                      <button type="button" class="kd-tab" role="tab" data-demo-tab="history" aria-selected="false" data-i18n="demo.tab.history">历史</button>
+                      <button type="button" class="kd-tab" role="tab" data-demo-tab="processes" aria-selected="true" data-i18n="demo.tab.processes">Processes</button>
+                      <button type="button" class="kd-tab" role="tab" data-demo-tab="performance" aria-selected="false" data-i18n="demo.tab.performance">Performance</button>
+                      <button type="button" class="kd-tab" role="tab" data-demo-tab="connections" aria-selected="false" data-i18n="demo.tab.connections">Network</button>
+                      <button type="button" class="kd-tab" role="tab" data-demo-tab="history" aria-selected="false" data-i18n="demo.tab.history">History</button>
                     </div>
-                    <span class="kd-proc-pill figures">Apple M5 · 4P + 6E</span>
+                    <span class="kd-proc-pill figures">Apple Silicon · 4P + 6E</span>
                   </div>
 
                   <div class="kd-overview figures">
-                    <div class="kd-stat-card">
-                      <div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-accent)"></span>CPU</span><span>100%</span></div>
-                      <div id="statCpuVal" class="kd-stat-val">41%</div>
-                      <div id="statCpuSub" class="kd-stat-sub">3.42 GHz · 28 W</div>
-                      <canvas id="sparkCpu" class="kd-spark" aria-hidden="true"></canvas>
-                    </div>
-                    <div class="kd-stat-card">
-                      <div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-mem)"></span>Memory</span><span>32 GiB</span></div>
-                      <div id="statMemVal" class="kd-stat-val">22.1 GiB</div>
-                      <div id="statMemSub" class="kd-stat-sub">69% · 32.0 GiB</div>
-                      <canvas id="sparkMem" class="kd-spark" aria-hidden="true"></canvas>
-                    </div>
-                    <div class="kd-stat-card">
-                      <div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-disk)"></span>Disk</span><span>100 MiB/s</span></div>
-                      <div id="statDiskVal" class="kd-stat-val">18.4 MiB/s</div>
-                      <div id="statDiskSub" class="kd-stat-sub">NVMe · 7% active</div>
-                      <canvas id="sparkDisk" class="kd-spark" aria-hidden="true"></canvas>
-                    </div>
-                    <div class="kd-stat-card">
-                      <div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-net)"></span>Network</span><span>50 MiB/s</span></div>
-                      <div id="statNetVal" class="kd-stat-val">14.2 MiB/s</div>
-                      <div id="statNetSub" class="kd-stat-sub">Rx 9.9 · Tx 4.3</div>
-                      <canvas id="sparkNet" class="kd-spark" aria-hidden="true"></canvas>
-                    </div>
-                    <div class="kd-stat-card">
-                      <div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-gpu)"></span>GPU</span><span>100%</span></div>
-                      <div id="statGpuVal" class="kd-stat-val">24%</div>
-                      <div id="statGpuSub" class="kd-stat-sub">Apple M5 10C · 50 °C</div>
-                      <canvas id="sparkGpu" class="kd-spark" aria-hidden="true"></canvas>
-                    </div>
+                    <div class="kd-stat-card"><div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-accent)"></span>CPU</span><span>100%</span></div><div id="statCpuVal" class="kd-stat-val">41%</div><div id="statCpuSub" class="kd-stat-sub">3.42 GHz · 28 W</div><canvas id="sparkCpu" class="kd-spark" aria-hidden="true"></canvas></div>
+                    <div class="kd-stat-card"><div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-mem)"></span>Memory</span><span>32 GiB</span></div><div id="statMemVal" class="kd-stat-val">22.1 GiB</div><div id="statMemSub" class="kd-stat-sub">69% · 32.0 GiB</div><canvas id="sparkMem" class="kd-spark" aria-hidden="true"></canvas></div>
+                    <div class="kd-stat-card"><div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-disk)"></span>Disk</span><span>100 MiB/s</span></div><div id="statDiskVal" class="kd-stat-val">18.4 MiB/s</div><div id="statDiskSub" class="kd-stat-sub">NVMe · 7% active</div><canvas id="sparkDisk" class="kd-spark" aria-hidden="true"></canvas></div>
+                    <div class="kd-stat-card"><div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-net)"></span>Network</span><span>50 MiB/s</span></div><div id="statNetVal" class="kd-stat-val">14.2 MiB/s</div><div id="statNetSub" class="kd-stat-sub">Rx 9.9 · Tx 4.3</div><canvas id="sparkNet" class="kd-spark" aria-hidden="true"></canvas></div>
+                    <div class="kd-stat-card"><div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-gpu)"></span>GPU</span><span>100%</span></div><div id="statGpuVal" class="kd-stat-val">24%</div><div id="statGpuSub" class="kd-stat-sub">Apple Silicon 10C · 50 °C</div><canvas id="sparkGpu" class="kd-spark" aria-hidden="true"></canvas></div>
                   </div>
 
                   <div class="kd-body">
                     <div id="kdDemoContent" class="kd-panel"></div>
-
                     <aside class="kd-panel kd-specs" aria-label="Host Specifications">
-                      <strong style="font-size:12px">本机配置 / Mac</strong>
-                      <div class="kd-spec-card">
-                        <div class="kd-spec-label">处理器 / Chip</div>
-                        <div class="kd-spec-val">Apple M5 · 10 核 (4P + 6E) · arm64</div>
-                      </div>
-                      <div class="kd-spec-card">
-                        <div class="kd-spec-label">统一内存 / Memory</div>
-                        <div class="kd-spec-val">32.0 GiB LPDDR5 · macOS 27.0</div>
-                      </div>
-                      <div class="kd-spec-card">
-                        <div class="kd-spec-label">存储 / NVMe SSD</div>
-                        <div class="kd-spec-val">APPLE SSD AP1024Z · 1 TB · TRIM</div>
-                      </div>
-                      <div class="kd-spec-card">
-                        <div class="kd-spec-label">图形处理器 / GPU</div>
-                        <div class="kd-spec-val">Apple M5 · 10 Core AGXMetal</div>
-                      </div>
+                      <strong style="font-size:12px">Sample Host Preview</strong>
+                      <div class="kd-spec-card"><div class="kd-spec-label">Processor / Chip</div><div class="kd-spec-val">Apple Silicon · 10 Core (4P + 6E) · arm64</div></div>
+                      <div class="kd-spec-card"><div class="kd-spec-label">Memory</div><div class="kd-spec-val">32.0 GiB Unified · macOS 15</div></div>
+                      <div class="kd-spec-card"><div class="kd-spec-label">Storage / NVMe SSD</div><div class="kd-spec-val">NVMe Controller · 1 TB · TRIM</div></div>
+                      <div class="kd-spec-card"><div class="kd-spec-label">Graphics / GPU</div><div class="kd-spec-val">10-Core Integrated Metal GPU</div></div>
                     </aside>
                   </div>
 
                   <div class="kd-statusbar">
-                    <span>v1.0.0 · Threads 5,777 · Open FDs 11,649 · Swap 18.4 GiB</span>
-                    <span>1.0s Live · Local Only</span>
+                    <span>v1.0.0 · Sample Preview · Local Only</span>
+                    <span>1.0s Live · Zero Telemetry</span>
                   </div>
                 </div>
                 <div class="stage-glare" aria-hidden="true"></div>
@@ -205,31 +191,14 @@
     <section id="features" class="section spatial-unfold">
       <div class="site-wrap">
         <div class="section-head">
-          <h2 data-i18n="pillars.title">从系统内核到像素渲染，全链路原生</h2>
-          <p class="section-desc" data-i18n="pillars.desc">告别 Electron 内存膨胀与传统任务管理器的 60 秒失忆，在 macOS 与 Windows 上把真实算力脉搏放回桌面。</p>
+          <h2 data-i18n="pillars.title">Native from OS probes to every pixel across all 3 platforms</h2>
+          <p class="section-desc" data-i18n="pillars.desc">No Electron bloat and no 60-second amnesia. Inspect hybrid cores, watts, sockets, and spikes natively on macOS, Windows, and Linux.</p>
         </div>
-
         <div class="pillar-grid">
-          <article class="card pillar-card" data-spotlight>
-            <div class="pillar-stat figures">4P + 6E</div>
-            <h3 data-i18n="p1.title">混合大小核全拓扑</h3>
-            <p data-i18n="p1.desc">macOS 精确区分 P/E 核心与 IOHID/AGX 指标；Windows 通过 GetLogicalProcessorInformationEx、DXGI 与 PDH 采集全核、GPU 与内存组成。</p>
-          </article>
-          <article class="card pillar-card" data-spotlight>
-            <div class="pillar-stat figures">30 Days</div>
-            <h3 data-i18n="p2.title">30 天本地历史引擎</h3>
-            <p data-i18n="p2.desc">SQLite WAL 每 5 秒聚合写入，不占后台算力。点击历史曲线任意时刻，立即回看当时是谁吃满了 CPU 或内存。</p>
-          </article>
-          <article class="card pillar-card" data-spotlight>
-            <div class="pillar-stat figures">15 MiB</div>
-            <h3 data-i18n="p3.title">高效诊断工具链</h3>
-            <p data-i18n="p3.desc">文件无法删除？拖入窗口 1 秒定位占用句柄（libproc / Restart Manager）；TCP/UDP 端口筛选、后台服务治理与能效模式规则一应俱全。</p>
-          </article>
-          <article class="card pillar-card" data-spotlight>
-            <div class="pillar-stat figures">7 Styles</div>
-            <h3 data-i18n="p4.title">7 套设计语言随心切换</h3>
-            <p data-i18n="p4.desc">曜石、Apple 原生通透、极光玻璃、Carbon 工业、Material You、瑞士极简、新粗野主义，全面支持深浅色。</p>
-          </article>
+          <article class="card pillar-card" data-spotlight><div class="pillar-stat figures">4P + 6E</div><h3 data-i18n="p1.title">Hybrid Core Topology &amp; Sensors</h3><p data-i18n="p1.desc">Separates P/E cores &amp; IOHID/AGX on macOS, reads hybrid cores/DXGI/PDH on Windows, and parses /proc/stat, cpu_capacity, DRM, and RAPL on Linux.</p></article>
+          <article class="card pillar-card" data-spotlight><div class="pillar-stat figures">30 Days</div><h3 data-i18n="p2.title">30-Day SQLite History</h3><p data-i18n="p2.desc">Writes 5-second aggregated frames in WAL mode. Click any point on the timeline to see which process spiked CPU or RAM.</p></article>
+          <article class="card pillar-card" data-spotlight><div class="pillar-stat figures">3 OSes</div><h3 data-i18n="p3.title">Built-in Diagnostics</h3><p data-i18n="p3.desc">Drop a locked file to trace holding PIDs (libproc / Restart Manager / /proc/fd), inspect live TCP/UDP sockets, and govern services &amp; startup rules.</p></article>
+          <article class="card pillar-card" data-spotlight><div class="pillar-stat figures">7 Styles</div><h3 data-i18n="p4.title">7 Curated UI Themes</h3><p data-i18n="p4.desc">Switch effortlessly between Obsidian, Apple Vibrancy, Aurora Glass, IBM Carbon, Material You, Swiss Editorial, and Neo-Brutalism.</p></article>
         </div>
       </div>
     </section>
@@ -237,27 +206,22 @@
     <section id="themes" class="section spatial-unfold">
       <div class="site-wrap">
         <div class="section-head">
-          <h2 data-i18n="themes.title">实机渲染 · 7 套 UI 主题风格一览</h2>
-          <p class="section-desc" data-i18n="themes.desc">以下为 HogWatch 实机渲染的 7 套设计体系（由跨平台同一套 theme-tokens 驱动，macOS 与 Windows 保持一致视觉规范）。</p>
+          <h2 data-i18n="themes.title">Real captures across all 7 UI theme styles</h2>
+          <p class="section-desc" data-i18n="themes.desc">Driven by the shared cross-platform theme-tokens specification for consistent materials, radii, borders, and shadows on macOS, Windows, and Linux.</p>
         </div>
-
         <div class="gallery-tabs" role="tablist">
-          <button type="button" class="gallery-tab" role="tab" data-gallery-id="obsidian" aria-selected="true">曜石控制台</button>
-          <button type="button" class="gallery-tab" role="tab" data-gallery-id="apple" aria-selected="false">Apple 原生通透</button>
-          <button type="button" class="gallery-tab" role="tab" data-gallery-id="aurora" aria-selected="false">极光玻璃态</button>
-          <button type="button" class="gallery-tab" role="tab" data-gallery-id="carbon" aria-selected="false">碳素工业网格</button>
-          <button type="button" class="gallery-tab" role="tab" data-gallery-id="material" aria-selected="false">质感莫兰迪</button>
-          <button type="button" class="gallery-tab" role="tab" data-gallery-id="swiss" aria-selected="false">瑞士极简网格</button>
-          <button type="button" class="gallery-tab" role="tab" data-gallery-id="neobrutal" aria-selected="false">新粗野主义</button>
-          <button type="button" class="gallery-tab" role="tab" data-gallery-id="gallery" aria-selected="false">设置画廊</button>
+          <button type="button" class="gallery-tab" role="tab" data-gallery-id="obsidian" aria-selected="true">Obsidian Deck</button>
+          <button type="button" class="gallery-tab" role="tab" data-gallery-id="apple" aria-selected="false">Apple Vibrancy</button>
+          <button type="button" class="gallery-tab" role="tab" data-gallery-id="aurora" aria-selected="false">Aurora Glass</button>
+          <button type="button" class="gallery-tab" role="tab" data-gallery-id="carbon" aria-selected="false">Carbon Precision</button>
+          <button type="button" class="gallery-tab" role="tab" data-gallery-id="material" aria-selected="false">Material Tonal</button>
+          <button type="button" class="gallery-tab" role="tab" data-gallery-id="swiss" aria-selected="false">Swiss Editorial</button>
+          <button type="button" class="gallery-tab" role="tab" data-gallery-id="neobrutal" aria-selected="false">Neo-Brutalism</button>
+          <button type="button" class="gallery-tab" role="tab" data-gallery-id="gallery" aria-selected="false">Theme Gallery</button>
         </div>
-
         <div id="galleryStage" class="gallery-stage">
-          <img id="galleryImg" src="assets/screens/processes-dark.png" alt="HogWatch macOS screenshot" width="1280" height="800" loading="lazy">
-          <div class="gallery-caption">
-            <span id="galleryCaption">曜石控制台 · 深空高对比度精密进程视图</span>
-            <span class="figures">1440 × 900 · Native SwiftUI Capture</span>
-          </div>
+          <img id="galleryImg" src="assets/screens/processes-dark.webp" alt="HogWatch Obsidian Deck dark mode interface showing grouped processes and live heatmap" width="1600" height="1000" loading="lazy" decoding="async">
+          <div class="gallery-caption"><span id="galleryCaption">Obsidian Deck · High-contrast slate telemetry &amp; heatmaps</span><span class="figures">1600 × 1000 · Native UI Capture</span></div>
         </div>
       </div>
     </section>
@@ -265,15 +229,14 @@
     <section class="section spatial-unfold">
       <div class="site-wrap">
         <div class="section-head">
-          <h2 data-i18n="bento.title">文件占用、端口连接与后台守护，一屏解决</h2>
-          <p class="section-desc" data-i18n="bento.desc">不再为了一个无法卸载的磁盘或占用的 8080 端口打开三个终端窗口。</p>
+          <h2 data-i18n="bento.title">File locks, sockets, and background services in one place</h2>
+          <p class="section-desc" data-i18n="bento.desc">Stop juggling OS monitors, lsof, and service consoles across three terminal tabs.</p>
         </div>
-
         <div class="bento-grid">
           <div class="card drop-sim" data-spotlight>
-            <h3 style="font-weight:620;font-size:1.05rem" data-i18n="locker.title">拖入或点击文件，立即查出谁在占用</h3>
+            <h3 style="font-weight:620;font-size:1.05rem" data-i18n="locker.title">Drop or pick a file to inspect holding processes</h3>
             <div id="dropSimZone" class="drop-zone">
-              <div style="font-size:0.86rem;color:var(--ink-2)" data-i18n="locker.hint">支持任意文件或目录，macOS 直连 libproc / lsof，Windows 调用 Restart Manager API</div>
+              <div style="font-size:0.86rem;color:var(--ink-2)" data-i18n="locker.hint">Backed by libproc / lsof (macOS), Restart Manager (Windows), and /proc/&lt;pid&gt;/fd (Linux)</div>
               <div class="sample-files">
                 <button type="button" class="file-chip is-active" data-sample-file="Q4-Design.fig">Q4-Design.fig</button>
                 <button type="button" class="file-chip" data-sample-file="Release-Build.dmg">Release-Build.dmg</button>
@@ -282,20 +245,10 @@
             </div>
             <div id="lockerResults" class="locker-list"></div>
           </div>
-
           <div class="mini-stack">
-            <article class="card" data-spotlight>
-              <h3 style="font-weight:620;margin-bottom:6px" data-i18n="feat.trayTitle">5 款系统托盘样式与桌面 HUD</h3>
-              <p style="font-size:0.88rem;color:var(--ink-2)" data-i18n="feat.trayDesc">包含实时柱状走势、双环仪表、数字百分比与 CPU 速率驱动奔跑小猫，macOS 菜单栏与 Windows 系统托盘同款呈现。</p>
-            </article>
-            <article class="card" data-spotlight>
-              <h3 style="font-weight:620;margin-bottom:6px" data-i18n="feat.svcTitle">服务、计划任务与启动项治理</h3>
-              <p style="font-size:0.88rem;color:var(--ink-2)" data-i18n="feat.svcDesc">统一管理 macOS launchd / 登录项与 Windows SCM 服务 / 注册表 Run32 / 计划任务，自动标出失效可执行目标。</p>
-            </article>
-            <article class="card" data-spotlight>
-              <h3 style="font-weight:620;margin-bottom:6px" data-i18n="feat.ruleTitle">进程自动化规则与能效核调度</h3>
-              <p style="font-size:0.88rem;color:var(--ink-2)" data-i18n="feat.ruleDesc">支持启动时自动调节优先级或切入能效模式（macOS PRIO_DARWIN_BG 与 Windows EcoQoS）。</p>
-            </article>
+            <article class="card" data-spotlight><h3 style="font-weight:620;margin-bottom:6px" data-i18n="feat.trayTitle">5 System Tray Styles &amp; Desktop HUD</h3><p style="font-size:0.88rem;color:var(--ink-2)" data-i18n="feat.trayDesc">Spark columns, dual-ring gauge, CPU%, and running cat across macOS Menu Bar, Windows Tray, and Linux StatusNotifierItem (ksni).</p></article>
+            <article class="card" data-spotlight><h3 style="font-weight:620;margin-bottom:6px" data-i18n="feat.svcTitle">Services &amp; Startup Audit</h3><p style="font-size:0.88rem;color:var(--ink-2)" data-i18n="feat.svcDesc">Manage launchd / Login Items (macOS), SCM / Run32 / Task Scheduler (Windows), and systemd units / XDG .desktop entries (Linux).</p></article>
+            <article class="card" data-spotlight><h3 style="font-weight:620;margin-bottom:6px" data-i18n="feat.ruleTitle">Process Rules &amp; Efficiency Mode</h3><p style="font-size:0.88rem;color:var(--ink-2)" data-i18n="feat.ruleDesc">Auto-apply PRIO_DARWIN_BG (macOS), EcoQoS (Windows), or nice + SCHED_BATCH (Linux) when matching processes launch.</p></article>
           </div>
         </div>
       </div>
@@ -304,20 +257,18 @@
     <section id="mcp" class="section spatial-unfold">
       <div class="site-wrap">
         <div class="section-head">
-          <h2 data-i18n="mcp.title">让 Claude / Cursor / Codex 安全读懂双平台状态</h2>
-          <p class="section-desc" data-i18n="mcp.desc">内置 --mcp 只读服务，默认严格关闭。开启后在 macOS（0600 Unix Socket）或 Windows（当前用户 SID DACL Named Pipe）本地响应查询并全量脱敏。</p>
+          <h2 data-i18n="mcp.title">Let Claude, Cursor, or Codex inspect all 3 platforms safely</h2>
+          <p class="section-desc" data-i18n="mcp.desc">Opt-in --mcp server (OFF by default) over a 0600 Unix socket on macOS/Linux or a current-user SID DACL Named Pipe on Windows with strict redaction.</p>
         </div>
-
         <div class="mcp-grid">
           <div>
             <div class="mcp-prompts">
-              <button type="button" class="prompt-btn is-active" data-mcp-prompt="0">“我电脑 15:08 突然发烫掉帧，刚才发生了什么？”</button>
-              <button type="button" class="prompt-btn" data-mcp-prompt="1">“当前谁把统一内存吃到了 86%？给我优化建议。”</button>
-              <button type="button" class="prompt-btn" data-mcp-prompt="2">“检查一下有哪些无效启动项或异常后台服务。”</button>
+              <button type="button" class="prompt-btn is-active" data-mcp-prompt="0">“Why did my machine heat up and throttle around 15:08?”</button>
+              <button type="button" class="prompt-btn" data-mcp-prompt="1">“Which processes are driving unified memory to 86% right now?”</button>
+              <button type="button" class="prompt-btn" data-mcp-prompt="2">“Check for broken startup items or stale background services.”</button>
             </div>
-            <p style="font-size:0.86rem;color:var(--ink-2);line-height:1.6" data-i18n="mcp.privacy">安全边界：绝不向 AI 暴露命令行参数、系统用户名、真实 IP/MAC、硬件序列号与打开文件列表，主目录自动脱敏为 ~。</p>
+            <p style="font-size:0.86rem;color:var(--ink-2);line-height:1.6" data-i18n="mcp.privacy">Privacy boundary: never exposes command lines, usernames, IPs/MACs, hardware serials, or open file lists (/Users and /home redact automatically).</p>
           </div>
-
           <div class="mcp-terminal">
             <span id="mcpToolOut" class="mcp-tool-tag">tools/call -&gt; history_anomalies</span>
             <pre id="mcpAnswerOut" class="mcp-answer"></pre>
@@ -327,7 +278,7 @@
                 <button type="button" class="style-pill is-active" data-mcp-os="mac" aria-pressed="true" data-i18n="mcp.platformMac">macOS</button>
                 <button type="button" class="style-pill" data-mcp-os="win" aria-pressed="false" data-i18n="mcp.platformWin">Windows</button>
                 <button type="button" class="style-pill" data-mcp-os="linux" aria-pressed="false" data-i18n="mcp.platformLinux">Linux</button>
-                <button type="button" class="btn is-small" data-copy-target="mcpConfigCode" style="height:26px;font-size:11px;color:#f1f5f9;border-color:rgba(255,255,255,0.2)" data-i18n="mcp.copyConfig">复制 MCP 配置</button>
+                <button type="button" class="btn is-small" data-copy-target="mcpConfigCode" style="height:26px;font-size:11px;color:#f1f5f9;border-color:rgba(255,255,255,0.2)" data-i18n="mcp.copyConfig">Copy MCP Config</button>
               </div>
             </div>
             <pre id="mcpConfigCode" class="code-box">{
@@ -343,97 +294,57 @@
       </div>
     </section>
 
-    <section id="pricing" class="section spatial-unfold">
+    <section id="download" class="section spatial-unfold">
       <div class="site-wrap">
         <div class="section-head">
-          <h2 data-i18n="pricing.title">完全免费开源 · 三平台全架构下载与编译</h2>
-          <p class="section-desc" data-i18n="pricing.desc">全仓遵循 GNU AGPL-3.0 协议开放（无任何收费墙或闭源限制）。可直接下载 GitHub Releases 预编译包，或在本地一键从源码构建。</p>
+          <h2 data-i18n="pricing.title">Completely free &amp; open source across all 3 platforms</h2>
+          <p class="section-desc" data-i18n="pricing.desc">Licensed under GNU AGPL-3.0 with zero paywalls, trials, or telemetry. Download pre-built binaries from GitHub Releases or compile below.</p>
         </div>
-
         <div class="pricing-grid">
           <article class="card price-card" data-spotlight>
             <span class="price-badge" data-i18n="tier1.badge">macOS · Swift 6</span>
             <h3 style="font-size:1.12rem;font-weight:640" data-i18n="tier1.name">HogWatch for macOS</h3>
-            <div>
-              <div class="price-amount figures" data-i18n="tier1.price">macOS 14+</div>
-              <div class="price-sub" data-i18n="tier1.sub">Apple Silicon (M1–M5) &amp; Intel x64</div>
-            </div>
-            <div class="price-list">
-              <span data-i18n="tier1.f1">• 原生 SwiftUI + Mach / libproc / IOKit 采集</span>
-              <span data-i18n="tier1.f2">• P/E 核脉搏、IOHID 温度、AGX GPU 与 launchd 治理</span>
-              <span data-i18n="tier1.f3">• 预编译 HogWatch-macos-arm64 / x86_64.zip</span>
-            </div>
-            <a class="btn" href="https://github.com/TheLastSheep/hogwatch/releases" target="_blank" rel="noopener" data-i18n="tier1.cta">下载 macOS 版</a>
+            <div><div class="price-amount figures" data-i18n="tier1.price">macOS 14+</div><div class="price-sub" data-i18n="tier1.sub">Apple Silicon (M1–M5) &amp; Intel x64</div></div>
+            <div class="price-list"><span data-i18n="tier1.f1">• Native SwiftUI + Mach / libproc / IOKit</span><span data-i18n="tier1.f2">• P/E cores, IOHID sensors, AGX GPU &amp; launchd control</span><span data-i18n="tier1.f3">• Pre-built HogWatch-macos-arm64 / x86_64.zip</span></div>
+            <a class="btn" href="https://github.com/TheLastSheep/hogwatch/releases" target="_blank" rel="noopener" data-i18n="tier1.cta">Download macOS Build</a>
           </article>
-
           <article class="card price-card is-featured" data-spotlight>
             <span class="price-badge" data-i18n="tier2.badge">Windows · Clean-Room Rust</span>
             <h3 style="font-size:1.12rem;font-weight:640" data-i18n="tier2.name">HogWatch for Windows</h3>
-            <div>
-              <div class="price-amount figures" data-i18n="tier2.price">Win 10 / 11</div>
-              <div class="price-sub" data-i18n="tier2.sub">x64 · x86 32 位 · ARM64 / ARM64EC</div>
-            </div>
-            <div class="price-list">
-              <span data-i18n="tier2.f1">• 原生 Win32 / Wdk / DXGI / PDH / Restart Manager</span>
-              <span data-i18n="tier2.f2">• SCM 服务、EcoQoS、Mica/Acrylic 与 wgpu DX12 后端</span>
-              <span data-i18n="tier2.f3">• 预编译三架构 .exe（附 SHA256SUMS 校验）</span>
-            </div>
-            <a class="btn is-primary" href="https://github.com/TheLastSheep/hogwatch/releases" target="_blank" rel="noopener" data-i18n="tier2.cta">前往 Releases 下载</a>
+            <div><div class="price-amount figures" data-i18n="tier2.price">Win 10 / 11</div><div class="price-sub" data-i18n="tier2.sub">x64 · x86 32-bit · ARM64 / ARM64EC</div></div>
+            <div class="price-list"><span data-i18n="tier2.f1">• Native Win32 / Wdk / DXGI / PDH / Restart Manager</span><span data-i18n="tier2.f2">• SCM services, EcoQoS, Mica/Acrylic &amp; wgpu DX12</span><span data-i18n="tier2.f3">• Pre-built .exe binaries with SHA256SUMS</span></div>
+            <a class="btn is-primary" href="https://github.com/TheLastSheep/hogwatch/releases" target="_blank" rel="noopener" data-i18n="tier2.cta">Open GitHub Releases</a>
           </article>
-
           <article class="card price-card" data-spotlight>
             <span class="price-badge" data-i18n="tier3.badge">Linux · Clean-Room Rust</span>
             <h3 style="font-size:1.12rem;font-weight:640" data-i18n="tier3.name">HogWatch for Linux</h3>
-            <div>
-              <div class="price-amount figures" data-i18n="tier3.price">x86_64 &amp; ARM64</div>
-              <div class="price-sub" data-i18n="tier3.sub">X11 / Wayland · Ubuntu / Debian / Arch 等</div>
-            </div>
-            <div class="price-list">
-              <span data-i18n="tier3.f1">• 原生 /proc / /sys / DRM GPU / RAPL / netlink-proc 采集</span>
-              <span data-i18n="tier3.f2">• systemd 服务、XDG .desktop 自启动与 ksni 托盘</span>
-              <span data-i18n="tier3.f3">• 预编译 hogwatch-linux-x86_64 / aarch64.tar.gz</span>
-            </div>
-            <a class="btn" href="https://github.com/TheLastSheep/hogwatch/releases" target="_blank" rel="noopener" data-i18n="tier3.cta">下载 Linux 版</a>
+            <div><div class="price-amount figures" data-i18n="tier3.price">x86_64 &amp; ARM64</div><div class="price-sub" data-i18n="tier3.sub">X11 / Wayland · Ubuntu / Debian / Arch</div></div>
+            <div class="price-list"><span data-i18n="tier3.f1">• Native /proc / /sys / DRM GPU / RAPL / netlink-proc</span><span data-i18n="tier3.f2">• systemd services, XDG .desktop &amp; ksni D-Bus tray</span><span data-i18n="tier3.f3">• Pre-built hogwatch-linux-x86_64 / aarch64.tar.gz</span></div>
+            <a class="btn" href="https://github.com/TheLastSheep/hogwatch/releases" target="_blank" rel="noopener" data-i18n="tier3.cta">Download Linux Build</a>
           </article>
         </div>
-
         <div id="build-cli" class="cli-strip">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0">
             <div style="display:flex;gap:6px">
-              <button type="button" class="style-pill is-active" data-cli-os="mac" aria-pressed="true" data-i18n="cli.platformMac">macOS 构建</button>
-              <button type="button" class="style-pill" data-cli-os="win" aria-pressed="false" data-i18n="cli.platformWin">Windows 构建</button>
-              <button type="button" class="style-pill" data-cli-os="linux" aria-pressed="false" data-i18n="cli.platformLinux">Linux 构建</button>
+              <button type="button" class="style-pill is-active" data-cli-os="mac" aria-pressed="true" data-i18n="cli.platformMac">macOS Build</button>
+              <button type="button" class="style-pill" data-cli-os="win" aria-pressed="false" data-i18n="cli.platformWin">Windows Build</button>
+              <button type="button" class="style-pill" data-cli-os="linux" aria-pressed="false" data-i18n="cli.platformLinux">Linux Build</button>
             </div>
             <code id="buildCmdCode">bash scripts/build-dmg.sh</code>
           </div>
-          <button type="button" class="btn is-small" data-copy-target="buildCmdCode" data-i18n="dialogCopy">复制</button>
+          <button type="button" class="btn is-small" data-copy-target="buildCmdCode" data-i18n="dialogCopy">Copy</button>
         </div>
       </div>
     </section>
 
     <section id="faq" class="section spatial-unfold">
       <div class="site-wrap">
-        <div class="section-head">
-          <h2 data-i18n="faq.title">常见问题</h2>
-        </div>
-
+        <div class="section-head"><h2 data-i18n="faq.title">Frequently Asked Questions</h2></div>
         <div class="accordion">
-          <details open>
-            <summary data-i18n="faq.q1">HogWatch 需要内核驱动或关闭系统安全保护吗？</summary>
-            <div class="faq-body" data-i18n="faq.a1">不需要。macOS 仅调用用户态 Darwin 接口（无需关闭 SIP）；Windows 使用用户态 Win32/Wdk/DXGI/PDH/Restart Manager；Linux 读取用户态 /proc、/sys 与 systemctl，三平台均零内核驱动。</div>
-          </details>
-          <details>
-            <summary data-i18n="faq.q2">它和系统自带任务管理器 / 活动监视器有何不同？</summary>
-            <div class="faq-body" data-i18n="faq.a2">系统自带工具通常缺少 30 天 SQLite 历史回放、文件占用一键溯源、跨平台一致的 7 套设计主题、进程自动化能效规则与只读 MCP AI 诊断接口。</div>
-          </details>
-          <details>
-            <summary data-i18n="faq.q3">开启 AI 访问（--mcp）会把我的敏感信息发给大模型吗？</summary>
-            <div class="faq-body" data-i18n="faq.a3">AI 访问默认关闭。开启后，macOS/Linux 仅监听 0600 本地 Unix Socket，Windows 仅授权当前用户 SID 的本地 Named Pipe；响应会强制脱敏命令行、用户名、IP/MAC 与设备序列号。</div>
-          </details>
-          <details>
-            <summary data-i18n="faq.q4">HogWatch 完全免费开源吗？三平台采用什么许可？</summary>
-            <div class="faq-body" data-i18n="faq.a4">是的，全仓源码与全部功能以 GNU AGPL-3.0 协议完全免费开源（无收费版本、无遥测）。Windows 与 Linux 端置于 windows/ 目录采用洁净室 Rust 实现，所有第三方 crate 通过 cargo-deny 限制为 MIT/Apache-2.0 等宽松协议。</div>
-          </details>
+          <details open><summary data-i18n="faq.q1">Does HogWatch require kernel drivers or disabling SIP?</summary><div class="faq-body" data-i18n="faq.a1">No. macOS uses user-space Darwin APIs without disabling SIP; Windows uses user-mode Win32/Wdk/DXGI/PDH/Restart Manager; Linux reads user-space /proc, /sys, and systemctl with zero kernel drivers.</div></details>
+          <details><summary data-i18n="faq.q2">How does it compare to built-in OS monitors?</summary><div class="faq-body" data-i18n="faq.a2">Built-in monitors lack 30-day SQLite drill-down, drag-and-drop file lock inspection, 7 consistent visual themes, process efficiency rules, and local read-only MCP AI diagnostics.</div></details>
+          <details><summary data-i18n="faq.q3">Does enabling AI MCP access leak sensitive system data?</summary><div class="faq-body" data-i18n="faq.a3">AI access is disabled by default. When enabled, macOS/Linux use a 0600 Unix socket and Windows uses a current-user SID DACL Named Pipe; responses redact command lines, usernames, IPs/MACs, and serial numbers.</div></details>
+          <details><summary data-i18n="faq.q4">Is HogWatch completely free and how is the Rust codebase licensed?</summary><div class="faq-body" data-i18n="faq.a4">Yes—100% free and open source under GNU AGPL-3.0 with zero paid tiers or telemetry. Windows &amp; Linux editions live under windows/ as clean-room Rust gated by cargo-deny permissive third-party licenses.</div></details>
         </div>
       </div>
     </section>
@@ -441,12 +352,13 @@
 
   <footer class="site-footer">
     <div class="site-wrap footer-inner">
-      <span data-i18n="footer.copy">GNU AGPL-3.0 · Copyright © 2026 HogWatch · 免费开源跨平台系统工作台（macOS · Windows · Linux）</span>
+      <span data-i18n="footer.copy">GNU AGPL-3.0 · Copyright © 2026 HogWatch · Free &amp; Open-Source System Monitor (macOS · Windows · Linux)</span>
       <div class="footer-links">
         <a href="https://github.com/TheLastSheep/hogwatch" target="_blank" rel="noopener">GitHub</a>
-        <a href="#mcp" data-i18n="footer.mcp">MCP 工具文档</a>
-        <a href="#faq" data-i18n="footer.privacy">隐私声明：零上报</a>
-        <a href="#pricing" data-i18n="footer.license">AGPL-3.0 开源协议</a>
+        <a href="https://github.com/TheLastSheep/hogwatch/blob/main/PRIVACY.md" target="_blank" rel="noopener" data-i18n="footer.privacy">Zero Telemetry</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="#mcp" data-i18n="footer.mcp">MCP Spec</a>
+        <a href="#download" data-i18n="footer.license">GNU AGPL-3.0</a>
       </div>
     </div>
   </footer>

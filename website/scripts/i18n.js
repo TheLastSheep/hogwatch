@@ -218,27 +218,19 @@
 
   window.HogWatchI18n = {
     getLang() {
-      const saved = localStorage.getItem("hogwatch-lang");
-      if (saved === "zh-CN" || saved === "en") return saved;
-      return navigator.language && navigator.language.toLowerCase().startsWith("zh") ? "zh-CN" : "en";
+      return document.documentElement.lang === "zh-CN" ? "zh-CN" : "en";
     },
     t(key, lang = this.getLang()) {
-      return (dict[lang] && dict[lang][key]) || dict["zh-CN"][key] || key;
+      return (dict[lang] && dict[lang][key]) || dict["en"][key] || key;
     },
     apply(lang) {
       document.documentElement.lang = lang;
-      localStorage.setItem("hogwatch-lang", lang);
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         el.textContent = this.t(el.getAttribute("data-i18n"), lang);
       });
       document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
         el.setAttribute("placeholder", this.t(el.getAttribute("data-i18n-placeholder"), lang));
       });
-      const langBtn = document.getElementById("langToggleBtn");
-      if (langBtn) {
-        langBtn.textContent = lang === "zh-CN" ? "EN" : "中文";
-        langBtn.setAttribute("aria-label", lang === "zh-CN" ? "Switch to English" : "切换到简体中文");
-      }
       window.dispatchEvent(new CustomEvent("hogwatch:langchange", { detail: { lang } }));
     }
   };

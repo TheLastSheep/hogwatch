@@ -186,7 +186,7 @@
     set("statNetVal", `${net.toFixed(1)} MiB/s`);
     set("statNetSub", `Rx ${(net * 0.7).toFixed(1)} · Tx ${(net * 0.3).toFixed(1)}`);
     set("statGpuVal", `${Math.round(gpu)}%`);
-    set("statGpuSub", `Apple M5 10C · ${Math.round(44 + gpu * 0.25)} °C`);
+    set("statGpuSub", `Apple Silicon 10C · ${Math.round(44 + gpu * 0.25)} °C`);
 
     drawSpark("sparkCpu", state.cpuSeries, "--dw-accent", 100);
     drawSpark("sparkMem", state.memSeries, "--dw-mem", 100);
@@ -199,7 +199,7 @@
     const host = document.getElementById("kdDemoContent");
     if (!host) return;
     const q = state.search.trim().toLowerCase();
-    const lang = window.HogWatchI18n ? window.HogWatchI18n.getLang() : "zh-CN";
+    const lang = window.HogWatchI18n ? window.HogWatchI18n.getLang() : "en";
     const isZh = lang === "zh-CN";
 
     if (state.tab === "processes") {
@@ -244,7 +244,7 @@
       });
       host.innerHTML = `
         <div style="padding:12px 12px 4px;display:flex;justify-content:space-between;align-items:center">
-          <strong>Apple M5 · 10 Cores (4 P-Core + 6 E-Core)</strong>
+          <strong>Apple Silicon · 10 Cores (4 P-Core + 6 E-Core)</strong>
           <span class="kd-proc-pill">${Math.round(cpu)}% · 68 °C</span>
         </div>
         <div class="kd-core-grid">
