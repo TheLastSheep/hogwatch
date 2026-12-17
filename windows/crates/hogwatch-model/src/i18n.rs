@@ -1,0 +1,215 @@
+use crate::settings::AppLanguage;
+
+/// Translates a UI key into Simplified Chinese (`zh-Hans`) or English (`en`).
+/// Falls back to `key` unchanged if an unknown key is requested.
+pub fn tr(lang: AppLanguage, key: &str) -> &str {
+    lookup(lang, key).unwrap_or(key)
+}
+
+/// Looks up a known UI translation string without allocating.
+pub fn lookup(lang: AppLanguage, key: &str) -> Option<&'static str> {
+    let pair = match key {
+        "app.name" => ("HogWatch", "HogWatch"),
+        "app.tagline" => (
+            "高密度实时系统监控与性能诊断工作台",
+            "High-Density System Monitor & Diagnostic Workbench",
+        ),
+        "status.loading" => (
+            "正在采集首帧系统遥测...",
+            "Collecting initial telemetry sample...",
+        ),
+        "status.elevated" => ("管理员权限", "Elevated"),
+        "status.standard" => ("标准权限", "Standard"),
+
+        "nav.group.primary" => ("监控视图", "Monitor"),
+        "nav.group.utility" => ("工具与配置", "Utility"),
+        "nav.processes" => ("进程", "Processes"),
+        "nav.performance" => ("性能", "Performance"),
+        "nav.history" => ("历史", "History"),
+        "nav.network" => ("网络", "Network"),
+        "nav.services" => ("服务", "Services"),
+        "nav.startup" => ("启动项", "Startup"),
+        "nav.components" => ("组件", "Components"),
+        "nav.settings" => ("设置", "Settings"),
+        "nav.about" => ("关于", "About"),
+
+        "metric.cpu" => ("CPU", "CPU"),
+        "metric.memory" => ("内存", "Memory"),
+        "metric.disk" => ("磁盘", "Disk"),
+        "metric.network" => ("网络", "Network"),
+        "metric.gpu" => ("GPU", "GPU"),
+        "metric.battery" => ("电池", "Battery"),
+        "metric.threads" => ("线程", "Threads"),
+        "metric.handles" => ("句柄", "Handles"),
+        "metric.uptime" => ("运行时间", "Uptime"),
+        "metric.swap" => ("交换内存", "Swap"),
+        "metric.temperature" => ("温度", "Temperature"),
+        "metric.power" => ("功耗", "Power"),
+        "metric.processes" => ("进程数", "Processes"),
+        "metric.user" => ("用户态", "User"),
+        "metric.kernel" => ("内核态", "Kernel"),
+        "metric.idle" => ("空闲", "Idle"),
+        "metric.read" => ("读取", "Read"),
+        "metric.write" => ("写入", "Write"),
+        "metric.download" => ("下载", "Download"),
+        "metric.upload" => ("上传", "Upload"),
+
+        "process.category.application" => ("应用程序", "Applications"),
+        "process.category.background" => ("后台进程", "Background"),
+        "process.category.system" => ("系统进程", "System"),
+        "process.search_placeholder" => (
+            "搜索进程名、PID 或标识 (Ctrl+F)",
+            "Search process, PID, or ID (Ctrl+F)",
+        ),
+        "process.pid" => ("PID", "PID"),
+        "process.name" => ("进程名称", "Process Name"),
+        "process.cpu" => ("CPU %", "CPU %"),
+        "process.memory" => ("内存", "Memory"),
+        "process.disk" => ("磁盘 I/O", "Disk I/O"),
+        "process.network" => ("网络", "Network"),
+        "process.gpu" => ("GPU %", "GPU %"),
+        "process.threads" => ("线程数", "Threads"),
+        "process.handles" => ("句柄数", "Handles"),
+        "process.priority" => ("优先级", "Priority"),
+        "process.efficiency_mode" => ("能效模式", "Efficiency Mode"),
+        "process.suspended" => ("已挂起", "Suspended"),
+        "process.terminate" => ("结束进程", "End Process"),
+        "process.suspend" => ("挂起进程", "Suspend"),
+        "process.resume" => ("恢复进程", "Resume"),
+        "process.confirm_terminate" => (
+            "确定要结束此进程吗？未保存的数据可能会丢失。",
+            "Terminate this process? Unsaved work may be lost.",
+        ),
+        "process.add_rule" => ("添加进程规则", "Add Process Rule"),
+
+        "perf.cpu_cores" => ("逻辑核心负载", "Logical Core Utilization"),
+        "perf.p_cores" => ("性能核 (P-Core)", "Performance Cores"),
+        "perf.e_cores" => ("能效核 (E-Core)", "Efficiency Cores"),
+        "perf.memory_breakdown" => ("内存分配明细", "Memory Breakdown"),
+        "perf.disk_io" => ("物理磁盘吞吐与延迟", "Disk Throughput & Latency"),
+        "perf.network_io" => ("网络适配器吞吐", "Network Adapter Throughput"),
+        "perf.gpu_vram" => ("GPU 与显存", "GPU & Video Memory"),
+        "perf.battery_health" => ("电源与电池健康", "Power & Battery Health"),
+
+        "history.range.last_hour" => ("最近 1 小时", "Last 1 Hour"),
+        "history.range.last_6_hours" => ("最近 6 小时", "Last 6 Hours"),
+        "history.range.last_24_hours" => ("最近 24 小时", "Last 24 Hours"),
+        "history.range.last_7_days" => ("最近 7 天", "Last 7 Days"),
+        "history.range.last_30_days" => ("最近 30 天", "Last 30 Days"),
+        "history.range.custom" => ("自定义范围", "Custom Range"),
+        "history.heatmap" => ("30 天 × 24 小时负载热力图", "30-Day × 24-Hour Load Heatmap"),
+        "history.anomalies" => ("异常峰值事件", "Anomaly Spike Events"),
+        "history.gaps" => ("采样中断区间", "Recording Gaps"),
+        "history.top_processes" => ("历史资源消耗排行", "Top Historical Processes"),
+        "history.snapshot_at" => ("时间点快照回放", "Snapshot at Timestamp"),
+        "history.clear_all" => ("清空历史记录", "Clear History"),
+
+        "network.connections" => ("活动套接字连接", "Active Socket Connections"),
+        "network.interfaces" => ("网络接口", "Network Interfaces"),
+        "network.protocol" => ("协议", "Protocol"),
+        "network.local" => ("本地地址", "Local Address"),
+        "network.remote" => ("远程地址", "Remote Address"),
+        "network.state" => ("状态", "State"),
+
+        "services.status.running" => ("运行中", "Running"),
+        "services.status.stopped" => ("已停止", "Stopped"),
+        "services.status.error" => ("异常", "Error"),
+        "services.status.disabled" => ("已禁用", "Disabled"),
+        "services.status.unknown" => ("未知", "Unknown"),
+        "services.start" => ("启动服务", "Start Service"),
+        "services.stop" => ("停止服务", "Stop Service"),
+
+        "startup.enabled" => ("已启用", "Enabled"),
+        "startup.disabled" => ("已禁用", "Disabled"),
+        "startup.location" => ("启动来源", "Source Location"),
+
+        "components.file_locks" => (
+            "文件占用检查器 (Restart Manager)",
+            "File Lock Inspector (Restart Manager)",
+        ),
+        "components.check_locks" => ("检测文件占用", "Check File Locks"),
+        "components.path_placeholder" => ("输入或选择文件路径...", "Enter or browse file path..."),
+
+        "settings.language" => ("界面语言", "Language"),
+        "settings.theme_mode" => ("明暗外观", "Appearance Mode"),
+        "settings.theme_style" => ("视觉主题", "Theme Style"),
+        "settings.nav_position" => ("导航栏位置", "Navigation Position"),
+        "settings.overview_strip" => ("顶部概览条", "Overview Strip"),
+        "settings.sample_interval" => ("前台采样间隔 (秒)", "Sample Interval (s)"),
+        "settings.bg_sample_interval" => ("后台采样间隔 (秒)", "Background Interval (s)"),
+        "settings.byte_unit" => ("存储容量单位", "Byte Unit"),
+        "settings.net_rate_unit" => ("网络速率单位", "Network Rate Unit"),
+        "settings.temp_fahrenheit" => ("使用华氏度 (°F)", "Use Fahrenheit (°F)"),
+        "settings.tray_style" => ("托盘图标样式", "Tray Icon Style"),
+        "settings.show_tray" => ("显示系统托盘图标", "Show System Tray Icon"),
+        "settings.keep_in_tray" => ("关闭窗口时保持后台驻留", "Keep in Tray on Close"),
+        "settings.global_hotkey" => ("启用全局快捷键", "Enable Global Hotkey"),
+        "settings.launch_at_login" => ("登录时自动启动", "Launch at Login"),
+        "settings.history_enabled" => ("启用本地历史持久化", "Enable Local History"),
+        "settings.history_retention" => ("历史保留天数", "History Retention (Days)"),
+        "settings.ai_access" => (
+            "允许本地 MCP AI 只读接入",
+            "Allow Local MCP Read-Only Access",
+        ),
+        "settings.desktop_hud" => ("桌面悬浮 HUD", "Desktop Floating HUD"),
+        "settings.hud_opacity" => ("HUD 不透明度", "HUD Opacity"),
+        "settings.show_kernel_cpu" => ("叠加显示内核态 CPU", "Show Kernel CPU Overlay"),
+        "settings.compact_rows" => ("紧凑进程表格行高", "Compact Process Rows"),
+        "settings.confirm_terminate" => {
+            ("结束进程前二次确认", "Confirm Before Terminating Process")
+        }
+        "settings.export" => ("导出配置 JSON", "Export Settings JSON"),
+        "settings.import" => ("导入配置 JSON", "Import Settings JSON"),
+        "settings.reset" => ("恢复默认设置", "Reset Defaults"),
+        "settings.process_rules" => ("进程自动化规则", "Process Automation Rules"),
+
+        "theme.mode.system" => ("跟随系统", "System"),
+        "theme.mode.dark" => ("深色", "Dark"),
+        "theme.mode.light" => ("浅色", "Light"),
+        "theme.style.appleVibrancy" => ("Apple HIG 通透", "Apple HIG Vibrancy"),
+        "theme.style.obsidianDeck" => ("黑曜石面板", "Obsidian Deck"),
+        "theme.style.auroraGlass" => ("极光玻璃态", "Aurora Glassmorphism"),
+        "theme.style.carbonPrecision" => ("IBM Carbon 精密网格", "IBM Carbon Precision"),
+        "theme.style.materialTonal" => ("Material You 色调", "Material You Tonal"),
+        "theme.style.swissEditorial" => ("瑞士国际主义网格", "Swiss Editorial"),
+        "theme.style.neoBrutal" => ("新粗野主义", "Neo-Brutalism"),
+
+        "nav_pos.top" => ("顶部标签栏", "Top Bar"),
+        "nav_pos.sidebar" => ("左侧边栏", "Sidebar"),
+        "strip.auto" => ("自动", "Auto"),
+        "strip.always" => ("始终显示", "Always"),
+        "strip.hidden" => ("隐藏", "Hidden"),
+
+        "tray.appIcon" => ("应用徽标", "App Icon"),
+        "tray.sparkColumns" => ("实时柱状折线", "Spark Columns"),
+        "tray.ringGauge" => ("双环仪表盘", "Ring Gauge"),
+        "tray.percentNumber" => ("CPU 百分比数字", "CPU Percentage"),
+        "tray.runningCat" => ("奔跑小猫", "Running Cat"),
+
+        "about.license" => ("开源协议：GNU AGPL-3.0-only", "License: GNU AGPL-3.0-only"),
+        "about.trademark" => (
+            "品牌与商标政策请见 TRADEMARKS.md",
+            "See TRADEMARKS.md for brand & trademark policy",
+        ),
+        "about.version" => ("版本", "Version"),
+        "about.source_code" => ("源代码仓库", "Source Repository"),
+
+        "common.search" => ("搜索", "Search"),
+        "common.refresh" => ("刷新", "Refresh"),
+        "common.cancel" => ("取消", "Cancel"),
+        "common.confirm" => ("确认", "Confirm"),
+        "common.save" => ("保存", "Save"),
+        "common.delete" => ("删除", "Delete"),
+        "common.close" => ("关闭", "Close"),
+        "common.copy" => ("复制", "Copy"),
+        "common.unknown" => ("未知", "Unknown"),
+        "common.none" => ("无", "None"),
+
+        _ => return None,
+    };
+
+    Some(match lang {
+        AppLanguage::ZhHans => pair.0,
+        AppLanguage::En => pair.1,
+    })
+}

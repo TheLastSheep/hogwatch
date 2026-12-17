@@ -1,0 +1,78 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/hogwatch-model",
+    "crates/hogwatch-history",
+    "crates/hogwatch-mcp",
+    "crates/hogwatch-win-sys",
+    "crates/hogwatch-app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+authors = ["HogWatch Authors"]
+
+[workspace.dependencies]
+hogwatch-model = { path = "crates/hogwatch-model" }
+hogwatch-history = { path = "crates/hogwatch-history" }
+hogwatch-mcp = { path = "crates/hogwatch-mcp" }
+hogwatch-win-sys = { path = "crates/hogwatch-win-sys" }
+
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+chrono = { version = "0.4", features = ["serde", "clock"] }
+uuid = { version = "1.29", features = ["v4", "serde"] }
+directories = "6.0"
+rusqlite = { version = "0.44", features = ["bundled"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "io-util", "sync", "net"] }
+eframe = "0.33"
+egui = "0.33"
+raw-window-handle = "0.6"
+tray-icon = "0.26"
+global-hotkey = "0.11"
+tempfile = "3"
+
+# Official Microsoft Rust projections for Win32/Wdk APIs listed in spec/README.md and spec/mcp-tools.json.
+windows = { version = "0.101", features = [
+    "Wdk_System_SystemInformation",
+    "Wdk_System_Threading",
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_Networking_WinSock",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_Storage_Packaging_Appx",
+    "Win32_System_Com",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Environment",
+    "Win32_System_IO",
+    "Win32_System_Ioctl",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_System_Performance",
+    "Win32_System_Pipes",
+    "Win32_System_Power",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Registry",
+    "Win32_System_RestartManager",
+    "Win32_System_Services",
+    "Win32_System_SystemInformation",
+    "Win32_System_SystemServices",
+    "Win32_System_TaskScheduler",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_System_WindowsProgramming",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }

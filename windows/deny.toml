@@ -1,0 +1,91 @@
+# cargo-deny v2 policy for HogWatch Windows Rust workspace
+# See ../spec/README.md ("Rust Dependency License Policy & Redlines")
+
+[graph]
+targets = [
+    "x86_64-pc-windows-msvc",
+    "i686-pc-windows-msvc",
+    "aarch64-pc-windows-msvc",
+    "arm64ec-pc-windows-msvc",
+    "aarch64-apple-darwin",
+    "x86_64-apple-darwin",
+]
+all-features = false
+
+[advisories]
+version = 2
+ignore = []
+
+[licenses]
+version = 2
+# Only strictly permissive OSI licenses are permitted for third-party dependencies.
+# Copyleft licenses (GPL-*, LGPL-*, AGPL-*, SSPL-*) are omitted and therefore denied.
+allow = [
+    # Core spec/README.md allowed licenses
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "MPL-2.0",
+    # Documented permissive OSI / public-domain licenses pulled by transitive dependencies
+    "Apache-2.0 WITH LLVM-exception", # target-lexicon, rustix, linux-raw-sys, wasi
+    "BSL-1.0",                        # clipboard-win, error-code (Win32 clipboard via arboard/eframe)
+    "CC0-1.0",                        # hexf-parse (transitive via egui/glow/ab_glyph)
+]
+confidence-threshold = 0.8
+unused-allowed-license = "allow"
+
+# epaint_default_fonts embeds Ubuntu & SIL OFL fonts alongside its MIT OR Apache-2.0 Rust code.
+[[licenses.exceptions]]
+crate = "epaint_default_fonts"
+allow = ["MIT", "Apache-2.0", "OFL-1.1", "Ubuntu-font-1.0"]
+
+# Workspace crates themselves are licensed under GNU AGPL-3.0-only (external copyleft remains denied).
+[[licenses.exceptions]]
+crate = "hogwatch-model"
+allow = ["AGPL-3.0-only"]
+
+[[licenses.exceptions]]
+crate = "hogwatch-history"
+allow = ["AGPL-3.0-only"]
+
+[[licenses.exceptions]]
+crate = "hogwatch-mcp"
+allow = ["AGPL-3.0-only"]
+
+[[licenses.exceptions]]
+crate = "hogwatch-win-sys"
+allow = ["AGPL-3.0-only"]
+
+[[licenses.exceptions]]
+crate = "hogwatch-app"
+allow = ["AGPL-3.0-only"]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+highlight = "all"
+
+# Explicitly ban Slint crates (GPLv3 UI toolkit redline in spec/README.md)
+deny = [
+    { crate = "slint", reason = "Slint is forbidden under GPLv3 redline; use eframe/egui (MIT/Apache-2.0)." },
+    { crate = "slint-build", reason = "Slint is forbidden under GPLv3 redline; use eframe/egui (MIT/Apache-2.0)." },
+    { crate = "slint-macros", reason = "Slint is forbidden under GPLv3 redline; use eframe/egui (MIT/Apache-2.0)." },
+    { crate = "i-slint-core", reason = "Slint internal crate forbidden under GPLv3 redline." },
+    { crate = "i-slint-compiler", reason = "Slint internal crate forbidden under GPLv3 redline." },
+    { crate = "i-slint-common", reason = "Slint internal crate forbidden under GPLv3 redline." },
+    { crate = "i-slint-backend-selector", reason = "Slint internal crate forbidden under GPLv3 redline." },
+    { crate = "i-slint-backend-winit", reason = "Slint internal crate forbidden under GPLv3 redline." },
+    { crate = "i-slint-backend-qt", reason = "Slint internal crate forbidden under GPLv3 redline." },
+    { crate = "i-slint-renderer-femtovg", reason = "Slint internal crate forbidden under GPLv3 redline." },
+    { crate = "i-slint-renderer-skia", reason = "Slint internal crate forbidden under GPLv3 redline." },
+    { crate = "i-slint-renderer-software", reason = "Slint internal crate forbidden under GPLv3 redline." },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
