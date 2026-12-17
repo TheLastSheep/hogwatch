@@ -113,7 +113,7 @@ impl ResolvedTheme {
                 Pos2::new(rect.left() + inset, y),
                 Pos2::new(rect.right() - inset, y),
             ],
-            Stroke::new(1.0, color),
+            Stroke::new(1.0_f32, color),
         );
     }
 }
@@ -192,37 +192,37 @@ pub fn build_egui_visuals(style: AppThemeStyle, is_dark: bool) -> Visuals {
     visuals.popup_shadow = shadow;
     visuals.window_stroke = Stroke::new(border_w, border);
     visuals.selection.bg_fill = row_selected;
-    visuals.selection.stroke = Stroke::new(1.0, accent);
+    visuals.selection.stroke = Stroke::new(1.0_f32, accent);
     visuals.striped = true;
 
     visuals.widgets.noninteractive.bg_fill = surface_card;
     visuals.widgets.noninteractive.weak_bg_fill = surface_card;
     visuals.widgets.noninteractive.bg_stroke = Stroke::new(border_w, divider);
-    visuals.widgets.noninteractive.fg_stroke = Stroke::new(1.0, text_secondary);
+    visuals.widgets.noninteractive.fg_stroke = Stroke::new(1.0_f32, text_secondary);
     visuals.widgets.noninteractive.corner_radius = control_radius;
 
     visuals.widgets.inactive.bg_fill = elevated;
     visuals.widgets.inactive.weak_bg_fill = surface_card;
     visuals.widgets.inactive.bg_stroke = Stroke::new(border_w, border);
-    visuals.widgets.inactive.fg_stroke = Stroke::new(1.0, text_primary);
+    visuals.widgets.inactive.fg_stroke = Stroke::new(1.0_f32, text_primary);
     visuals.widgets.inactive.corner_radius = control_radius;
 
     visuals.widgets.hovered.bg_fill = row_hover;
     visuals.widgets.hovered.weak_bg_fill = row_hover;
     visuals.widgets.hovered.bg_stroke = Stroke::new(border_w.max(1.0), accent);
-    visuals.widgets.hovered.fg_stroke = Stroke::new(1.0, text_primary);
+    visuals.widgets.hovered.fg_stroke = Stroke::new(1.0_f32, text_primary);
     visuals.widgets.hovered.corner_radius = control_radius;
 
     visuals.widgets.active.bg_fill = row_selected;
     visuals.widgets.active.weak_bg_fill = row_selected;
     visuals.widgets.active.bg_stroke = Stroke::new(border_w.max(1.0), accent);
-    visuals.widgets.active.fg_stroke = Stroke::new(1.2, text_primary);
+    visuals.widgets.active.fg_stroke = Stroke::new(1.2_f32, text_primary);
     visuals.widgets.active.corner_radius = control_radius;
 
     visuals.widgets.open.bg_fill = elevated;
     visuals.widgets.open.weak_bg_fill = elevated;
     visuals.widgets.open.bg_stroke = Stroke::new(border_w, accent);
-    visuals.widgets.open.fg_stroke = Stroke::new(1.0, text_primary);
+    visuals.widgets.open.fg_stroke = Stroke::new(1.0_f32, text_primary);
     visuals.widgets.open.corner_radius = control_radius;
 
     visuals

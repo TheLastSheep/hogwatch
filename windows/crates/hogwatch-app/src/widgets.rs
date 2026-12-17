@@ -111,7 +111,7 @@ pub fn progress_bar(
         rect,
         radius,
         track,
-        Stroke::new(0.75, border),
+        Stroke::new(0.75_f32, border),
         egui::StrokeKind::Inside,
     );
     if frac > 0.005 {
@@ -147,7 +147,7 @@ pub fn sparkline_chart(
         rect,
         theme.card_corner_radius(6.0),
         bg,
-        Stroke::new(0.75, rgba_to_color32(theme.palette.border)),
+        Stroke::new(0.75_f32, rgba_to_color32(theme.palette.border)),
         egui::StrokeKind::Inside,
     );
 
@@ -158,7 +158,7 @@ pub fn sparkline_chart(
                 Pos2::new(rect.left() + 2.0, y),
                 Pos2::new(rect.right() - 2.0, y),
             ],
-            Stroke::new(0.5, grid),
+            Stroke::new(0.5_f32, grid),
         );
     }
 
@@ -210,7 +210,7 @@ fn paint_polyline(
     }
 
     for pair in pts.windows(2) {
-        painter.line_segment([pair[0], pair[1]], Stroke::new(1.6, color));
+        painter.line_segment([pair[0], pair[1]], Stroke::new(1.6_f32, color));
     }
 }
 

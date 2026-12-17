@@ -171,7 +171,7 @@ pub fn render_timeseries_plot(
         rect,
         theme.card_corner_radius(6.0),
         bg,
-        Stroke::new(0.75, border),
+        Stroke::new(0.75_f32, border),
         egui::StrokeKind::Inside,
     );
 
@@ -215,13 +215,13 @@ pub fn render_timeseries_plot(
         let y_max = inner.bottom() - ((b.max / max_y).clamp(0.0, 1.0) as f32) * inner.height();
         ui.painter().line_segment(
             [Pos2::new(x, y_min), Pos2::new(x, y_max)],
-            Stroke::new(2.0, min_col),
+            Stroke::new(2.0_f32, min_col),
         );
         avg_pts.push(Pos2::new(x, y_avg));
     }
     for pair in avg_pts.windows(2) {
         ui.painter()
-            .line_segment([pair[0], pair[1]], Stroke::new(1.8, accent));
+            .line_segment([pair[0], pair[1]], Stroke::new(1.8_f32, accent));
     }
 
     if resp.clicked() {

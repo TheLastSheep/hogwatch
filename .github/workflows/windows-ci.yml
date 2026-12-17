@@ -107,11 +107,13 @@ jobs:
       - name: Clippy core & Win32 crates
         run: cargo clippy -p hogwatch-model -p hogwatch-win-sys --all-targets --target ${{ matrix.target }} -- -D warnings
 
-      - name: Full workspace Clippy & release build (ARM64)
+      - name: Full workspace Clippy (ARM64)
         if: matrix.target == 'aarch64-pc-windows-msvc'
-        run: |
-          cargo clippy --workspace --all-targets --target aarch64-pc-windows-msvc -- -D warnings
-          cargo build --release -p hogwatch-app --target aarch64-pc-windows-msvc
+        run: cargo clippy --workspace --all-targets --target aarch64-pc-windows-msvc -- -D warnings
+
+      - name: Build release binary (ARM64)
+        if: matrix.target == 'aarch64-pc-windows-msvc'
+        run: cargo build --release -p hogwatch-app --target aarch64-pc-windows-msvc
 
       - name: Upload ARM64 executable
         if: matrix.target == 'aarch64-pc-windows-msvc'

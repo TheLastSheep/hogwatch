@@ -4,21 +4,23 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 authors.workspace = true
+publish = false
 
 [dependencies]
 chrono = { workspace = true }
 directories = { workspace = true }
 hogwatch-history = { workspace = true }
 hogwatch-model = { workspace = true }
-hogwatch-win-sys = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
+
+[target.'cfg(not(windows))'.dependencies]
 tokio = { workspace = true }
 
 [target.'cfg(windows)'.dependencies]
 windows = { workspace = true }
 
 [dev-dependencies]
+hogwatch-win-sys = { workspace = true }
 tempfile = { workspace = true }
-tokio = { workspace = true }

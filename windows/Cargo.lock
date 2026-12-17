@@ -1746,7 +1746,6 @@ name = "hogwatch-app"
 version = "0.1.0"
 dependencies = [
  "chrono",
- "directories",
  "eframe",
  "egui",
  "global-hotkey",
@@ -1755,13 +1754,11 @@ dependencies = [
  "hogwatch-model",
  "hogwatch-win-sys",
  "raw-window-handle",
- "serde",
  "serde_json",
  "tempfile",
  "thiserror 2.0.21",
  "tray-icon",
  "uuid",
- "windows 0.101.0",
 ]
 
 [[package]]
@@ -1773,7 +1770,6 @@ dependencies = [
  "hogwatch-model",
  "rusqlite",
  "serde",
- "serde_json",
  "tempfile",
  "thiserror 2.0.21",
  "uuid",
@@ -1813,7 +1809,6 @@ dependencies = [
 name = "hogwatch-win-sys"
 version = "0.1.0"
 dependencies = [
- "chrono",
  "hogwatch-model",
  "serde",
  "serde_json",

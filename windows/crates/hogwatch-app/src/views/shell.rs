@@ -153,7 +153,7 @@ pub fn render_notices_bar(ui: &mut egui::Ui, state: &mut HogWatchAppState, theme
         };
         egui::Frame::NONE
             .fill(rgba_to_color32(theme.palette.elevated))
-            .stroke(egui::Stroke::new(1.0, accent))
+            .stroke(egui::Stroke::new(1.0_f32, accent))
             .corner_radius(theme.badge_corner_radius())
             .inner_margin(egui::Margin::symmetric(8, 4))
             .show(ui, |ui| {

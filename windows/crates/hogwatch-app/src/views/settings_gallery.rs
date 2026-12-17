@@ -143,7 +143,10 @@ pub fn render_tray_style_gallery(
                 let frame = if selected {
                     egui::Frame::NONE
                         .fill(rgba_to_color32(theme.palette.row_selected))
-                        .stroke(Stroke::new(1.5, rgba_to_color32(theme.palette.cpu_cyan)))
+                        .stroke(Stroke::new(
+                            1.5_f32,
+                            rgba_to_color32(theme.palette.cpu_cyan),
+                        ))
                         .corner_radius(theme.card_corner_radius(8.0))
                         .inner_margin(egui::Margin::same(8))
                 } else {

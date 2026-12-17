@@ -77,8 +77,8 @@ fn main() -> ExitCode {
             width: TRAY_ICON_SIZE,
             height: TRAY_ICON_SIZE,
         })
-        .with_inner_size([1240.0, 820.0])
-        .with_min_inner_size([860.0, 560.0])
+        .with_inner_size([1240.0_f32, 820.0_f32])
+        .with_min_inner_size([860.0_f32, 560.0_f32])
         .with_transparent(host_supports_system_backdrop())
         .with_visible(!opts.hidden);
 
