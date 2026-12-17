@@ -1,0 +1,128 @@
+name: Linux CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: linux-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: windows
+    shell: bash
+
+jobs:
+  build-and-test-x64:
+    name: Build & Test (x86_64-unknown-linux-gnu)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "windows -> target"
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run Clippy (-D warnings)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Run workspace test suite (incl. live /proc & AF_UNIX IPC tests)
+        run: cargo test --workspace
+
+      - name: Build release binary
+        run: cargo build --release -p hogwatch-app
+
+      - name: Smoke test hogwatch-app CLI & MCP ping
+        run: |
+          BIN="./target/release/hogwatch-app"
+          "$BIN" --version
+          "$BIN" --help >/dev/null
+          MCP_OUT=$(printf '{"jsonrpc":"2.0","id":1,"method":"ping"}\n' | "$BIN" --mcp)
+          echo "MCP output: $MCP_OUT"
+          echo "$MCP_OUT" | grep -q '"result":{}'
+
+      - name: Package & upload Linux x86_64 binary
+        run: tar -C target/release -czf ../hogwatch-linux-x86_64.tar.gz hogwatch-app
+
+      - name: Upload x86_64 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hogwatch-linux-x86_64
+          path: hogwatch-linux-x86_64.tar.gz
+          if-no-files-found: error
+          retention-days: 14
+
+  cross-build-arm64:
+    name: ARM64 Cross-Compile (aarch64-unknown-linux-gnu)
+    runs-on: ubuntu-latest
+    env:
+      CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
+      CC_aarch64_unknown_linux_gnu: aarch64-linux-gnu-gcc
+      AR_aarch64_unknown_linux_gnu: aarch64-linux-gnu-ar
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ARM64 GNU cross-compiler
+        run: sudo apt-get update && sudo apt-get install -y gcc-aarch64-linux-gnu
+
+      - name: Setup Rust toolchain (aarch64-unknown-linux-gnu)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-unknown-linux-gnu
+          components: clippy
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "windows -> target"
+
+      - name: Run Clippy (ARM64 Linux)
+        run: cargo clippy --workspace --all-targets --target aarch64-unknown-linux-gnu -- -D warnings
+
+      - name: Build release binary (ARM64 Linux)
+        run: cargo build --release -p hogwatch-app --target aarch64-unknown-linux-gnu
+
+      - name: Package Linux ARM64 binary
+        run: tar -C target/aarch64-unknown-linux-gnu/release -czf ../hogwatch-linux-aarch64.tar.gz hogwatch-app
+
+      - name: Upload ARM64 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hogwatch-linux-aarch64
+          path: hogwatch-linux-aarch64.tar.gz
+          if-no-files-found: error
+          retention-days: 14
+
+  license-check:
+    name: Licenses (cargo-deny on Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install cargo-deny
+        uses: taiki-e/install-action@cargo-deny
+
+      - name: Check licenses, bans, and sources (default features)
+        run: cargo deny check licenses bans sources
+
+      - name: Check licenses, bans, and sources (--all-features)
+        run: cargo deny --all-features check licenses bans sources
