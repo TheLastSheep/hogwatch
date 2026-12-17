@@ -67,6 +67,7 @@ allow = ["AGPL-3.0-only"]
 [bans]
 multiple-versions = "warn"
 wildcards = "deny"
+allow-wildcard-paths = true
 highlight = "all"
 
 # Explicitly ban Slint crates (GPLv3 UI toolkit redline in spec/README.md)

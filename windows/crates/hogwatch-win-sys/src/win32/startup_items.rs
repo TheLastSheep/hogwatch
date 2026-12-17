@@ -179,8 +179,10 @@ fn collect_registry_run(
         }
         let name = String::from_utf16_lossy(&name_buf[..(name_len as usize).min(name_buf.len())]);
         let wide: Vec<u16> = data_buf[..(data_len as usize).min(data_buf.len())]
-            .chunks_exact(2)
-            .map(|c| u16::from_le_bytes([c[0], c[1]]))
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .map(|c| u16::from_le_bytes(*c))
             .collect();
         let command = wide_slice_to_string(&wide);
         let dedup_key = (

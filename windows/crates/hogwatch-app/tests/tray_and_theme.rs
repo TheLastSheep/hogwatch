@@ -38,8 +38,8 @@ fn all_5_tray_styles_generate_valid_32x32_rgba_bitmaps_without_os_handles() {
         assert_eq!(light_high.len(), TRAY_RGBA_BYTES);
 
         // Must have non-transparent foreground pixels
-        assert!(dark_low.chunks_exact(4).any(|px| px[3] > 0));
-        assert!(light_high.chunks_exact(4).any(|px| px[3] > 0));
+        assert!(dark_low.as_chunks::<4>().0.iter().any(|px| px[3] > 0));
+        assert!(light_high.as_chunks::<4>().0.iter().any(|px| px[3] > 0));
 
         if style != TrayStyle::AppIcon {
             assert_ne!(
