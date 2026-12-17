@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DIST_DIR="${ROOT_DIR}/dist"
 APP_BUNDLE="${DIST_DIR}/HogWatch.app"
-VERSION="${HOGWATCH_VERSION:-0.1.0}"
+VERSION="${HOGWATCH_VERSION:-1.0.0}"
 HOST_ARCH="$(uname -m)"
 SKIP_BUILD=0
 
@@ -15,7 +15,7 @@ while [[ $# -gt 0 ]]; do
             shift
             ;;
         --version)
-            VERSION="${2:-0.1.0}"
+            VERSION="${2:-1.0.0}"
             shift 2
             ;;
         -h|--help)

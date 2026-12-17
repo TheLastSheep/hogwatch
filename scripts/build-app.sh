@@ -13,7 +13,7 @@ SKIP_BUILD=0
 ICON_ONLY=0
 TARGET_ARCH=""
 SCRATCH_PATH="${HOGWATCH_SCRATCH_PATH:-}"
-VERSION="${HOGWATCH_VERSION:-0.1.0}"
+VERSION="${HOGWATCH_VERSION:-1.0.0}"
 HOST_ARCH="$(uname -m)"
 
 while [[ $# -gt 0 ]]; do
@@ -39,7 +39,7 @@ while [[ $# -gt 0 ]]; do
             shift 2
             ;;
         --version)
-            VERSION="${2:-0.1.0}"
+            VERSION="${2:-1.0.0}"
             shift 2
             ;;
         -h|--help)

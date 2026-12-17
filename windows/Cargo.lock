@@ -1461,7 +1461,7 @@ checksum = "dfa686283ad6dd069f105e5ab091b04c62850d3e4cf5d67debad1933f55023df"
 
 [[package]]
 name = "hogwatch-app"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "chrono",
  "eframe",
@@ -1481,7 +1481,7 @@ dependencies = [
 
 [[package]]
 name = "hogwatch-history"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "chrono",
  "directories",
@@ -1495,7 +1495,7 @@ dependencies = [
 
 [[package]]
 name = "hogwatch-mcp"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "chrono",
  "directories",
@@ -1512,7 +1512,7 @@ dependencies = [
 
 [[package]]
 name = "hogwatch-model"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "chrono",
  "directories",
@@ -1525,7 +1525,7 @@ dependencies = [
 
 [[package]]
 name = "hogwatch-win-sys"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "hogwatch-model",
  "libc",

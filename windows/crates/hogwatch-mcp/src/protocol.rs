@@ -10,7 +10,7 @@ pub const PROTOCOL_VERSION: &str = "2024-11-05";
 /// MCP server identity name.
 pub const SERVER_NAME: &str = "HogWatch";
 /// MCP server identity version.
-pub const SERVER_VERSION: &str = "0.1.0";
+pub const SERVER_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// Hard maximum byte limit for one newline-delimited JSON-RPC frame (2 MiB).
 pub const MAX_LINE_BYTES: usize = 2_097_152;

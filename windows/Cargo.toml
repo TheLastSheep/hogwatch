@@ -9,16 +9,16 @@ members = [
 ]
 
 [workspace.package]
-version = "0.1.0"
+version = "1.0.0"
 edition = "2021"
 license = "AGPL-3.0-only"
 authors = ["HogWatch Authors"]
 
 [workspace.dependencies]
-hogwatch-model = { path = "crates/hogwatch-model", version = "0.1.0" }
-hogwatch-history = { path = "crates/hogwatch-history", version = "0.1.0" }
-hogwatch-mcp = { path = "crates/hogwatch-mcp", version = "0.1.0" }
-hogwatch-win-sys = { path = "crates/hogwatch-win-sys", version = "0.1.0" }
+hogwatch-model = { path = "crates/hogwatch-model", version = "1.0.0" }
+hogwatch-history = { path = "crates/hogwatch-history", version = "1.0.0" }
+hogwatch-mcp = { path = "crates/hogwatch-mcp", version = "1.0.0" }
+hogwatch-win-sys = { path = "crates/hogwatch-win-sys", version = "1.0.0" }
 
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"

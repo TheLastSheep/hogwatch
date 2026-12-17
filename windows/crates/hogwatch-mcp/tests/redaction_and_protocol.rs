@@ -184,7 +184,7 @@ fn redacted_dtos_omit_cmdlines_ips_macs_accounts_and_serials() {
 fn protocol_constants_schemas_and_windows_naming_helpers_match_spec() {
     assert_eq!(PROTOCOL_VERSION, "2024-11-05");
     assert_eq!(SERVER_NAME, "HogWatch");
-    assert_eq!(SERVER_VERSION, "0.1.0");
+    assert_eq!(SERVER_VERSION, "1.0.0");
     assert_eq!(MAX_LINE_BYTES, 2_097_152);
     assert_eq!(MAX_CONCURRENT_CLIENTS, 8);
     assert_eq!(SERVER_RECV_TIMEOUT_SECS, 5);
