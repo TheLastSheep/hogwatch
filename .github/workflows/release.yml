@@ -117,8 +117,16 @@ jobs:
           if-no-files-found: error
 
   build-macos:
-    name: Build macOS (Apple Silicon)
+    name: Build macOS (${{ matrix.arch }})
     runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            asset: HogWatch-macos-arm64.zip
+          - arch: x86_64
+            asset: HogWatch-macos-x86_64.zip
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -129,17 +137,19 @@ jobs:
           TAG="${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
           echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
 
-      - name: Build HogWatch.app bundle
-        run: bash scripts/build-app.sh --version "${{ steps.ver.outputs.version }}"
+      - name: Build HogWatch.app (${{ matrix.arch }})
+        run: |
+          bash scripts/build-app.sh --arch "${{ matrix.arch }}" --version "${{ steps.ver.outputs.version }}"
+          lipo -info dist/HogWatch.app/Contents/MacOS/HogWatch | grep -q "${{ matrix.arch }}"
 
-      - name: Archive HogWatch-macos-arm64.zip
-        run: ditto -c -k --sequesterRsrc --keepParent dist/HogWatch.app HogWatch-macos-arm64.zip
+      - name: Archive ${{ matrix.asset }}
+        run: ditto -c -k --sequesterRsrc --keepParent dist/HogWatch.app "${{ matrix.asset }}"
 
-      - name: Upload HogWatch-macos-arm64.zip
+      - name: Upload ${{ matrix.asset }}
         uses: actions/upload-artifact@v4
         with:
-          name: HogWatch-macos-arm64.zip
-          path: HogWatch-macos-arm64.zip
+          name: ${{ matrix.asset }}
+          path: ${{ matrix.asset }}
           if-no-files-found: error
 
   publish-release:
@@ -157,6 +167,7 @@ jobs:
         working-directory: release-assets
         run: |
           sha256sum HogWatch-macos-arm64.zip \
+            HogWatch-macos-x86_64.zip \
             hogwatch-windows-x86_64.exe \
             hogwatch-windows-i686.exe \
             hogwatch-windows-aarch64.exe \
@@ -171,6 +182,7 @@ jobs:
           if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
             gh release upload "$TAG" --repo "${{ github.repository }}" --clobber \
               release-assets/HogWatch-macos-arm64.zip \
+              release-assets/HogWatch-macos-x86_64.zip \
               release-assets/hogwatch-windows-x86_64.exe \
               release-assets/hogwatch-windows-i686.exe \
               release-assets/hogwatch-windows-aarch64.exe \
@@ -182,6 +194,7 @@ jobs:
               --title "HogWatch $TAG (macOS, Windows & Linux)" \
               --generate-notes \
               release-assets/HogWatch-macos-arm64.zip \
+              release-assets/HogWatch-macos-x86_64.zip \
               release-assets/hogwatch-windows-x86_64.exe \
               release-assets/hogwatch-windows-i686.exe \
               release-assets/hogwatch-windows-aarch64.exe \

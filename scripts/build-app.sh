@@ -11,6 +11,7 @@ MASTER_ICON="${ROOT_DIR}/Sources/KernApp/Resources/AppIconMaster.png"
 
 SKIP_BUILD=0
 ICON_ONLY=0
+TARGET_ARCH=""
 SCRATCH_PATH="${HOGWATCH_SCRATCH_PATH:-}"
 VERSION="${HOGWATCH_VERSION:-0.1.0}"
 HOST_ARCH="$(uname -m)"
@@ -25,6 +26,14 @@ while [[ $# -gt 0 ]]; do
             ICON_ONLY=1
             shift
             ;;
+        --arch)
+            if [[ $# -lt 2 || -z "${2:-}" ]]; then
+                echo "Missing value for --arch (expected arm64, x86_64, or universal)" >&2
+                exit 1
+            fi
+            TARGET_ARCH="$2"
+            shift 2
+            ;;
         --scratch-path)
             SCRATCH_PATH="${2:-}"
             shift 2
@@ -35,7 +44,7 @@ while [[ $# -gt 0 ]]; do
             ;;
         -h|--help)
             cat <<'USAGE'
-Usage: scripts/build-app.sh [--skip-build] [--icon-only] [--scratch-path <path>] [--version <ver>]
+Usage: scripts/build-app.sh [--skip-build] [--icon-only] [--arch <arm64|x86_64|universal>] [--scratch-path <path>] [--version <ver>]
 
 Builds the release binary (unless --skip-build), renders AppIcon.icns from
 AppIconMaster.png via KernIconAssets, assembles dist/HogWatch.app, and ad-hoc signs it.
@@ -171,6 +180,20 @@ if [[ "$ICON_ONLY" -eq 1 ]]; then
 fi
 
 BUILD_ARGS=(-c release)
+case "$TARGET_ARCH" in
+    "")
+        ;;
+    arm64|x86_64)
+        BUILD_ARGS+=(--arch "$TARGET_ARCH")
+        ;;
+    universal)
+        BUILD_ARGS+=(--arch arm64 --arch x86_64)
+        ;;
+    *)
+        echo "Unsupported --arch value: ${TARGET_ARCH} (expected arm64, x86_64, or universal)" >&2
+        exit 1
+        ;;
+esac
 if [[ -n "$SCRATCH_PATH" ]]; then
     BUILD_ARGS+=(--scratch-path "$SCRATCH_PATH")
 fi
@@ -213,4 +236,5 @@ else
     codesign --force --sign - "${MACOS_DIR}/HogWatch"
     codesign --force --sign - "$APP_DIR"
 fi
+echo "[build-app] Binary architectures: $(lipo -info "${MACOS_DIR}/HogWatch")"
 echo "[build-app] Done: ${APP_DIR}"
