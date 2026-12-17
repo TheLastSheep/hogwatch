@@ -1,0 +1,127 @@
+name: Release (macOS & Windows)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v0.1.0)"
+        required: true
+        default: "v0.1.0"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows (${{ matrix.target }})
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: windows
+        shell: pwsh
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-pc-windows-msvc
+            asset: hogwatch-windows-x86_64.exe
+          - target: i686-pc-windows-msvc
+            asset: hogwatch-windows-i686.exe
+          - target: aarch64-pc-windows-msvc
+            asset: hogwatch-windows-aarch64.exe
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain (${{ matrix.target }})
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "windows -> target"
+
+      - name: Build Windows release binary
+        run: cargo build --release -p hogwatch-app --target ${{ matrix.target }}
+
+      - name: Stage asset
+        run: |
+          New-Item -ItemType Directory -Force -Path ..\release-staging | Out-Null
+          Copy-Item "target\${{ matrix.target }}\release\hogwatch-app.exe" "..\release-staging\${{ matrix.asset }}"
+
+      - name: Upload ${{ matrix.asset }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: release-staging/${{ matrix.asset }}
+          if-no-files-found: error
+
+  build-macos:
+    name: Build macOS (Apple Silicon)
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve version string
+        id: ver
+        run: |
+          TAG="${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Build HogWatch.app bundle
+        run: bash scripts/build-app.sh --version "${{ steps.ver.outputs.version }}"
+
+      - name: Archive HogWatch-macos-arm64.zip
+        run: ditto -c -k --sequesterRsrc --keepParent dist/HogWatch.app HogWatch-macos-arm64.zip
+
+      - name: Upload HogWatch-macos-arm64.zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: HogWatch-macos-arm64.zip
+          path: HogWatch-macos-arm64.zip
+          if-no-files-found: error
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-windows, build-macos]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS.txt
+        working-directory: release-assets
+        run: sha256sum HogWatch-macos-arm64.zip hogwatch-windows-x86_64.exe hogwatch-windows-i686.exe hogwatch-windows-aarch64.exe > SHA256SUMS.txt
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" --repo "${{ github.repository }}" --clobber \
+              release-assets/HogWatch-macos-arm64.zip \
+              release-assets/hogwatch-windows-x86_64.exe \
+              release-assets/hogwatch-windows-i686.exe \
+              release-assets/hogwatch-windows-aarch64.exe \
+              release-assets/SHA256SUMS.txt
+          else
+            gh release create "$TAG" --repo "${{ github.repository }}" \
+              --title "HogWatch $TAG (macOS & Windows)" \
+              --generate-notes \
+              release-assets/HogWatch-macos-arm64.zip \
+              release-assets/hogwatch-windows-x86_64.exe \
+              release-assets/hogwatch-windows-i686.exe \
+              release-assets/hogwatch-windows-aarch64.exe \
+              release-assets/SHA256SUMS.txt
+          fi
