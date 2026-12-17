@@ -104,20 +104,7 @@
       "footer.license": "AGPL-3.0 开源协议",
       "footer.mcp": "MCP 工具文档",
       "dialogCopy": "复制",
-      "variant.silicon": "芯片脉搏 · A",
-      "variant.aurora": "空间极光 · C",
-      "aurora.badge": "WebGL2 流体极光 · 空间玻璃工作台",
-      "die.title": "Apple M5 芯片脉搏与 P/E 核负载沙盒",
-      "die.desc": "切换真实 macOS 重载场景，实时观察 4 颗性能核与 6 颗能效核的频率调度、封装功耗、核心温度与全局光效脉冲联动。",
-      "die.preset.idle": "日常待机",
-      "die.preset.xcode": "Xcode 编译",
-      "die.preset.llm": "本地 LLM",
-      "die.preset.metal": "Metal 4K 渲染",
-      "die.watts": "封装功耗",
-      "die.temp": "芯片温度",
-      "die.freq": "P 核主频",
-      "die.pcores": "性能核 · P-Core × 4",
-      "die.ecores": "能效核 · E-Core × 6"
+      "aurora.badge": "WebGL2 流体极光 · 空间玻璃工作台"
     },
     "en": {
       "skip": "Skip to main content",
@@ -223,20 +210,7 @@
       "footer.license": "GNU AGPL-3.0",
       "footer.mcp": "MCP Spec",
       "dialogCopy": "Copy",
-      "variant.silicon": "Silicon Pulse · A",
-      "variant.aurora": "Spatial Aurora · C",
-      "aurora.badge": "WebGL2 Liquid Aurora · Spatial Glass",
-      "die.title": "Apple M5 Die Telemetry & P/E-Core Sandbox",
-      "die.desc": "Trigger real macOS workload profiles to watch 4 Performance cores, 6 Efficiency cores, package wattage, die heat, and page telemetry pulse in sync.",
-      "die.preset.idle": "Idle Desk",
-      "die.preset.xcode": "Xcode Build",
-      "die.preset.llm": "Local LLM",
-      "die.preset.metal": "Metal 4K Render",
-      "die.watts": "Package Power",
-      "die.temp": "Die Temp",
-      "die.freq": "P-Core Clock",
-      "die.pcores": "Performance Cores · P-Core × 4",
-      "die.ecores": "Efficiency Cores · E-Core × 6"
+      "aurora.badge": "WebGL2 Liquid Aurora · Spatial Glass"
     }
   };
 

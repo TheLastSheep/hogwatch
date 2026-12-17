@@ -54,30 +54,6 @@
     padding: 0;
   }
 
-  .variant-switch {
-    display: inline-flex;
-    align-items: center;
-    padding: 3px;
-    border-radius: 999px;
-    border: 1px solid light-dark(rgba(15, 23, 42, 0.1), rgba(255, 255, 255, 0.14));
-    background: light-dark(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.06));
-    gap: 2px;
-  }
-  .variant-link {
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 0.75rem;
-    font-weight: 560;
-    color: var(--ink-2);
-    white-space: nowrap;
-    transition: background-color 0.16s ease, color 0.16s ease;
-  }
-  .variant-link:hover { color: var(--ink); }
-  .variant-link.is-active {
-    background: var(--accent);
-    color: var(--on-accent);
-  }
-
   .aurora-pill-tag {
     display: inline-flex;
     align-items: center;
@@ -235,6 +211,5 @@
       padding: 0 10px;
       height: 48px;
     }
-    .variant-link { padding: 4px 7px; font-size: 0.72rem; }
   }
 }

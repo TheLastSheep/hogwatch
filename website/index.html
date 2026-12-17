@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-stage-mood="obsidianDeck">
+<html lang="zh-CN" data-stage-mood="auroraGlass">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,20 +13,19 @@
     } catch (_) {}
   </script>
   <title>HogWatch · 跨平台开源系统监控工作台（macOS · Windows · Linux）</title>
-  <meta name="description" content="HogWatch 是完全免费开源的原生系统任务管理器，覆盖 macOS、Windows 10/11（x64 / x86 / ARM64）与 Linux（x86_64 / ARM64）：混合核拓扑、30 天历史回溯、文件占用排查、7 套设计主题与本地只读 AI MCP 服务。">
+  <meta name="description" content="HogWatch 是完全免费开源的跨平台原生系统监控工作台（WebGL2 流体极光与空间玻璃界面），支持 macOS（Swift）与 Windows 10/11 / Linux（Clean-Room Rust）、30 天历史回溯、7 套主题与本地只读 AI MCP 服务。">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/layout.css">
   <link rel="stylesheet" href="styles/sections.css">
   <link rel="stylesheet" href="styles/demo-window.css">
-  <link rel="stylesheet" href="styles/silicon-stage.css">
+  <link rel="stylesheet" href="styles/aurora-theme.css">
 </head>
-<body class="theme-silicon">
-  <div class="scroll-rail" aria-hidden="true"></div>
-  <canvas id="siliconCanvas" class="fx-backdrop" aria-hidden="true"></canvas>
+<body class="theme-aurora">
+  <canvas id="auroraCanvas" class="aurora-backdrop" aria-hidden="true"></canvas>
   <a class="skip" href="#main" data-i18n="skip">跳到主要内容</a>
 
-  <header class="site-header">
+  <header class="site-header aurora-header">
     <div class="site-wrap header-inner">
       <a class="brand" href="#top">
         <img class="brand-icon" src="assets/app-icon.png" alt="HogWatch" width="26" height="26" fetchpriority="high">
@@ -34,7 +33,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#silicon-die" data-i18n="nav.features">原生能力</a>
+        <a href="#features" data-i18n="nav.features">原生能力</a>
         <a href="#themes" data-i18n="nav.themes">7 套主题</a>
         <a href="#mcp" data-i18n="nav.mcp">AI 接入</a>
         <a href="#pricing" data-i18n="nav.pricing">免费下载</a>
@@ -42,10 +41,6 @@
       </nav>
 
       <div class="header-actions">
-        <div class="variant-switch" role="navigation" aria-label="Visual Edition">
-          <a class="variant-link is-active" href="index.html" data-i18n="variant.silicon" aria-current="page">芯片脉搏 · A</a>
-          <a class="variant-link" href="aurora.html" data-i18n="variant.aurora">空间极光 · C</a>
-        </div>
         <button id="langToggleBtn" type="button" class="btn is-small">EN</button>
         <button id="themeToggleBtn" type="button" class="btn is-small is-icon" aria-label="Toggle color theme"></button>
         <a class="btn is-primary is-small" href="https://github.com/TheLastSheep/hogwatch/releases" target="_blank" rel="noopener" data-i18n="nav.download">下载发行版</a>
@@ -70,9 +65,9 @@
           <div class="demo-style-bar">
             <span style="font-size:0.82rem;color:var(--ink-2)" data-i18n="demo.styleLabel">交互体验 7 套界面风格：</span>
             <div class="style-pills" role="group" aria-label="Demo UI Theme Styles">
-              <button type="button" class="style-pill" data-set-style="obsidianDeck" aria-pressed="true">曜石</button>
+              <button type="button" class="style-pill" data-set-style="obsidianDeck" aria-pressed="false">曜石</button>
               <button type="button" class="style-pill" data-set-style="appleVibrancy" aria-pressed="false">Apple 通透</button>
-              <button type="button" class="style-pill" data-set-style="auroraGlass" aria-pressed="false">极光玻璃</button>
+              <button type="button" class="style-pill" data-set-style="auroraGlass" aria-pressed="true">极光玻璃</button>
               <button type="button" class="style-pill" data-set-style="carbonPrecision" aria-pressed="false">Carbon</button>
               <button type="button" class="style-pill" data-set-style="materialTonal" aria-pressed="false">Material You</button>
               <button type="button" class="style-pill" data-set-style="swissEditorial" aria-pressed="false">瑞士极简</button>
@@ -80,148 +75,113 @@
             </div>
           </div>
 
-          <div class="stage-frame" data-tilt>
-            <div class="stage-tilt-inner">
-              <div id="kdDemoWindow" class="kd-window" data-demo-style="obsidianDeck">
-                <div class="kd-titlebar">
-                  <div style="display:flex;align-items:center">
-                    <span class="mac-lights" aria-hidden="true">
-                      <span class="mac-light red"></span>
-                      <span class="mac-light yellow"></span>
-                      <span class="mac-light green"></span>
-                    </span>
-                    <span class="kd-brand-mini">
-                      <img src="assets/favicon.png" alt="" width="18" height="18">
-                      <span>HogWatch</span>
-                    </span>
-                  </div>
-
-                  <label class="kd-search">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--dw-ink-3);flex-shrink:0" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    <input id="demoSearchInput" type="search" data-i18n-placeholder="demo.searchPlaceholder" placeholder="搜索进程、PID 或端口...">
-                    <span class="kd-keycap">⌘F</span>
-                  </label>
-
-                  <button id="demoPauseBtn" type="button" class="btn is-small" style="height:26px;font-size:11px" data-i18n="demo.pause">暂停采样</button>
-                </div>
-
-                <div class="kd-nav">
-                  <div class="kd-tabs" role="tablist">
-                    <button type="button" class="kd-tab" role="tab" data-demo-tab="processes" aria-selected="true" data-i18n="demo.tab.processes">进程</button>
-                    <button type="button" class="kd-tab" role="tab" data-demo-tab="performance" aria-selected="false" data-i18n="demo.tab.performance">性能</button>
-                    <button type="button" class="kd-tab" role="tab" data-demo-tab="connections" aria-selected="false" data-i18n="demo.tab.connections">连接</button>
-                    <button type="button" class="kd-tab" role="tab" data-demo-tab="history" aria-selected="false" data-i18n="demo.tab.history">历史</button>
-                  </div>
-                  <span class="kd-proc-pill figures">Apple M5 · 4P + 6E</span>
-                </div>
-
-                <div class="kd-overview figures">
-                  <div class="kd-stat-card">
-                    <div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-accent)"></span>CPU</span><span>100%</span></div>
-                    <div id="statCpuVal" class="kd-stat-val">41%</div>
-                    <div id="statCpuSub" class="kd-stat-sub">3.42 GHz · 28 W</div>
-                    <canvas id="sparkCpu" class="kd-spark" aria-hidden="true"></canvas>
-                  </div>
-                  <div class="kd-stat-card">
-                    <div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-mem)"></span>Memory</span><span>32 GiB</span></div>
-                    <div id="statMemVal" class="kd-stat-val">22.1 GiB</div>
-                    <div id="statMemSub" class="kd-stat-sub">69% · 32.0 GiB</div>
-                    <canvas id="sparkMem" class="kd-spark" aria-hidden="true"></canvas>
-                  </div>
-                  <div class="kd-stat-card">
-                    <div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-disk)"></span>Disk</span><span>100 MiB/s</span></div>
-                    <div id="statDiskVal" class="kd-stat-val">18.4 MiB/s</div>
-                    <div id="statDiskSub" class="kd-stat-sub">NVMe · 7% active</div>
-                    <canvas id="sparkDisk" class="kd-spark" aria-hidden="true"></canvas>
-                  </div>
-                  <div class="kd-stat-card">
-                    <div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-net)"></span>Network</span><span>50 MiB/s</span></div>
-                    <div id="statNetVal" class="kd-stat-val">14.2 MiB/s</div>
-                    <div id="statNetSub" class="kd-stat-sub">Rx 9.9 · Tx 4.3</div>
-                    <canvas id="sparkNet" class="kd-spark" aria-hidden="true"></canvas>
-                  </div>
-                  <div class="kd-stat-card">
-                    <div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-gpu)"></span>GPU</span><span>100%</span></div>
-                    <div id="statGpuVal" class="kd-stat-val">24%</div>
-                    <div id="statGpuSub" class="kd-stat-sub">Apple M5 10C · 50 °C</div>
-                    <canvas id="sparkGpu" class="kd-spark" aria-hidden="true"></canvas>
-                  </div>
-                </div>
-
-                <div class="kd-body">
-                  <div id="kdDemoContent" class="kd-panel"></div>
-
-                  <aside class="kd-panel kd-specs" aria-label="Host Specifications">
-                    <strong style="font-size:12px">本机配置 / Mac</strong>
-                    <div class="kd-spec-card">
-                      <div class="kd-spec-label">处理器 / Chip</div>
-                      <div class="kd-spec-val">Apple M5 · 10 核 (4P + 6E) · arm64</div>
+          <div class="spatial-stage" data-tilt>
+            <div class="spatial-bezel">
+              <div class="spatial-glass-shell">
+                <div id="kdDemoWindow" class="kd-window" data-demo-style="auroraGlass">
+                  <div class="kd-titlebar">
+                    <div style="display:flex;align-items:center">
+                      <span class="mac-lights" aria-hidden="true">
+                        <span class="mac-light red"></span>
+                        <span class="mac-light yellow"></span>
+                        <span class="mac-light green"></span>
+                      </span>
+                      <span class="kd-brand-mini">
+                        <img src="assets/favicon.png" alt="" width="18" height="18">
+                        <span>HogWatch</span>
+                      </span>
                     </div>
-                    <div class="kd-spec-card">
-                      <div class="kd-spec-label">统一内存 / Memory</div>
-                      <div class="kd-spec-val">32.0 GiB LPDDR5 · macOS 27.0</div>
-                    </div>
-                    <div class="kd-spec-card">
-                      <div class="kd-spec-label">存储 / NVMe SSD</div>
-                      <div class="kd-spec-val">APPLE SSD AP1024Z · 1 TB · TRIM</div>
-                    </div>
-                    <div class="kd-spec-card">
-                      <div class="kd-spec-label">图形处理器 / GPU</div>
-                      <div class="kd-spec-val">Apple M5 · 10 Core AGXMetal</div>
-                    </div>
-                  </aside>
-                </div>
 
-                <div class="kd-statusbar">
-                  <span>v1.0.0 · Threads 5,777 · Open FDs 11,649 · Swap 18.4 GiB</span>
-                  <span>1.0s Live · Local Only</span>
+                    <label class="kd-search">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--dw-ink-3);flex-shrink:0" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                      <input id="demoSearchInput" type="search" data-i18n-placeholder="demo.searchPlaceholder" placeholder="搜索进程、PID 或端口...">
+                      <span class="kd-keycap">⌘F</span>
+                    </label>
+
+                    <button id="demoPauseBtn" type="button" class="btn is-small" style="height:26px;font-size:11px" data-i18n="demo.pause">暂停采样</button>
+                  </div>
+
+                  <div class="kd-nav">
+                    <div class="kd-tabs" role="tablist">
+                      <button type="button" class="kd-tab" role="tab" data-demo-tab="processes" aria-selected="true" data-i18n="demo.tab.processes">进程</button>
+                      <button type="button" class="kd-tab" role="tab" data-demo-tab="performance" aria-selected="false" data-i18n="demo.tab.performance">性能</button>
+                      <button type="button" class="kd-tab" role="tab" data-demo-tab="connections" aria-selected="false" data-i18n="demo.tab.connections">连接</button>
+                      <button type="button" class="kd-tab" role="tab" data-demo-tab="history" aria-selected="false" data-i18n="demo.tab.history">历史</button>
+                    </div>
+                    <span class="kd-proc-pill figures">Apple M5 · 4P + 6E</span>
+                  </div>
+
+                  <div class="kd-overview figures">
+                    <div class="kd-stat-card">
+                      <div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-accent)"></span>CPU</span><span>100%</span></div>
+                      <div id="statCpuVal" class="kd-stat-val">41%</div>
+                      <div id="statCpuSub" class="kd-stat-sub">3.42 GHz · 28 W</div>
+                      <canvas id="sparkCpu" class="kd-spark" aria-hidden="true"></canvas>
+                    </div>
+                    <div class="kd-stat-card">
+                      <div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-mem)"></span>Memory</span><span>32 GiB</span></div>
+                      <div id="statMemVal" class="kd-stat-val">22.1 GiB</div>
+                      <div id="statMemSub" class="kd-stat-sub">69% · 32.0 GiB</div>
+                      <canvas id="sparkMem" class="kd-spark" aria-hidden="true"></canvas>
+                    </div>
+                    <div class="kd-stat-card">
+                      <div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-disk)"></span>Disk</span><span>100 MiB/s</span></div>
+                      <div id="statDiskVal" class="kd-stat-val">18.4 MiB/s</div>
+                      <div id="statDiskSub" class="kd-stat-sub">NVMe · 7% active</div>
+                      <canvas id="sparkDisk" class="kd-spark" aria-hidden="true"></canvas>
+                    </div>
+                    <div class="kd-stat-card">
+                      <div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-net)"></span>Network</span><span>50 MiB/s</span></div>
+                      <div id="statNetVal" class="kd-stat-val">14.2 MiB/s</div>
+                      <div id="statNetSub" class="kd-stat-sub">Rx 9.9 · Tx 4.3</div>
+                      <canvas id="sparkNet" class="kd-spark" aria-hidden="true"></canvas>
+                    </div>
+                    <div class="kd-stat-card">
+                      <div class="kd-stat-top"><span class="kd-stat-title"><span class="kd-dot" style="background:var(--dw-gpu)"></span>GPU</span><span>100%</span></div>
+                      <div id="statGpuVal" class="kd-stat-val">24%</div>
+                      <div id="statGpuSub" class="kd-stat-sub">Apple M5 10C · 50 °C</div>
+                      <canvas id="sparkGpu" class="kd-spark" aria-hidden="true"></canvas>
+                    </div>
+                  </div>
+
+                  <div class="kd-body">
+                    <div id="kdDemoContent" class="kd-panel"></div>
+
+                    <aside class="kd-panel kd-specs" aria-label="Host Specifications">
+                      <strong style="font-size:12px">本机配置 / Mac</strong>
+                      <div class="kd-spec-card">
+                        <div class="kd-spec-label">处理器 / Chip</div>
+                        <div class="kd-spec-val">Apple M5 · 10 核 (4P + 6E) · arm64</div>
+                      </div>
+                      <div class="kd-spec-card">
+                        <div class="kd-spec-label">统一内存 / Memory</div>
+                        <div class="kd-spec-val">32.0 GiB LPDDR5 · macOS 27.0</div>
+                      </div>
+                      <div class="kd-spec-card">
+                        <div class="kd-spec-label">存储 / NVMe SSD</div>
+                        <div class="kd-spec-val">APPLE SSD AP1024Z · 1 TB · TRIM</div>
+                      </div>
+                      <div class="kd-spec-card">
+                        <div class="kd-spec-label">图形处理器 / GPU</div>
+                        <div class="kd-spec-val">Apple M5 · 10 Core AGXMetal</div>
+                      </div>
+                    </aside>
+                  </div>
+
+                  <div class="kd-statusbar">
+                    <span>v1.0.0 · Threads 5,777 · Open FDs 11,649 · Swap 18.4 GiB</span>
+                    <span>1.0s Live · Local Only</span>
+                  </div>
                 </div>
+                <div class="stage-glare" aria-hidden="true"></div>
               </div>
-              <div class="stage-glare" aria-hidden="true"></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="silicon-die" class="section scroll-rise">
-      <div class="site-wrap">
-        <div class="section-head">
-          <h2 data-i18n="die.title">Apple M5 芯片脉搏与 P/E 核负载沙盒</h2>
-          <p class="section-desc" data-i18n="die.desc">切换真实 macOS 重载场景，实时观察 4 颗性能核与 6 颗能效核的频率调度、封装功耗、核心温度与全局光效脉冲联动。</p>
-        </div>
-
-        <div class="die-board">
-          <div id="siliconDieGrid" class="die-chip-shell" data-spotlight></div>
-
-          <div class="die-controls" data-spotlight>
-            <div class="die-gauges">
-              <div class="die-gauge">
-                <div class="die-gauge-lbl" data-i18n="die.watts">封装功耗</div>
-                <div id="dieWattsVal" class="die-gauge-val figures">31 W</div>
-              </div>
-              <div class="die-gauge">
-                <div class="die-gauge-lbl" data-i18n="die.temp">芯片温度</div>
-                <div id="dieTempVal" class="die-gauge-val figures">64 °C</div>
-              </div>
-              <div class="die-gauge">
-                <div class="die-gauge-lbl" data-i18n="die.freq">P 核主频</div>
-                <div id="dieFreqVal" class="die-gauge-val figures">3.48 GHz</div>
-              </div>
-            </div>
-
-            <div class="preset-group" role="group" aria-label="Apple Silicon Workload Profiles">
-              <button type="button" class="preset-btn" data-workload-preset="idle" aria-pressed="false" data-i18n="die.preset.idle">日常待机</button>
-              <button type="button" class="preset-btn" data-workload-preset="xcode" aria-pressed="true" data-i18n="die.preset.xcode">Xcode 编译</button>
-              <button type="button" class="preset-btn" data-workload-preset="llm" aria-pressed="false" data-i18n="die.preset.llm">本地 LLM</button>
-              <button type="button" class="preset-btn" data-workload-preset="metal" aria-pressed="false" data-i18n="die.preset.metal">Metal 4K 渲染</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="features" class="section scroll-rise">
+    <section id="features" class="section spatial-unfold">
       <div class="site-wrap">
         <div class="section-head">
           <h2 data-i18n="pillars.title">从系统内核到像素渲染，全链路原生</h2>
@@ -253,7 +213,7 @@
       </div>
     </section>
 
-    <section id="themes" class="section scroll-rise">
+    <section id="themes" class="section spatial-unfold">
       <div class="site-wrap">
         <div class="section-head">
           <h2 data-i18n="themes.title">实机渲染 · 7 套 UI 主题风格一览</h2>
@@ -281,7 +241,7 @@
       </div>
     </section>
 
-    <section class="section scroll-rise">
+    <section class="section spatial-unfold">
       <div class="site-wrap">
         <div class="section-head">
           <h2 data-i18n="bento.title">文件占用、端口连接与后台守护，一屏解决</h2>
@@ -320,7 +280,7 @@
       </div>
     </section>
 
-    <section id="mcp" class="section scroll-rise">
+    <section id="mcp" class="section spatial-unfold">
       <div class="site-wrap">
         <div class="section-head">
           <h2 data-i18n="mcp.title">让 Claude / Cursor / Codex 安全读懂双平台状态</h2>
@@ -362,7 +322,7 @@
       </div>
     </section>
 
-    <section id="pricing" class="section scroll-rise">
+    <section id="pricing" class="section spatial-unfold">
       <div class="site-wrap">
         <div class="section-head">
           <h2 data-i18n="pricing.title">完全免费开源 · 三平台全架构下载与编译</h2>
@@ -430,7 +390,7 @@
       </div>
     </section>
 
-    <section id="faq" class="section scroll-rise">
+    <section id="faq" class="section spatial-unfold">
       <div class="site-wrap">
         <div class="section-head">
           <h2 data-i18n="faq.title">常见问题</h2>
@@ -472,6 +432,6 @@
   <script src="scripts/i18n.js" defer></script>
   <script src="scripts/demo-engine.js" defer></script>
   <script src="scripts/interactions.js" defer></script>
-  <script src="scripts/fx-silicon.js" defer></script>
+  <script src="scripts/fx-aurora-webgl.js" defer></script>
 </body>
 </html>
