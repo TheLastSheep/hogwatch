@@ -1,0 +1,15 @@
+.DS_Store
+.build/
+.build-workers/
+.swiftpm/
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+DerivedData/
+dist/
+*.ipa
+*.dSYM
+*.log
+target/
+windows/target/
+**/*.rs.bk
