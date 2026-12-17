@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="301" height="40" viewBox="0 0 301 40" role="img" aria-label="Website &amp; Interaktive Demo →">
+  <defs>
+    <linearGradient id="ctaBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="ctaGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="299" height="38" rx="19" fill="#F0F9FF" stroke="url(#ctaBorder)" stroke-width="1.5"/>
+  <rect x="1.75" y="1.75" width="297.5" height="36.5" rx="18.25" fill="url(#ctaGlow)"/>
+  <g transform="translate(18, 12)" fill="none" stroke="#0284C7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="8" cy="8" r="7"/>
+    <ellipse cx="8" cy="8" rx="3.2" ry="7"/>
+    <line x1="1.5" y1="8" x2="14.5" y2="8"/>
+  </g>
+  <text x="44" y="24.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,'PingFang SC','Microsoft YaHei','Hiragino Sans','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="600" fill="#0F172A">Website &amp; Interaktive Demo →</text>
+</svg>
