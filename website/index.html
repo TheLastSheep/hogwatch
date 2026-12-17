@@ -12,8 +12,8 @@
       }
     } catch (_) {}
   </script>
-  <title>HogWatch · 跨平台原生系统监控工作台（macOS &amp; Windows）</title>
-  <meta name="description" content="HogWatch 是专为 macOS（Apple Silicon &amp; Intel）与 Windows 10/11（x64 / x86 / ARM64）打造的原生系统任务管理器：混合核拓扑、30 天历史回溯、文件占用排查、7 套设计主题与本地只读 AI MCP 服务。">
+  <title>HogWatch · 跨平台开源系统监控工作台（macOS · Windows · Linux）</title>
+  <meta name="description" content="HogWatch 是完全免费开源的原生系统任务管理器，覆盖 macOS、Windows 10/11（x64 / x86 / ARM64）与 Linux（x86_64 / ARM64）：混合核拓扑、30 天历史回溯、文件占用排查、7 套设计主题与本地只读 AI MCP 服务。">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/layout.css">
@@ -37,7 +37,7 @@
         <a href="#silicon-die" data-i18n="nav.features">原生能力</a>
         <a href="#themes" data-i18n="nav.themes">7 套主题</a>
         <a href="#mcp" data-i18n="nav.mcp">AI 接入</a>
-        <a href="#pricing" data-i18n="nav.pricing">开源与版本</a>
+        <a href="#pricing" data-i18n="nav.pricing">免费下载</a>
         <a href="#faq" data-i18n="nav.faq">常见问题</a>
       </nav>
 
@@ -57,13 +57,13 @@
     <section id="top" class="hero">
       <div class="site-wrap">
         <div class="hero-copy">
-          <h1 data-i18n="hero.title">更快、更通透的 macOS 与 Windows 原生任务管理器</h1>
-          <p class="hero-sub" data-i18n="hero.sub">macOS 直连 Darwin / Mach / IOKit，Windows 10/11 采用 Clean-Room Rust 直连 Win32 / DXGI / PDH / Restart Manager（覆盖 x64、x86 与 ARM64）；内置 30 天 SQLite 历史回溯、7 套视觉主题与本地只读 AI MCP 服务。</p>
+          <h1 data-i18n="hero.title">更快、更通透的 macOS、Windows 与 Linux 原生任务管理器</h1>
+          <p class="hero-sub" data-i18n="hero.sub">macOS 直连 Darwin / Mach / IOKit，Windows 10/11（x64/x86/ARM64）与 Linux（x86_64/ARM64）采用 Clean-Room Rust 原生采集器；共享 30 天 SQLite 历史回溯、7 套视觉主题与本地只读 AI MCP 服务。</p>
           <div class="hero-cta">
-            <a class="btn is-primary" href="https://github.com/TheLastSheep/hogwatch/releases" target="_blank" rel="noopener" data-i18n="hero.ctaPrimary">下载发行版（macOS &amp; Windows）</a>
+            <a class="btn is-primary" href="https://github.com/TheLastSheep/hogwatch/releases" target="_blank" rel="noopener" data-i18n="hero.ctaPrimary">下载开源发行版（全平台免费）</a>
             <a class="btn" href="#build-cli" data-i18n="hero.ctaSecondary">源码自编译（AGPL-3.0）</a>
           </div>
-          <p class="hero-meta" data-i18n="hero.meta">macOS 14+ (M1–M5 &amp; Intel) · Windows 10/11 (x64 / x86 32 位 / ARM64) · 零云端上报</p>
+          <p class="hero-meta" data-i18n="hero.meta">macOS 14+ · Windows 10/11 (x64/x86/ARM64) · Linux (x86_64/ARM64) · 完全开源零遥测</p>
         </div>
 
         <div class="demo-shell">
@@ -345,6 +345,7 @@
               <div style="display:flex;align-items:center;gap:6px">
                 <button type="button" class="style-pill is-active" data-mcp-os="mac" aria-pressed="true" data-i18n="mcp.platformMac">macOS</button>
                 <button type="button" class="style-pill" data-mcp-os="win" aria-pressed="false" data-i18n="mcp.platformWin">Windows</button>
+                <button type="button" class="style-pill" data-mcp-os="linux" aria-pressed="false" data-i18n="mcp.platformLinux">Linux</button>
                 <button type="button" class="btn is-small" data-copy-target="mcpConfigCode" style="height:26px;font-size:11px;color:#f1f5f9;border-color:rgba(255,255,255,0.2)" data-i18n="mcp.copyConfig">复制 MCP 配置</button>
               </div>
             </div>
@@ -364,54 +365,54 @@
     <section id="pricing" class="section scroll-rise">
       <div class="site-wrap">
         <div class="section-head">
-          <h2 data-i18n="pricing.title">透明开源内核 · 双平台官方发行版</h2>
-          <p class="section-desc" data-i18n="pricing.desc">macOS 与 Windows 源码均遵循 GNU AGPL-3.0 协议公开；可直接下载 GitHub Releases 预编译包，或按下方命令从源码自行编译。</p>
+          <h2 data-i18n="pricing.title">完全免费开源 · 三平台全架构下载与编译</h2>
+          <p class="section-desc" data-i18n="pricing.desc">全仓遵循 GNU AGPL-3.0 协议开放（无任何收费墙或闭源限制）。可直接下载 GitHub Releases 预编译包，或在本地一键从源码构建。</p>
         </div>
 
         <div class="pricing-grid">
           <article class="card price-card" data-spotlight>
-            <span class="price-badge" data-i18n="tier1.badge">AGPL-3.0 开源</span>
-            <h3 style="font-size:1.12rem;font-weight:640" data-i18n="tier1.name">源码自编译版</h3>
+            <span class="price-badge" data-i18n="tier1.badge">macOS · Swift 6</span>
+            <h3 style="font-size:1.12rem;font-weight:640" data-i18n="tier1.name">HogWatch for macOS</h3>
             <div>
-              <div class="price-amount figures" data-i18n="tier1.price">¥0</div>
-              <div class="price-sub" data-i18n="tier1.sub">永久免费 · macOS SwiftPM &amp; Windows Rust</div>
+              <div class="price-amount figures" data-i18n="tier1.price">macOS 14+</div>
+              <div class="price-sub" data-i18n="tier1.sub">Apple Silicon (M1–M5) &amp; Intel x64</div>
             </div>
             <div class="price-list">
-              <span data-i18n="tier1.f1">• 完整 Swift（macOS）与洁净室 Rust（Windows）源码开放审计</span>
-              <span data-i18n="tier1.f2">• 含全部 7 套主题与 9 大核心页面</span>
-              <span data-i18n="tier1.f3">• 使用 Xcode 或 Rust + MSVC 工具链自编译</span>
+              <span data-i18n="tier1.f1">• 原生 SwiftUI + Mach / libproc / IOKit 采集</span>
+              <span data-i18n="tier1.f2">• P/E 核脉搏、IOHID 温度、AGX GPU 与 launchd 治理</span>
+              <span data-i18n="tier1.f3">• 预编译包 HogWatch-macos-arm64.zip</span>
             </div>
-            <a class="btn" href="#build-cli" data-i18n="tier1.cta">查看构建命令</a>
+            <a class="btn" href="https://github.com/TheLastSheep/hogwatch/releases" target="_blank" rel="noopener" data-i18n="tier1.cta">下载 macOS 版</a>
           </article>
 
           <article class="card price-card is-featured" data-spotlight>
-            <span class="price-badge" data-i18n="tier2.badge">即下即用 · 跨平台发行</span>
-            <h3 style="font-size:1.12rem;font-weight:640" data-i18n="tier2.name">GitHub Releases 预编译版</h3>
+            <span class="price-badge" data-i18n="tier2.badge">Windows · Clean-Room Rust</span>
+            <h3 style="font-size:1.12rem;font-weight:640" data-i18n="tier2.name">HogWatch for Windows</h3>
             <div>
-              <div class="price-amount figures" data-i18n="tier2.price">¥0 / Free</div>
-              <div class="price-sub" data-i18n="tier2.sub">macOS arm64 · Windows x64 / x86 / ARM64</div>
+              <div class="price-amount figures" data-i18n="tier2.price">Win 10 / 11</div>
+              <div class="price-sub" data-i18n="tier2.sub">x64 · x86 32 位 · ARM64 / ARM64EC</div>
             </div>
             <div class="price-list">
-              <span data-i18n="tier2.f1">• macOS (.zip/.dmg) 与 Windows 三架构 .exe 开箱即用</span>
-              <span data-i18n="tier2.f2">• 附带 SHA256SUMS 校验文件与 `--mcp` 开箱支持</span>
-              <span data-i18n="tier2.f3">• 自动通过 GitHub Actions CI 全量测试门禁</span>
+              <span data-i18n="tier2.f1">• 原生 Win32 / Wdk / DXGI / PDH / Restart Manager</span>
+              <span data-i18n="tier2.f2">• SCM 服务、EcoQoS、Mica/Acrylic 与 wgpu DX12 后端</span>
+              <span data-i18n="tier2.f3">• 预编译三架构 .exe（附 SHA256SUMS 校验）</span>
             </div>
-            <a class="btn is-primary" href="https://github.com/TheLastSheep/hogwatch/releases" target="_blank" rel="noopener" data-i18n="tier2.cta">前往 GitHub Releases 下载</a>
+            <a class="btn is-primary" href="https://github.com/TheLastSheep/hogwatch/releases" target="_blank" rel="noopener" data-i18n="tier2.cta">前往 Releases 下载</a>
           </article>
 
           <article class="card price-card" data-spotlight>
-            <span class="price-badge" data-i18n="tier3.badge">支持持续开发</span>
-            <h3 style="font-size:1.12rem;font-weight:640" data-i18n="tier3.name">极客赞助与团队支持</h3>
+            <span class="price-badge" data-i18n="tier3.badge">Linux · Clean-Room Rust</span>
+            <h3 style="font-size:1.12rem;font-weight:640" data-i18n="tier3.name">HogWatch for Linux</h3>
             <div>
-              <div class="price-amount figures" data-i18n="tier3.price">¥298 / $49</div>
-              <div class="price-sub" data-i18n="tier3.sub">支持 macOS + Windows 持续适配与企业优先响应</div>
+              <div class="price-amount figures" data-i18n="tier3.price">x86_64 &amp; ARM64</div>
+              <div class="price-sub" data-i18n="tier3.sub">X11 / Wayland · Ubuntu / Debian / Arch 等</div>
             </div>
             <div class="price-list">
-              <span data-i18n="tier3.f1">• 含未来多机局域网监控与 Pro 扩展</span>
-              <span data-i18n="tier3.f2">• 优先体验新硬件传感器与测试通道</span>
-              <span data-i18n="tier3.f3">• 含企业定制支持与优先技术响应</span>
+              <span data-i18n="tier3.f1">• 原生 /proc / /sys / DRM GPU / RAPL / netlink-proc 采集</span>
+              <span data-i18n="tier3.f2">• systemd 服务、XDG .desktop 自启动与 ksni 托盘</span>
+              <span data-i18n="tier3.f3">• 预编译 hogwatch-linux-x86_64 / aarch64.tar.gz</span>
             </div>
-            <a class="btn" href="#build-cli" data-i18n="tier3.cta">查看源码与构建方式</a>
+            <a class="btn" href="https://github.com/TheLastSheep/hogwatch/releases" target="_blank" rel="noopener" data-i18n="tier3.cta">下载 Linux 版</a>
           </article>
         </div>
 
@@ -419,7 +420,8 @@
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0">
             <div style="display:flex;gap:6px">
               <button type="button" class="style-pill is-active" data-cli-os="mac" aria-pressed="true" data-i18n="cli.platformMac">macOS 构建</button>
-              <button type="button" class="style-pill" data-cli-os="win" aria-pressed="false" data-i18n="cli.platformWin">Windows 多架构构建</button>
+              <button type="button" class="style-pill" data-cli-os="win" aria-pressed="false" data-i18n="cli.platformWin">Windows 构建</button>
+              <button type="button" class="style-pill" data-cli-os="linux" aria-pressed="false" data-i18n="cli.platformLinux">Linux 构建</button>
             </div>
             <code id="buildCmdCode">bash scripts/build-dmg.sh</code>
           </div>
@@ -436,20 +438,20 @@
 
         <div class="accordion">
           <details open>
-            <summary data-i18n="faq.q1">HogWatch 需要内核驱动（Kext / Driver）或关闭系统保护吗？</summary>
-            <div class="faq-body" data-i18n="faq.a1">不需要。macOS 仅调用标准用户态公开接口（libproc、Mach、IOKit、IOHID），无需关闭 SIP；Windows 版基于 Rust 调用用户态 Win32 / Wdk / DXGI / PDH / Restart Manager 接口，同样零内核驱动。</div>
+            <summary data-i18n="faq.q1">HogWatch 需要内核驱动或关闭系统安全保护吗？</summary>
+            <div class="faq-body" data-i18n="faq.a1">不需要。macOS 仅调用用户态 Darwin 接口（无需关闭 SIP）；Windows 使用用户态 Win32/Wdk/DXGI/PDH/Restart Manager；Linux 读取用户态 /proc、/sys 与 systemctl，三平台均零内核驱动。</div>
           </details>
           <details>
-            <summary data-i18n="faq.q2">它和 macOS 活动监视器、Windows 任务管理器有何不同？</summary>
+            <summary data-i18n="faq.q2">它和系统自带任务管理器 / 活动监视器有何不同？</summary>
             <div class="faq-body" data-i18n="faq.a2">系统自带工具通常缺少 30 天 SQLite 历史回放、文件占用一键溯源、跨平台一致的 7 套设计主题、进程自动化能效规则与只读 MCP AI 诊断接口。</div>
           </details>
           <details>
             <summary data-i18n="faq.q3">开启 AI 访问（--mcp）会把我的敏感信息发给大模型吗？</summary>
-            <div class="faq-body" data-i18n="faq.a3">AI 访问默认关闭。开启后，macOS 仅监听 0600 本地 Unix Socket，Windows 仅对当前用户 SID 授权的本地 Named Pipe（禁用远程客户端）；响应会强制脱敏命令行、用户名、IP/MAC 与设备序列号。</div>
+            <div class="faq-body" data-i18n="faq.a3">AI 访问默认关闭。开启后，macOS/Linux 仅监听 0600 本地 Unix Socket，Windows 仅授权当前用户 SID 的本地 Named Pipe；响应会强制脱敏命令行、用户名、IP/MAC 与设备序列号。</div>
           </details>
           <details>
-            <summary data-i18n="faq.q4">Windows 版的 Rust 实现合规边界是什么？</summary>
-            <div class="faq-body" data-i18n="faq.a4">Windows 版置于 windows/ 目录，仅依据 spec/ 跨平台契约文档与微软官方文档独立采用 Clean-Room（洁净室）实现，所有第三方 crate 通过 cargo-deny 限制为 MIT/Apache-2.0 等宽松协议，整仓以 GNU AGPL-3.0 开源。</div>
+            <summary data-i18n="faq.q4">HogWatch 完全免费开源吗？三平台采用什么许可？</summary>
+            <div class="faq-body" data-i18n="faq.a4">是的，全仓源码与全部功能以 GNU AGPL-3.0 协议完全免费开源（无收费版本、无遥测）。Windows 与 Linux 端置于 windows/ 目录采用洁净室 Rust 实现，所有第三方 crate 通过 cargo-deny 限制为 MIT/Apache-2.0 等宽松协议。</div>
           </details>
         </div>
       </div>
@@ -458,7 +460,7 @@
 
   <footer class="site-footer">
     <div class="site-wrap footer-inner">
-      <span data-i18n="footer.copy">GNU AGPL-3.0 · Copyright © 2026 HogWatch · 零遥测纯本地系统工作台（macOS &amp; Windows）</span>
+      <span data-i18n="footer.copy">GNU AGPL-3.0 · Copyright © 2026 HogWatch · 免费开源跨平台系统工作台（macOS · Windows · Linux）</span>
       <div class="footer-links">
         <a href="#mcp" data-i18n="footer.mcp">MCP 工具文档</a>
         <a href="#faq" data-i18n="footer.privacy">隐私声明：零上报</a>

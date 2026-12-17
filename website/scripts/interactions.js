@@ -278,11 +278,20 @@
             args: ["--mcp"]
           }
         }
+      }, null, 2),
+      linux: JSON.stringify({
+        mcpServers: {
+          hogwatch: {
+            command: "/usr/local/bin/hogwatch-app",
+            args: ["--mcp"]
+          }
+        }
       }, null, 2)
     };
     document.querySelectorAll("[data-mcp-os]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const os = btn.getAttribute("data-mcp-os") === "win" ? "win" : "mac";
+        const raw = btn.getAttribute("data-mcp-os");
+        const os = raw === "win" || raw === "linux" ? raw : "mac";
         if (mcpCode) mcpCode.textContent = mcpTemplates[os];
         document.querySelectorAll("[data-mcp-os]").forEach((b) => {
           const active = b.getAttribute("data-mcp-os") === os;
@@ -295,11 +304,13 @@
     const cliCode = document.getElementById("buildCmdCode");
     const cliTemplates = {
       mac: "bash scripts/build-dmg.sh",
-      win: "cd windows && .\\scripts\\build-all-windows.ps1"
+      win: "cd windows && .\\scripts\\build-all-windows.ps1",
+      linux: "cd windows && cargo build --release -p hogwatch-app"
     };
     document.querySelectorAll("[data-cli-os]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const os = btn.getAttribute("data-cli-os") === "win" ? "win" : "mac";
+        const raw = btn.getAttribute("data-cli-os");
+        const os = raw === "win" || raw === "linux" ? raw : "mac";
         if (cliCode) cliCode.textContent = cliTemplates[os];
         document.querySelectorAll("[data-cli-os]").forEach((b) => {
           const active = b.getAttribute("data-cli-os") === os;
