@@ -286,7 +286,11 @@ pub fn create_platform_backend() -> Box<dyn SystemBackend> {
     {
         Box::new(crate::win32::Win32SystemBackend::new())
     }
-    #[cfg(not(windows))]
+    #[cfg(target_os = "linux")]
+    {
+        Box::new(crate::linux::LinuxSystemBackend::new())
+    }
+    #[cfg(not(any(windows, target_os = "linux")))]
     {
         Box::new(crate::mock::MockSystemBackend::new())
     }

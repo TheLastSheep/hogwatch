@@ -302,8 +302,8 @@ fn mock_services_startup_locks_and_backdrop_state_work() {
 
     let boxed = create_platform_backend();
     let boxed_snap = boxed.sample().expect("platform backend sample");
-    #[cfg(not(windows))]
+    #[cfg(not(any(windows, target_os = "linux")))]
     assert_eq!(boxed_snap.processes.len(), 18);
-    #[cfg(windows)]
+    #[cfg(any(windows, target_os = "linux"))]
     assert!(!boxed_snap.processes.is_empty());
 }

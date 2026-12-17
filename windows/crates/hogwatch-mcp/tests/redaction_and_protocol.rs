@@ -43,6 +43,11 @@ fn redactor_replaces_userprofile_and_other_user_segments_case_insensitively() {
         r"C:\Users\<user>/Projects/hogwatch"
     );
     assert_eq!(redactor.redact_path("/users/dana"), r"C:\Users\<user>");
+    assert_eq!(
+        redactor.redact_path("/home/linuxuser/.ssh/id_ed25519"),
+        "/home/<user>/.ssh/id_ed25519"
+    );
+    assert_eq!(redactor.redact_path("/home/bob"), "/home/<user>");
 }
 
 #[test]

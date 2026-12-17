@@ -91,6 +91,11 @@ impl PrivacyRedactor {
                     idx += matched_len;
                     continue;
                 }
+                if let Some(matched_len) = match_unix_home_segment(slice) {
+                    out.push_str("/home/<user>");
+                    idx += matched_len;
+                    continue;
+                }
             }
 
             if is_sid_boundary(prev) {
@@ -251,6 +256,26 @@ fn match_unix_users_segment(slice: &str) -> Option<usize> {
         return None;
     }
     Some(7 + seg_len)
+}
+
+fn match_unix_home_segment(slice: &str) -> Option<usize> {
+    if slice.len() < 7 || !slice.starts_with('/') {
+        return None;
+    }
+    if !slice
+        .get(1..5)
+        .is_some_and(|s| s.eq_ignore_ascii_case("home"))
+    {
+        return None;
+    }
+    if slice.as_bytes()[5] != b'/' {
+        return None;
+    }
+    let seg_len = segment_char_len(&slice[6..]);
+    if seg_len == 0 {
+        return None;
+    }
+    Some(6 + seg_len)
 }
 
 fn match_windows_sid(slice: &str) -> Option<usize> {

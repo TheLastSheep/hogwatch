@@ -2,6 +2,10 @@
 
 pub mod compat;
 pub mod error;
+#[cfg(target_os = "linux")]
+pub mod linux;
+pub mod linux_parsers;
+pub mod linux_proc_parsers;
 pub mod mock;
 mod mock_seed_hw;
 mod mock_seed_procs;
@@ -17,6 +21,8 @@ pub use compat::{
     WIN10_1809_BUILD, WIN10_20H1_BUILD, WIN11_21H2_BUILD, WIN11_22H2_BUILD,
 };
 pub use error::WinSysError;
+#[cfg(target_os = "linux")]
+pub use linux::LinuxSystemBackend;
 pub use mock::MockSystemBackend;
 pub use traits::{
     backdrop_for_geometry, backdrop_for_style, create_platform_backend, match_process_rule,

@@ -26,6 +26,29 @@ const MACOS_FONT_CANDIDATES: &[(&str, &str, bool)] = &[
     ("menlo", "/System/Library/Fonts/Menlo.ttc", true),
 ];
 
+const LINUX_FONT_CANDIDATES: &[(&str, &str, bool)] = &[
+    (
+        "noto_cjk",
+        "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+        false,
+    ),
+    (
+        "wqy_zenhei",
+        "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+        false,
+    ),
+    (
+        "dejavu_sans",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        false,
+    ),
+    (
+        "dejavu_mono",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+        true,
+    ),
+];
+
 /// Resolved theme tokens and `egui::Visuals` for a given `AppThemeStyle` + dark/light mode.
 #[derive(Debug, Clone)]
 pub struct ResolvedTheme {
@@ -309,6 +332,7 @@ pub fn load_available_system_fonts(defs: &mut FontDefinitions) -> usize {
     for &(name, path, is_mono) in WINDOWS_FONT_CANDIDATES
         .iter()
         .chain(MACOS_FONT_CANDIDATES.iter())
+        .chain(LINUX_FONT_CANDIDATES.iter())
     {
         let p = Path::new(path);
         if !p.is_file() {
