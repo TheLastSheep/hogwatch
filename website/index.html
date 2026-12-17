@@ -14,6 +14,22 @@
   </script>
   <title>HogWatch · 跨平台开源系统监控工作台（macOS · Windows · Linux）</title>
   <meta name="description" content="HogWatch 是完全免费开源的跨平台原生系统监控工作台（WebGL2 流体极光与空间玻璃界面），支持 macOS（Swift）与 Windows 10/11 / Linux（Clean-Room Rust）、30 天历史回溯、7 套主题与本地只读 AI MCP 服务。">
+  <link rel="canonical" href="https://thelastsheep.github.io/hogwatch/">
+  <meta name="theme-color" content="#060A14" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F5F7FB" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HogWatch">
+  <meta property="og:url" content="https://thelastsheep.github.io/hogwatch/">
+  <meta property="og:title" content="HogWatch · Cross-Platform Native System Monitor (macOS · Windows · Linux)">
+  <meta property="og:description" content="Zero-Electron native monitor powered by Swift &amp; Clean-Room Rust: 7 UI themes, 30-day SQLite history, file-lock inspector, and local read-only AI MCP under GNU AGPL-3.0.">
+  <meta property="og:image" content="https://thelastsheep.github.io/hogwatch/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HogWatch cross-platform system monitor interface and feature preview">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HogWatch · Native System Monitor for macOS, Windows &amp; Linux">
+  <meta name="twitter:description" content="7 UI themes, hybrid P/E topology, 30-day SQLite history, file-lock trace, and privacy-redacted local AI MCP under GNU AGPL-3.0.">
+  <meta name="twitter:image" content="https://thelastsheep.github.io/hogwatch/assets/og-card.png">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/layout.css">
@@ -41,6 +57,11 @@
       </nav>
 
       <div class="header-actions">
+        <a id="githubStarBtn" class="btn is-small btn-github-star" href="https://github.com/TheLastSheep/hogwatch" target="_blank" rel="noopener" aria-label="Star HogWatch on GitHub">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 16.89 6.16 19.96l1.11-6.5-4.72-4.6 6.53-.95L12 2z"/></svg>
+          <span data-i18n="nav.star">Star</span>
+          <span id="githubStarCount" class="star-count figures" hidden></span>
+        </a>
         <button id="langToggleBtn" type="button" class="btn is-small">EN</button>
         <button id="themeToggleBtn" type="button" class="btn is-small is-icon" aria-label="Toggle color theme"></button>
         <a class="btn is-primary is-small" href="https://github.com/TheLastSheep/hogwatch/releases" target="_blank" rel="noopener" data-i18n="nav.download">下载发行版</a>
@@ -422,6 +443,7 @@
     <div class="site-wrap footer-inner">
       <span data-i18n="footer.copy">GNU AGPL-3.0 · Copyright © 2026 HogWatch · 免费开源跨平台系统工作台（macOS · Windows · Linux）</span>
       <div class="footer-links">
+        <a href="https://github.com/TheLastSheep/hogwatch" target="_blank" rel="noopener">GitHub</a>
         <a href="#mcp" data-i18n="footer.mcp">MCP 工具文档</a>
         <a href="#faq" data-i18n="footer.privacy">隐私声明：零上报</a>
         <a href="#pricing" data-i18n="footer.license">AGPL-3.0 开源协议</a>

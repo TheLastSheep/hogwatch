@@ -200,6 +200,26 @@
   }
   .theme-aurora [data-spotlight]:hover::before { opacity: 1; }
 
+  .btn-github-star {
+    gap: 6px;
+    padding: 0 11px;
+    border-color: light-dark(rgba(15, 23, 42, 0.14), rgba(255, 255, 255, 0.16));
+    background: light-dark(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.08));
+  }
+  .btn-github-star svg {
+    color: #F59E0B;
+    flex-shrink: 0;
+  }
+  .btn-github-star:hover {
+    border-color: rgba(245, 158, 11, 0.55);
+  }
+  .star-count {
+    padding-inline-start: 6px;
+    border-inline-start: 1px solid var(--stroke-2);
+    font-weight: 620;
+    color: var(--ink-2);
+  }
+
   @media (max-width: 980px) {
     .spatial-bezel { transform: none; animation: none; padding: 6px; border-radius: 16px; }
     .spatial-glass-shell { padding: 4px; border-radius: 12px; }
@@ -211,5 +231,6 @@
       padding: 0 10px;
       height: 48px;
     }
+    .btn-github-star { padding: 0 8px; font-size: 0.78rem; }
   }
 }

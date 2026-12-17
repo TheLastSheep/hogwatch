@@ -321,6 +321,42 @@
     });
   }
 
+  function formatStarCount(n) {
+    if (!Number.isFinite(n) || n < 0) return "";
+    return n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k` : String(n);
+  }
+
+  function setupGitHubStarCount() {
+    const badge = document.getElementById("githubStarCount");
+    if (!badge) return;
+    const cacheKey = "hogwatch-gh-stars";
+    const apply = (val) => {
+      const text = formatStarCount(val);
+      if (!text) return;
+      badge.textContent = text;
+      badge.hidden = false;
+    };
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
+      if (cached && typeof cached.stars === "number" && Date.now() - cached.ts < 900_000) {
+        apply(cached.stars);
+        return;
+      }
+    } catch (_) {}
+    fetch("https://api.github.com/repos/TheLastSheep/hogwatch", {
+      headers: { Accept: "application/vnd.github+json" }
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data || typeof data.stargazers_count !== "number") return;
+        apply(data.stargazers_count);
+        try {
+          sessionStorage.setItem(cacheKey, JSON.stringify({ stars: data.stargazers_count, ts: Date.now() }));
+        } catch (_) {}
+      })
+      .catch(() => {});
+  }
+
   window.addEventListener("DOMContentLoaded", () => {
     const langBtn = document.getElementById("langToggleBtn");
     const initLang = window.HogWatchI18n.getLang();
@@ -340,5 +376,6 @@
     setupPlatformSwitches();
     setupCopyButtons();
     setupSpotlightAndTilt();
+    setupGitHubStarCount();
   });
 })();

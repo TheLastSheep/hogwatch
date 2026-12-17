@@ -1,0 +1,55 @@
+name: Bug Report · 问题反馈
+description: Report a crash, telemetry mismatch, UI glitch, or platform compatibility issue.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve HogWatch! Note: for security issues, please use **Security Advisories** instead of a public issue.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform & Architecture · 平台与架构
+      options:
+        - macOS (Apple Silicon arm64)
+        - macOS (Intel x86_64)
+        - Windows 10/11 (x64)
+        - Windows 10/11 (x86 32-bit)
+        - Windows 10/11 (ARM64)
+        - Linux (x86_64)
+        - Linux (ARM64 / aarch64)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: HogWatch Version · 版本号
+      description: Output of About page or `hogwatch-app --version`
+      placeholder: "v1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: os_details
+    attributes:
+      label: OS Version & Desktop Environment · 系统版本
+      placeholder: "e.g. macOS 15.2 / Windows 11 24H2 / Ubuntu 24.04 Wayland"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened & Steps to Reproduce · 问题描述与复现步骤
+      placeholder: Describe the issue and step-by-step instructions to reproduce it.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior · 预期与实际表现
+      placeholder: What did you expect to happen, and what happened instead?
+  - type: textarea
+    id: logs
+    attributes:
+      label: Screenshots / Logs (redact personal usernames if needed) · 截图或日志
+      render: text

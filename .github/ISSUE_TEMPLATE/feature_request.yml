@@ -1,0 +1,31 @@
+name: Feature Request · 功能建议
+description: Propose a new metric, theme enhancement, packaging target, or workflow improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: Target Platforms · 适用平台
+      options:
+        - label: macOS
+        - label: Windows 10/11
+        - label: Linux
+        - label: Local AI MCP (`--mcp`)
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Use Case · 使用场景与痛点
+      placeholder: What problem are you trying to solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Design / Behavior · 期望设计方案
+      placeholder: Describe how you envision this feature working across platforms.
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context · 补充参考
+      placeholder: Links, mockups, or hardware specs (optional).
