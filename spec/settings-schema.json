@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hogwatch.app/schemas/settings-export.v1.json",
+  "title": "HogWatch SettingsExportEnvelope",
+  "description": "Portable settings export/import envelope (schemaVersion = 1) shared across macOS and Windows.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "exportedAt",
+    "settings"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1,
+      "description": "Export envelope version. Importers MUST reject unknown versions before applying settings."
+    },
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 / RFC 3339 UTC timestamp when settings were exported."
+    },
+    "settings": {
+      "$ref": "#/$defs/ExportableSettings"
+    }
+  },
+  "$defs": {
+    "AppLanguage": {
+      "type": "string",
+      "enum": ["zh-Hans", "en"],
+      "default": "zh-Hans"
+    },
+    "AppThemeMode": {
+      "type": "string",
+      "enum": ["system", "dark", "light"],
+      "default": "system"
+    },
+    "AppThemeStyle": {
+      "type": "string",
+      "enum": [
+        "obsidianDeck",
+        "appleVibrancy",
+        "auroraGlass",
+        "carbonPrecision",
+        "materialTonal",
+        "swissEditorial",
+        "neoBrutal"
+      ],
+      "default": "appleVibrancy"
+    },
+    "NavPosition": {
+      "type": "string",
+      "enum": ["top", "sidebar"],
+      "default": "top"
+    },
+    "OverviewStripMode": {
+      "type": "string",
+      "enum": ["auto", "always", "hidden"],
+      "default": "auto"
+    },
+    "ByteUnitMode": {
+      "type": "string",
+      "enum": ["binary", "iec", "decimal"],
+      "default": "iec"
+    },
+    "NetRateUnitMode": {
+      "type": "string",
+      "enum": ["bytesPerSec", "bitsPerSec"],
+      "default": "bytesPerSec"
+    },
+    "TrayStyle": {
+      "type": "string",
+      "enum": [
+        "appIcon",
+        "sparkColumns",
+        "ringGauge",
+        "percentNumber",
+        "runningCat"
+      ],
+      "default": "sparkColumns"
+    },
+    "TrayClickMode": {
+      "type": "string",
+      "enum": ["popover", "menu"],
+      "default": "popover"
+    },
+    "ProcessRuleMatchType": {
+      "type": "string",
+      "enum": ["name", "bundleId", "pathPrefix"],
+      "description": "On Windows, `bundleId` matches AppX/MSIX PackageFamilyName or executable FileDescription/ProductName identifier."
+    },
+    "ProcessRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "matchValue", "matchType", "isEnabled"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "matchValue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "matchType": {
+          "$ref": "#/$defs/ProcessRuleMatchType",
+          "default": "name"
+        },
+        "targetNice": {
+          "type": ["integer", "null"],
+          "minimum": -20,
+          "maximum": 20,
+          "description": "macOS: POSIX nice (-20..20). Windows: mapped to PriorityClass bands."
+        },
+        "efficiencyMode": {
+          "type": ["boolean", "null"],
+          "description": "macOS: PRIO_DARWIN_BG. Windows: ProcessPowerThrottling EcoQoS."
+        },
+        "isEnabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "note": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "ExportedDesktopHudConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "alwaysOnTop",
+        "compactMode",
+        "opacity",
+        "showCpu",
+        "showMemory",
+        "showDisk",
+        "showNetwork",
+        "showGpu",
+        "showBattery"
+      ],
+      "properties": {
+        "enabled": { "type": "boolean", "default": false },
+        "alwaysOnTop": { "type": "boolean", "default": true },
+        "compactMode": { "type": "boolean", "default": false },
+        "opacity": { "type": "number", "minimum": 0.2, "maximum": 1.0, "default": 0.88 },
+        "showCpu": { "type": "boolean", "default": true },
+        "showMemory": { "type": "boolean", "default": true },
+        "showDisk": { "type": "boolean", "default": true },
+        "showNetwork": { "type": "boolean", "default": true },
+        "showGpu": { "type": "boolean", "default": false },
+        "showBattery": { "type": "boolean", "default": false },
+        "showTempPower": { "type": "boolean", "default": true },
+        "warningThreshold": { "type": "number", "minimum": 40, "maximum": 90, "default": 75 },
+        "criticalThreshold": { "type": "number", "minimum": 50, "maximum": 99, "default": 90 }
+      }
+    },
+    "ExportableSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "language",
+        "themeMode",
+        "navPosition",
+        "overviewStripMode",
+        "sampleIntervalSeconds",
+        "byteUnitMode",
+        "netRateUnitMode",
+        "temperatureFahrenheit",
+        "trayStyle",
+        "showMenuBarExtra",
+        "keepInMenuBarOnClose",
+        "globalHotkeyEnabled",
+        "historyEnabled",
+        "historyRetentionDays",
+        "processRules",
+        "hiddenDevices",
+        "deviceOrder",
+        "desktopHud",
+        "showKernelCpuOverlay",
+        "compactProcessRows",
+        "confirmProcessTermination"
+      ],
+      "properties": {
+        "language": { "$ref": "#/$defs/AppLanguage" },
+        "themeMode": { "$ref": "#/$defs/AppThemeMode" },
+        "themeStyle": { "$ref": "#/$defs/AppThemeStyle" },
+        "navPosition": { "$ref": "#/$defs/NavPosition" },
+        "overviewStripMode": { "$ref": "#/$defs/OverviewStripMode" },
+        "sampleIntervalSeconds": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 60.0,
+          "default": 1.0
+        },
+        "backgroundSampleIntervalSeconds": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 60.0,
+          "default": 5.0
+        },
+        "byteUnitMode": { "$ref": "#/$defs/ByteUnitMode" },
+        "netRateUnitMode": { "$ref": "#/$defs/NetRateUnitMode" },
+        "temperatureFahrenheit": { "type": "boolean", "default": false },
+        "trayStyle": { "$ref": "#/$defs/TrayStyle" },
+        "trayClickMode": { "$ref": "#/$defs/TrayClickMode" },
+        "showMenuBarExtra": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show system tray icon on Windows / menu bar item on macOS."
+        },
+        "keepInMenuBarOnClose": {
+          "type": "boolean",
+          "default": true,
+          "description": "Keep running in system tray / menu bar when main window closes."
+        },
+        "globalHotkeyEnabled": { "type": "boolean", "default": true },
+        "historyEnabled": { "type": "boolean", "default": true },
+        "historyRetentionDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365,
+          "default": 30
+        },
+        "processRules": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ProcessRule" },
+          "default": []
+        },
+        "hiddenDevices": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "deviceOrder": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "desktopHud": { "$ref": "#/$defs/ExportedDesktopHudConfig" },
+        "showKernelCpuOverlay": { "type": "boolean", "default": true },
+        "compactProcessRows": { "type": "boolean", "default": false },
+        "confirmProcessTermination": { "type": "boolean", "default": true }
+      }
+    }
+  },
+  "x-hogwatch": {
+    "maxImportBytes": 4194304,
+    "machineLocalPreservedFields": [
+      "historyFolder",
+      "launchAtLogin",
+      "aiAccessEnabled",
+      "windowFrame",
+      "desktopHud.originX",
+      "desktopHud.originY"
+    ],
+    "localDefaultsOnInit": {
+      "historyFolder": null,
+      "launchAtLogin": false,
+      "aiAccessEnabled": false,
+      "windowFrame": null,
+      "desktopHud.originX": null,
+      "desktopHud.originY": null
+    },
+    "storagePaths": {
+      "macos": "~/Library/Application Support/HogWatch/settings.json",
+      "windows": "%LOCALAPPDATA%\\HogWatch\\settings.json"
+    },
+    "persistenceContract": {
+      "writeMode": "atomic-replace",
+      "corruptFileBackup": "settings.json.corrupt",
+      "sanitizationClamps": {
+        "sampleIntervalSeconds": [0.25, 60.0],
+        "backgroundSampleIntervalSeconds": [1.0, 60.0],
+        "historyRetentionDays": [1, 365],
+        "desktopHud.opacity": [0.2, 1.0],
+        "desktopHud.warningThreshold": [40.0, 90.0],
+        "desktopHud.criticalThreshold": [50.0, 99.0]
+      }
+    },
+    "sharedDomainEnums": {
+      "ProcessCategory": ["application", "background", "system"],
+      "SocketProtocol": ["tcp", "tcp6", "udp", "udp6"],
+      "SocketState": [
+        "listen", "established", "synSent", "synReceived",
+        "finWait1", "finWait2", "timeWait", "closeWait",
+        "lastAck", "closing", "closed", "unknown"
+      ],
+      "ServiceStatus": ["running", "stopped", "error", "disabled", "unknown"],
+      "HistoryRangePreset": ["lastHour", "last6Hours", "last24Hours", "last7Days", "last30Days", "custom"],
+      "HistoryEventSeverity": ["info", "elevated", "critical"]
+    }
+  }
+}

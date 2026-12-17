@@ -1,0 +1,238 @@
+{
+  "protocolVersion": "2024-11-05",
+  "serverInfo": {
+    "name": "HogWatch",
+    "version": "0.1.0"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "cliInvocation": {
+    "macos": "HogWatch --mcp",
+    "windows": "hogwatch.exe --mcp",
+    "framing": "Newline-delimited JSON-RPC 2.0 over stdin/stdout"
+  },
+  "methods": {
+    "initialize": { "returns": ["protocolVersion", "capabilities", "serverInfo"], "captures": "params.clientInfo.name" },
+    "notifications/initialized": { "notification": true, "returns": null },
+    "ping": { "returns": {} },
+    "tools/list": { "returns": { "tools": "McpToolDefinition[10]" } },
+    "tools/call": { "forwardsToRunningAppViaIPC": true, "requires": ["params.name"], "optional": ["params.arguments"] }
+  },
+  "jsonRpcErrors": {
+    "parseError": { "code": -32700, "message": "Parse error" },
+    "lineTooLong": { "code": -32600, "message": "Request exceeds maximum line size" },
+    "methodNotFound": { "code": -32601, "message": "Method not found: <method>" },
+    "invalidParams": { "code": -32602, "message": "Missing tool name" }
+  },
+  "errorMessages": {
+    "notRunning": "HogWatch desktop app is currently offline. Launch HogWatch to query live telemetry.",
+    "aiAccessOff": "Local MCP bridge is disabled in HogWatch Settings (AI Access).",
+    "noFirstSample": "HogWatch is initializing its first telemetry sample; retry shortly.",
+    "historyUnavailable": "Local SQLite history store is not initialized.",
+    "unknownTool": "Unknown tool: <toolName>",
+    "invalidPid": "Missing or out-of-range integer parameter `pid`.",
+    "pidNotFound": "Process with PID <pid> was not found.",
+    "invalidMetric": "Invalid or missing `metric`.",
+    "invalidTimestamp": "Missing or invalid `timestamp`."
+  },
+  "transportSecurity": {
+    "maxLineBytes": 2097152,
+    "maxConcurrentClients": 8,
+    "serverRecvTimeoutSeconds": 5,
+    "serverSendTimeoutSeconds": 5,
+    "clientRecvTimeoutSeconds": 10,
+    "clientSendTimeoutSeconds": 5,
+    "wireEnvelope": {
+      "clientName": "string | null",
+      "request": "McpJsonRpcRequest"
+    },
+    "macos": {
+      "transport": "AF_UNIX stream socket",
+      "socketPath": "~/Library/Application Support/HogWatch/mcp.sock",
+      "pidFilePath": "~/Library/Application Support/HogWatch/hogwatch.pid",
+      "dirPermissionsOctal": "0700",
+      "socketPermissionsOctal": "0600",
+      "peerCheck": "getpeereid(client_fd) effective UID MUST equal geteuid()"
+    },
+    "windows": {
+      "transport": "Named Pipe",
+      "pipeName": "\\\\.\\pipe\\HogWatch-MCP-<USER_SID>",
+      "instanceMutex": "Local\\HogWatch-SingleInstance-<USER_SID>",
+      "pipeFlags": ["PIPE_TYPE_BYTE", "PIPE_READMODE_BYTE", "PIPE_WAIT", "PIPE_REJECT_REMOTE_CLIENTS"],
+      "securityDescriptor": "Explicit DACL granting GENERIC_READ | GENERIC_WRITE ONLY to current user SID (no Everyone, Users, or Authenticated Users ACEs)"
+    }
+  },
+  "privacyRedaction": {
+    "neverExpose": [
+      "Process command lines (cmdline)",
+      "Usernames, UIDs, or Windows SIDs",
+      "IP addresses or MAC addresses",
+      "Hardware / disk serial numbers",
+      "Open file handle lists or FileLock paths",
+      "Application window titles"
+    ],
+    "pathRedaction": {
+      "macos": [
+        "Case-insensitively replace exact `$HOME` with `~` and `$HOME/` prefix with `~/`.",
+        "Case-insensitively replace any remaining `/Users/<other>` segment with `/Users/<user>`."
+      ],
+      "windows": [
+        "Case-insensitively replace exact `%USERPROFILE%` with `~` and `%USERPROFILE%\\` (or `/`) prefix with `~\\`.",
+        "Case-insensitively replace any remaining `<Drive>:\\Users\\<other>` or `/Users/<other>` segment with `C:\\Users\\<user>`."
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "system_overview",
+      "description": "Get a redacted live overview of CPU, memory, disks, networks, GPU, battery, thermal sensors, and host specs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "platformNotes": "Mount points redacted; host hardware serials and network IPs omitted."
+    },
+    {
+      "name": "query_processes",
+      "description": "Query active processes with CPU, memory, disk, thread, and FD/handle metrics (command lines, usernames, and open files redacted; per-process network and gpu counters currently report 0 without privileged telemetry).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": { "type": "string", "description": "Filter by category: application, background, or system" },
+          "search": { "type": "string", "description": "Case-insensitive substring match on process name or bundleId" },
+          "sortBy": { "type": "string", "description": "Sort field: cpu, memory, disk, network, gpu, threads, fds" },
+          "limit": { "type": "integer", "description": "Maximum processes to return (default 50, max 200)" }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "limits": { "defaultLimit": 50, "minLimit": 1, "maxLimit": 200 }
+    },
+    {
+      "name": "inspect_process",
+      "description": "Inspect detailed redacted telemetry for a single process by PID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pid": { "type": "integer", "description": "Target process ID" }
+        },
+        "required": ["pid"],
+        "additionalProperties": false
+      },
+      "limits": { "minPid": 0 }
+    },
+    {
+      "name": "history_catalog",
+      "description": "Return available persisted history metrics and coverage summary for a time range.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from": { "type": "string", "description": "Start timestamp (ISO8601 or Unix epoch seconds; default 24h ago)" },
+          "to": { "type": "string", "description": "End timestamp (ISO8601 or Unix epoch seconds; default now)" }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "history_timeseries",
+      "description": "Query bucketed min/avg/max historical time series for a specific metric plus recording gaps.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "metric": { "type": "string", "description": "Metric key from history_catalog (e.g. cpu, memUsedPct, diskWriteBps, netRxBps, cpuTemp)" },
+          "from": { "type": "string", "description": "Start timestamp (ISO8601 or Unix epoch seconds; default 1h ago)" },
+          "to": { "type": "string", "description": "End timestamp (ISO8601 or Unix epoch seconds; default now)" },
+          "buckets": { "type": "integer", "description": "Target number of time buckets (default 60, max 500)" }
+        },
+        "required": ["metric"],
+        "additionalProperties": false
+      },
+      "limits": { "defaultBuckets": 60, "minBuckets": 1, "maxBuckets": 500 }
+    },
+    {
+      "name": "history_anomalies",
+      "description": "Detect historical CPU, memory, thermal, disk, network, or GPU spike/anomaly events.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "metric": { "type": "string", "description": "Optional metric filter" },
+          "from": { "type": "string", "description": "Start timestamp (ISO8601 or Unix epoch seconds; default 24h ago)" },
+          "to": { "type": "string", "description": "End timestamp (ISO8601 or Unix epoch seconds; default now)" },
+          "limit": { "type": "integer", "description": "Maximum events to return (default 20)" }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "limits": { "defaultLimit": 20, "minLimit": 1, "maxLimit": 100 }
+    },
+    {
+      "name": "history_top_processes",
+      "description": "Get top resource-consuming processes aggregated across a historical time window (note: historical per-process network and gpu fields currently report 0 without privileged telemetry).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from": { "type": "string", "description": "Start timestamp (ISO8601 or Unix epoch seconds; default 1h ago)" },
+          "to": { "type": "string", "description": "End timestamp (ISO8601 or Unix epoch seconds; default now)" },
+          "sortBy": { "type": "string", "description": "Sort field: cpu, memory, disk, network, gpu" },
+          "limit": { "type": "integer", "description": "Maximum processes to return (default 20)" }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "limits": { "defaultLimit": 20, "minLimit": 1, "maxLimit": 100 }
+    },
+    {
+      "name": "history_snapshot_at",
+      "description": "Inspect the system frame and top processes closest to a specific timestamp.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "timestamp": { "type": "string", "description": "Target timestamp (ISO8601 or Unix epoch seconds)" },
+          "toleranceSeconds": { "type": "integer", "description": "Search tolerance window in seconds (default 30)" },
+          "processLimit": { "type": "integer", "description": "Maximum processes to return (default 15)" }
+        },
+        "required": ["timestamp"],
+        "additionalProperties": false
+      },
+      "limits": { "defaultToleranceSeconds": 30, "maxToleranceSeconds": 3600, "defaultProcessLimit": 15, "maxProcessLimit": 100 }
+    },
+    {
+      "name": "launchd_services",
+      "windowsAlias": "windows_services",
+      "description": "Query OS background services/agents/daemons (user paths redacted). Tool name is `launchd_services` on macOS and `windows_services` on Windows.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": { "type": "string", "description": "macOS: userAgent, globalAgent, systemAgent, systemDaemon | Windows: win32OwnProcess, win32ShareProcess, kernelDriver, fileSystemDriver, userService" },
+          "status": { "type": "string", "description": "Filter by status: running, stopped, error, disabled, unknown" },
+          "onlyRunning": { "type": "boolean", "description": "Only return currently running services" },
+          "limit": { "type": "integer", "description": "Maximum items to return (default 100)" }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "limits": { "defaultLimit": 100, "minLimit": 1, "maxLimit": 500 }
+    },
+    {
+      "name": "login_and_startup_items",
+      "description": "Query OS login/startup items and scheduled startup tasks (user paths redacted).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "location": { "type": "string", "description": "macOS: loginItem, userLaunchAgent, globalLaunchAgent, globalLaunchDaemon, cronJob, shellProfile | Windows: registryCurrentUserRun, registryLocalMachineRun, startupFolderUser, startupFolderCommon, scheduledTask, appxStartupTask" },
+          "onlyEnabled": { "type": "boolean", "description": "Only return enabled startup items" },
+          "limit": { "type": "integer", "description": "Maximum items to return (default 100)" }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "limits": { "defaultLimit": 100, "minLimit": 1, "maxLimit": 500 }
+    }
+  ]
+}
