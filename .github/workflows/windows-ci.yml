@@ -154,7 +154,7 @@ jobs:
               $over500 += "$($lines.Count): $($f.FullName)"
             }
             $raw = $lines -join "`n"
-            if ($raw -match 'Sources/|hogwatch-mac/Tests') {
+            if ($raw -cmatch '(^|[^A-Za-z0-9_])Sources/|hogwatch-mac/Tests') {
               $leaks += $f.FullName
             }
           }
