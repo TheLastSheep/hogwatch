@@ -260,6 +260,56 @@
     });
   }
 
+  function setupPlatformSwitches() {
+    const mcpCode = document.getElementById("mcpConfigCode");
+    const mcpTemplates = {
+      mac: JSON.stringify({
+        mcpServers: {
+          hogwatch: {
+            command: "/Applications/HogWatch.app/Contents/MacOS/HogWatch",
+            args: ["--mcp"]
+          }
+        }
+      }, null, 2),
+      win: JSON.stringify({
+        mcpServers: {
+          hogwatch: {
+            command: "C:\\Program Files\\HogWatch\\hogwatch-app.exe",
+            args: ["--mcp"]
+          }
+        }
+      }, null, 2)
+    };
+    document.querySelectorAll("[data-mcp-os]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const os = btn.getAttribute("data-mcp-os") === "win" ? "win" : "mac";
+        if (mcpCode) mcpCode.textContent = mcpTemplates[os];
+        document.querySelectorAll("[data-mcp-os]").forEach((b) => {
+          const active = b.getAttribute("data-mcp-os") === os;
+          b.setAttribute("aria-pressed", String(active));
+          b.classList.toggle("is-active", active);
+        });
+      });
+    });
+
+    const cliCode = document.getElementById("buildCmdCode");
+    const cliTemplates = {
+      mac: "bash scripts/build-dmg.sh",
+      win: "cd windows && .\\scripts\\build-all-windows.ps1"
+    };
+    document.querySelectorAll("[data-cli-os]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const os = btn.getAttribute("data-cli-os") === "win" ? "win" : "mac";
+        if (cliCode) cliCode.textContent = cliTemplates[os];
+        document.querySelectorAll("[data-cli-os]").forEach((b) => {
+          const active = b.getAttribute("data-cli-os") === os;
+          b.setAttribute("aria-pressed", String(active));
+          b.classList.toggle("is-active", active);
+        });
+      });
+    });
+  }
+
   window.addEventListener("DOMContentLoaded", () => {
     const langBtn = document.getElementById("langToggleBtn");
     const initLang = window.HogWatchI18n.getLang();
@@ -276,6 +326,7 @@
     setupGallery();
     setupFileLockSimulator();
     setupMcpSimulator();
+    setupPlatformSwitches();
     setupCopyButtons();
     setupSpotlightAndTilt();
   });
