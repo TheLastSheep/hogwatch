@@ -150,6 +150,19 @@
 
 前往 [GitHub Releases](https://github.com/TheLastSheep/hogwatch/releases/latest) 获取各架构预编译产物与 `SHA256SUMS.txt` 校验摘要，或在 [官方交互展示页](https://thelastsheep.github.io/hogwatch/zh-CN/) 预览界面风格与构建说明。
 
+**包管理器一键安装（macOS & Windows）：**
+
+```bash
+# macOS (Apple Silicon & Intel · Homebrew)
+brew install --cask thelastsheep/tap/hogwatch
+```
+
+```powershell
+# Windows 10/11 (x64 / x86 / ARM64 · Scoop)
+scoop bucket add thelastsheep https://github.com/TheLastSheep/scoop-bucket
+scoop install thelastsheep/hogwatch
+```
+
 | 平台 | 目标架构 | 源码目录 | 运行后端与系统要求 |
 | --- | --- | --- | --- |
 | **macOS 14+** (Apple Silicon & Intel) | `arm64`, `x86_64` | [`Sources/`](../Sources) | SwiftUI + Mach / IOKit / `libproc`、`launchd`、`PRIO_DARWIN_BG` |

@@ -150,6 +150,19 @@ Controlados desde [`spec/theme-tokens.json`](../spec/theme-tokens.json) con pale
 
 Descarga los binarios compilados y `SHA256SUMS.txt` desde [GitHub Releases](https://github.com/TheLastSheep/hogwatch/releases/latest) o prueba la demo en el [Sitio web oficial](https://thelastsheep.github.io/hogwatch/).
 
+**Instalación rápida con gestores de paquetes (macOS y Windows):**
+
+```bash
+# macOS (Apple Silicon & Intel · Homebrew)
+brew install --cask thelastsheep/tap/hogwatch
+```
+
+```powershell
+# Windows 10/11 (x64, x86 & ARM64 · Scoop)
+scoop bucket add thelastsheep https://github.com/TheLastSheep/scoop-bucket
+scoop install thelastsheep/hogwatch
+```
+
 | Plataforma | Arquitectura | Código | Detalles de implementación |
 | --- | --- | --- | --- |
 | **macOS 14+** (Apple Silicon e Intel) | `arm64`, `x86_64` | [`Sources/`](../Sources) | SwiftUI + Mach / IOKit / `libproc`, núcleos P/E, `launchd`, `PRIO_DARWIN_BG` |

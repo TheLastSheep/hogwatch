@@ -308,8 +308,8 @@
 
     const cliCode = document.getElementById("buildCmdCode");
     const cliTemplates = {
-      mac: "bash scripts/build-dmg.sh",
-      win: "cd windows && .\\scripts\\build-all-windows.ps1",
+      mac: "brew install --cask thelastsheep/tap/hogwatch",
+      win: "scoop bucket add thelastsheep https://github.com/TheLastSheep/scoop-bucket && scoop install thelastsheep/hogwatch",
       linux: "cd windows && cargo build --release -p hogwatch-app"
     };
     document.querySelectorAll("[data-cli-os]").forEach((btn) => {

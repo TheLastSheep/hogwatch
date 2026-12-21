@@ -150,6 +150,19 @@ macOS <code>launchd</code>, Windows <code>SCM</code> 서비스·레지스트리�
 
 [GitHub Releases](https://github.com/TheLastSheep/hogwatch/releases/latest)에서 아키텍처별 사전 빌드 바이너리와 `SHA256SUMS.txt`를 다운로드하거나 [공식 웹사이트](https://thelastsheep.github.io/hogwatch/)에서 데모를 체험하세요.
 
+**패키지 매니저로 간편 설치 (macOS & Windows):**
+
+```bash
+# macOS (Apple Silicon & Intel · Homebrew)
+brew install --cask thelastsheep/tap/hogwatch
+```
+
+```powershell
+# Windows 10/11 (x64 / x86 / ARM64 · Scoop)
+scoop bucket add thelastsheep https://github.com/TheLastSheep/scoop-bucket
+scoop install thelastsheep/hogwatch
+```
+
 | 플랫폼 | 타겟 아키텍처 | 소스 디렉터리 | 스택 및 지원 범위 |
 | --- | --- | --- | --- |
 | **macOS 14+** (Apple Silicon & Intel) | `arm64`, `x86_64` | [`Sources/`](../Sources) | SwiftUI + Mach / IOKit / `libproc`, P/E 코어, `launchd`, `PRIO_DARWIN_BG` |

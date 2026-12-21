@@ -150,6 +150,19 @@ macOS <code>launchd</code>、Windows <code>SCM</code> サービス＆タスク�
 
 [GitHub Releases](https://github.com/TheLastSheep/hogwatch/releases/latest) から各 OS 向けビルド済みバイナリと `SHA256SUMS.txt` を入手できるほか、[公式ウェブサイト](https://thelastsheep.github.io/hogwatch/) でもインタラクティブデモを体験できます。
 
+**パッケージマネージャーでインストール（macOS & Windows）：**
+
+```bash
+# macOS (Apple Silicon & Intel · Homebrew)
+brew install --cask thelastsheep/tap/hogwatch
+```
+
+```powershell
+# Windows 10/11 (x64 / x86 / ARM64 · Scoop)
+scoop bucket add thelastsheep https://github.com/TheLastSheep/scoop-bucket
+scoop install thelastsheep/hogwatch
+```
+
 | プラットフォーム | ターゲット | ソースディレクトリ | スタック＆対応詳細 |
 | --- | --- | --- | --- |
 | **macOS 14+** (Apple Silicon & Intel) | `arm64`, `x86_64` | [`Sources/`](../Sources) | SwiftUI + Mach / IOKit / `libproc`、P/E コア、`launchd`、`PRIO_DARWIN_BG` |

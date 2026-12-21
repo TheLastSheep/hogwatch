@@ -327,11 +327,11 @@
         <div id="build-cli" class="cli-strip">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0">
             <div style="display:flex;gap:6px">
-              <button type="button" class="style-pill is-active" data-cli-os="mac" aria-pressed="true" data-i18n="cli.platformMac">macOS Build</button>
-              <button type="button" class="style-pill" data-cli-os="win" aria-pressed="false" data-i18n="cli.platformWin">Windows Build</button>
-              <button type="button" class="style-pill" data-cli-os="linux" aria-pressed="false" data-i18n="cli.platformLinux">Linux Build</button>
+              <button type="button" class="style-pill is-active" data-cli-os="mac" aria-pressed="true" data-i18n="cli.platformMac">macOS (Homebrew)</button>
+              <button type="button" class="style-pill" data-cli-os="win" aria-pressed="false" data-i18n="cli.platformWin">Windows (Scoop)</button>
+              <button type="button" class="style-pill" data-cli-os="linux" aria-pressed="false" data-i18n="cli.platformLinux">Linux (Build)</button>
             </div>
-            <code id="buildCmdCode">bash scripts/build-dmg.sh</code>
+            <code id="buildCmdCode">brew install --cask thelastsheep/tap/hogwatch</code>
           </div>
           <button type="button" class="btn is-small" data-copy-target="buildCmdCode" data-i18n="dialogCopy">Copy</button>
         </div>
