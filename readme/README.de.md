@@ -40,7 +40,7 @@
 
 <br>
 
-**HogWatch** ist eine native, plattformübergreifende Systemüberwachungs- und Diagnose-Workbench auf Basis einer einheitlichen Spezifikation ([`spec/`](../spec/README.md)): Unter macOS ([`Sources/`](../Sources)) nutzt Swift 6 + SwiftUI direkt Darwin / Mach / `libproc` / IOKit, während Windows 10/11 ([`windows/`](../windows)) und Linux ([`windows/crates/hogwatch-win-sys/src/linux/`](../windows/crates/hogwatch-win-sys/src/linux)) nach **Clean-Room**-Prinzipien in Rust entwickelt wurden – mit 7 UI-Themes, 30-Tage-SQLite-Historie und lokalem schreibgeschütztem AI-MCP-Server ganz ohne Telemetrie.
+**HogWatch** ist eine native, plattformübergreifende Systemüberwachungs- und Diagnose-Workbench: Unter macOS ([`Sources/`](../Sources)) nutzt Swift 6 + SwiftUI direkt Darwin / Mach / `libproc` / IOKit (`AGPL-3.0-only`); Windows 10/11 ([`windows/`](../windows), Git-Submodul → [`TheLastSheep/Argus`](https://github.com/TheLastSheep/Argus)) basiert auf [Ray-lea/Argus](https://github.com/Ray-lea/Argus) (`© 2026 Argus contributors`, `GNU AGPL-3.0-or-later`, Rust + GPUI Kit); und Linux ([`linux/`](../linux)) nutzt Rust + `egui`/`eframe` gemäß [`spec/`](../spec/README.md) (`AGPL-3.0-only`) – ganz ohne Telemetrie.
 
 <a id="comparison"></a>
 
@@ -48,7 +48,7 @@
 
 | Funktion | HogWatch | Standard-Task-Manager / Aktivitätsanzeige |
 | --- | --- | --- |
-| **Betriebssysteme** | macOS + Windows 10/11 (`x64`/`x86`/`ARM64`) + Linux (`x86_64`/`ARM64`) | Nur an ein einziges Betriebssystem gebunden |
+| **Betriebssysteme** | macOS + Windows 10/11 (`x64`/`ARM64`) + Linux (`x86_64`/`ARM64`) | Nur an ein einziges Betriebssystem gebunden |
 | **Verlaufsspeicherung** | SQLite WAL alle 5 s (30 Tage Aufbewahrung, Ruhe-Lücken & 30×24-Heatmap) | Zeigt nur ~60 s Live-Verlauf; beim Neustart gelöscht |
 | **Hybrid-Kerne & Sensoren** | P/E-Kern-Aufteilung, Package-Watt, CPU-Temperatur, GPU-VRAM & Volumes | Fehlende P/E-Aufschlüsselung, Watt- oder Datenträger-Werte |
 | **Tiefenanalyse** | Drag-and-Drop für Dateisperren, Live-TCP/UDP-Sockets, 60-s-Prozesskurven | Erfordert getrennte Tools (`Ressourcenmonitor`, `lsof`, `netstat`) |
@@ -158,19 +158,18 @@ brew install --cask thelastsheep/tap/hogwatch
 ```
 
 ```powershell
-# Windows 10/11 (x64, x86 & ARM64 · Scoop)
+# Windows 10/11 (Scoop · Legacy-Paket v1.0.0; künftige Builds folgen dem Argus-Fork)
 scoop bucket add thelastsheep https://github.com/TheLastSheep/scoop-bucket
 scoop install thelastsheep/hogwatch
 ```
 
 | Plattform | Zielarchitektur | Verzeichnis | Technik & Systemanforderungen |
 | --- | --- | --- | --- |
-| **macOS 14+** (Apple Silicon & Intel) | `arm64`, `x86_64` | [`Sources/`](../Sources) | SwiftUI + Mach / IOKit / `libproc`, P/E-Kerne, `launchd`, `PRIO_DARWIN_BG` |
-| **Windows 10/11 64-bit (`x64`)** | `x86_64-pc-windows-msvc` | [`windows/`](../windows) | Clean-Room Rust + Win32 / DXGI / PDH / Mica & Acrylic |
-| **Windows 10/11 32-bit (`x86`)** | `i686-pc-windows-msvc` | [`windows/`](../windows) | Volle 32-Bit- & WOW64-Kompatibilität (`GetNativeSystemInfo` + WOW6432) |
-| **Windows 10/11 `ARM64` / `ARM64EC`** | `aarch64` / `arm64ec` | [`windows/`](../windows) | Native ARM64-Binaries; `--features wgpu-renderer` empfohlen (DX12 / WARP) |
-| **Linux (`x86_64`)** | `x86_64-unknown-linux-gnu` | [`windows/`](../windows) | X11 / Wayland, `/proc`·`/sys`, DRM GPU, RAPL, `systemd`, `ksni`-Tray |
-| **Linux `ARM64`** | `aarch64-unknown-linux-gnu` | [`windows/`](../windows) | Raspberry Pi / ARM-Server mit nativer `cpu_capacity`-Erkennung |
+| **macOS 14+** (Apple Silicon & Intel) | `arm64`, `x86_64` | [`Sources/`](../Sources) | SwiftUI + Mach / IOKit / `libproc`, P/E-Kerne, `launchd`, `PRIO_DARWIN_BG` (`AGPL-3.0-only`) |
+| **Windows 10/11 64-bit (`x64`)** | `x86_64-pc-windows-msvc` | [`windows/`](../windows) | Abgeleitet von [Ray-lea/Argus](https://github.com/Ray-lea/Argus) (`TheLastSheep/Argus`, Rust + GPUI Kit, `AGPL-3.0-or-later`) |
+| **Windows 10/11 `ARM64`** | `aarch64-pc-windows-msvc` | [`windows/`](../windows) | Abgeleitet von [Ray-lea/Argus](https://github.com/Ray-lea/Argus) (`TheLastSheep/Argus`, Rust + GPUI Kit, `AGPL-3.0-or-later`) |
+| **Linux (`x86_64`)** | `x86_64-unknown-linux-gnu` | [`linux/`](../linux) | X11 / Wayland, `egui`/`eframe`, `/proc`·`/sys`, DRM GPU, RAPL, `systemd`, `ksni`-Tray (`AGPL-3.0-only`) |
+| **Linux `ARM64`** | `aarch64-unknown-linux-gnu` | [`linux/`](../linux) | Raspberry Pi / ARM-Server mit nativer `cpu_capacity`-Erkennung (`AGPL-3.0-only`) |
 
 <a id="shortcuts"></a>
 
@@ -197,39 +196,36 @@ bash scripts/build-app.sh
 open dist/HogWatch.app
 ```
 
-### 2. Windows 10 / 11 (Rust + MSVC Build Tools)
+### 2. Windows 10 / 11 (Argus-Fork-Submodul · Rust + GPUI Kit)
 
 ```powershell
+git submodule update --init --recursive
 cd windows
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
-cargo build --release -p hogwatch-app          # Standard OpenGL Backend
-cargo build --release -p hogwatch-app --features wgpu-renderer  # DX12 / Vulkan / WARP
-.\scripts\build-all-windows.ps1                 # x64 + x86 + ARM64 erstellen
+node scripts/build.mjs --arch x64       # oder --arch arm64 / --installer
 ```
 
 ### 3. Linux (X11 / Wayland, Ubuntu / Debian / Arch)
 
 ```bash
-cd windows
+cd linux
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 cargo build --release -p hogwatch-app
 ./target/release/hogwatch-app --hidden
 ```
 
-> Verzeichnisse: [`Sources/`](../Sources) & [`Tests/`](../Tests) (macOS SwiftUI-App), [`windows/`](../windows) (5-Crate Rust Workspace; siehe [`windows/WINDOWS-VERIFICATION.md`](../windows/WINDOWS-VERIFICATION.md)), [`spec/`](../spec) (Verträge), [`website/`](../website) (Website) und [`.github/workflows/`](../.github/workflows) (CI & Releases).
+> Verzeichnisse: [`Sources/`](../Sources) & [`Tests/`](../Tests) (macOS SwiftUI-App), [`windows/`](../windows) (Submodul `TheLastSheep/Argus`, basiert auf [Ray-lea/Argus](https://github.com/Ray-lea/Argus), `AGPL-3.0-or-later`), [`linux/`](../linux) (5-Crate Rust Workspace für Linux, `AGPL-3.0-only`), [`spec/`](../spec) (Verträge), [`website/`](../website) (Website) und [`.github/workflows/`](../.github/workflows) (CI & Releases).
 
 ## 🙏 Danksagungen & Stack
 
 | Komponente / Inspiration | Zweck |
 | --- | --- |
 | [Swift / SwiftUI](https://developer.apple.com/) | Native macOS-Oberfläche & Darwin Mach / IOKit / `libproc` |
-| [egui / eframe](https://github.com/emilk/egui) | Schnelle plattformübergreifende UI für Windows & Linux |
-| [windows-rs](https://github.com/microsoft/windows-rs) & [libc](https://github.com/rust-lang/libc) | Win32 / Wdk / DXGI / PDH sowie Linux `/proc`·`statvfs`·`getifaddrs` |
+| [egui / eframe](https://github.com/emilk/egui) | Schnelle UI für Linux (`linux/`) |
+| [windows-rs](https://github.com/microsoft/windows-rs) & [libc](https://github.com/rust-lang/libc) | Native Bindings (`windows/` Argus-Fork & `linux/` `/proc`·`statvfs`·`getifaddrs`) |
 | [rusqlite](https://github.com/rusqlite/rusqlite) & [tray-icon](https://github.com/tauri-apps/tray-icon) (`ksni`) | Eingebettetes 30-Tage SQLite-WAL-Archiv & Pure-Rust Linux D-Bus Tray |
-| [cargo-deny](https://github.com/EmbarkStudios/cargo-deny) | Lizenzprüfung gemäß [`windows/deny.toml`](../windows/deny.toml) |
-| [Ray-lea/Argus](https://github.com/Ray-lea/Argus) & `top` / `htop` | UX-Inspiration und schreibgeschütztes lokales MCP-Design |
+| [cargo-deny](https://github.com/EmbarkStudios/cargo-deny) | Lizenzprüfung für Linux gemäß [`linux/deny.toml`](../linux/deny.toml) |
+| [Ray-lea/Argus](https://github.com/Ray-lea/Argus) | Upstream Windows-Basis (Submodul `windows/`, `© 2026 Argus contributors`, `AGPL-3.0-or-later`, Rust + GPUI Kit) |
 
 ## ⭐ Star-Verlauf
 
@@ -244,7 +240,7 @@ Wenn Ihnen HogWatch im Alltag hilft, freuen wir uns über einen Star ⭐ auf Git
 
 ## 📄 Lizenz & Markenrechte
 
-HogWatch ist freie Open-Source-Software unter der [GNU Affero General Public License v3.0 (`AGPL-3.0-only`)](../LICENSE) – ohne Paywall und ohne Telemetrie. Hinweise zu Name und Maskottchen stehen in [TRADEMARKS.md](../TRADEMARKS.md).
+HogWatch macOS (`Sources/`) und Linux (`linux/`) stehen unter der [GNU Affero General Public License v3.0 (`AGPL-3.0-only`)](../LICENSE) – ohne Paywall und ohne Telemetrie. Die Windows-Ausgabe (`windows/`, Submodul → [`TheLastSheep/Argus`](https://github.com/TheLastSheep/Argus)) basiert auf [Ray-lea/Argus](https://github.com/Ray-lea/Argus) (`© 2026 Argus contributors`) und behält die Upstream-Lizenz [`GNU AGPL-3.0-or-later`](../windows/LICENSE) sowie [`THIRD-PARTY-NOTICES.txt`](../windows/THIRD-PARTY-NOTICES.txt) bei. Hinweise zu Name und Maskottchen stehen in [TRADEMARKS.md](../TRADEMARKS.md).
 
 <div align="center">
 <br>

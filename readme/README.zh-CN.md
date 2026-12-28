@@ -40,7 +40,7 @@
 
 <br>
 
-**HogWatch** 是基于同一套跨平台契约规格（[`spec/`](../spec/README.md)）打造的零 Electron 原生系统监视与任务管理器替代方案（覆盖 macOS 活动监视器、Windows 任务管理器与桌面 `htop`/`btop` 场景）：macOS 端（[`Sources/`](../Sources)）采用 Swift 6 + SwiftUI 直连 Darwin / Mach / `libproc` / IOKit；Windows 10/11（[`windows/`](../windows)）与 Linux（[`windows/crates/hogwatch-win-sys/src/linux/`](../windows/crates/hogwatch-win-sys/src/linux)）则依据 [`spec/`](../spec/README.md) 采用 **Clean-Room（洁净室）** Rust 独立构建，共享 7 套设计主题、30 天 SQLite 历史回溯、文件占用定位与本地只读 AI MCP 服务（[隐私声明](../PRIVACY.md)）。
+**HogWatch** 是面向 macOS、Windows 与 Linux 的零 Electron 原生系统监视与任务管理器替代方案：macOS 端（[`Sources/`](../Sources)）采用 Swift 6 + SwiftUI 直连 Darwin / Mach / `libproc` / IOKit（`AGPL-3.0-only`）；Windows 10/11 端（[`windows/`](../windows)，Git 子模块 → [`TheLastSheep/Argus`](https://github.com/TheLastSheep/Argus)）基于 [Ray-lea/Argus](https://github.com/Ray-lea/Argus)（`© 2026 Argus contributors`，`GNU AGPL-3.0-or-later`，Rust + GPUI Kit）衍生集成；Linux 端（[`linux/`](../linux)）依据 [`spec/`](../spec/README.md) 使用 Rust + `egui`/`eframe` 构建（`AGPL-3.0-only`）。三端均坚持零遥测（[隐私声明](../PRIVACY.md)）。
 
 <a id="comparison"></a>
 
@@ -48,7 +48,7 @@
 
 | 能力维度 | HogWatch | 系统自带任务管理器 / 活动监视器 |
 | --- | --- | --- |
-| **跨平台覆盖** | macOS + Windows 10/11 (`x64`/`x86`/`ARM64`) + Linux (`x86_64`/`ARM64`) | 仅绑定单一操作系统 |
+| **跨平台覆盖** | macOS + Windows 10/11 (`x64`/`ARM64`) + Linux (`x86_64`/`ARM64`) | 仅绑定单一操作系统 |
 | **历史回溯** | 本地 SQLite WAL 每 5 秒聚合存储，保留 30 天与休眠间隙及 30×24 热力图 | 仅显示最近数十秒实时曲线，重启或关闭即清空 |
 | **混合核与硬件遥测** | 自动识别 Apple / Intel / ARM 大小核（P/E）、封装功耗、温度、GPU 与磁盘卷 | 部分平台缺失 P/E 核细粒度分组、功耗或单盘队列指标 |
 | **深度排查工具** | 拖入文件 1 秒查出占用进程、TCP/UDP 连接表、多视图切换与 60 秒单进程曲线 | 需额外启动资源监视器或第三方命令行工具（`lsof` / `netstat`） |
@@ -158,19 +158,18 @@ brew install --cask thelastsheep/tap/hogwatch
 ```
 
 ```powershell
-# Windows 10/11 (x64 / x86 / ARM64 · Scoop)
+# Windows 10/11 (Scoop · 当前 v1.0.0 历史包；后续发版切换至 Argus 分支构建)
 scoop bucket add thelastsheep https://github.com/TheLastSheep/scoop-bucket
 scoop install thelastsheep/hogwatch
 ```
 
 | 平台 | 目标架构 | 源码目录 | 运行后端与系统要求 |
 | --- | --- | --- | --- |
-| **macOS 14+** (Apple Silicon & Intel) | `arm64`, `x86_64` | [`Sources/`](../Sources) | SwiftUI + Mach / IOKit / `libproc`、`launchd`、`PRIO_DARWIN_BG` |
-| **Windows 10/11 64-bit (`x64`)** | `x86_64-pc-windows-msvc` | [`windows/`](../windows) | Clean-Room Rust + Win32 / DXGI / PDH / Mica & Acrylic |
-| **Windows 10/11 32-bit (`x86`)** | `i686-pc-windows-msvc` | [`windows/`](../windows) | 原生 32 位与 WOW64 全兼容（`GetNativeSystemInfo` + WOW6432 注册表） |
-| **Windows 10/11 `ARM64` / `ARM64EC`** | `aarch64` / `arm64ec` | [`windows/`](../windows) | ARM64 原生可执行；推荐启用 `--features wgpu-renderer`（DX12 / WARP） |
-| **Linux (`x86_64`)** | `x86_64-unknown-linux-gnu` | [`windows/`](../windows) | X11 / Wayland、`/proc` & `/sys`、DRM GPU、RAPL、`systemd`、`ksni` 托盘 |
-| **Linux `ARM64`** | `aarch64-unknown-linux-gnu` | [`windows/`](../windows) | Raspberry Pi / ARM 服务器与大小核（`cpu_capacity`）原生适配 |
+| **macOS 14+** (Apple Silicon & Intel) | `arm64`, `x86_64` | [`Sources/`](../Sources) | SwiftUI + Mach / IOKit / `libproc`、`launchd`、`PRIO_DARWIN_BG`（`AGPL-3.0-only`） |
+| **Windows 10/11 64-bit (`x64`)** | `x86_64-pc-windows-msvc` | [`windows/`](../windows) | 基于 [Ray-lea/Argus](https://github.com/Ray-lea/Argus)（`TheLastSheep/Argus`，Rust + GPUI Kit，`AGPL-3.0-or-later`） |
+| **Windows 10/11 `ARM64`** | `aarch64-pc-windows-msvc` | [`windows/`](../windows) | 基于 [Ray-lea/Argus](https://github.com/Ray-lea/Argus)（`TheLastSheep/Argus`，Rust + GPUI Kit，`AGPL-3.0-or-later`） |
+| **Linux (`x86_64`)** | `x86_64-unknown-linux-gnu` | [`linux/`](../linux) | X11 / Wayland、`egui`/`eframe`、`/proc` & `/sys`、DRM GPU、RAPL、`systemd`、`ksni` 托盘（`AGPL-3.0-only`） |
+| **Linux `ARM64`** | `aarch64-unknown-linux-gnu` | [`linux/`](../linux) | Raspberry Pi / ARM 服务器与大小核（`cpu_capacity`）原生适配（`AGPL-3.0-only`） |
 
 <a id="shortcuts"></a>
 
@@ -197,39 +196,36 @@ bash scripts/build-app.sh
 open dist/HogWatch.app
 ```
 
-### 2. Windows 10 / 11（Rust + MSVC Build Tools）
+### 2. Windows 10 / 11（Argus Fork 子模块 · Rust + GPUI Kit）
 
 ```powershell
+git submodule update --init --recursive
 cd windows
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
-cargo build --release -p hogwatch-app          # 默认后端（OpenGL）
-cargo build --release -p hogwatch-app --features wgpu-renderer  # DX12 / Vulkan / WARP
-.\scripts\build-all-windows.ps1                 # 一键交叉/本机构建 x64 + x86 + ARM64
+node scripts/build.mjs --arch x64       # 或 --arch arm64 / --installer
 ```
 
 ### 3. Linux（X11 / Wayland，Ubuntu / Debian / Arch 等）
 
 ```bash
-cd windows
+cd linux
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 cargo build --release -p hogwatch-app
 ./target/release/hogwatch-app --hidden
 ```
 
-> 仓库结构：[`Sources/`](../Sources) & [`Tests/`](../Tests)（macOS SwiftUI 客户端与测试）、[`windows/`](../windows)（Windows & Linux 5-crate Rust 工作区，验证指南见 [`windows/WINDOWS-VERIFICATION.md`](../windows/WINDOWS-VERIFICATION.md)）、[`spec/`](../spec)（跨平台统一契约）、[`website/`](../website)（静态双语官网）、[`.github/workflows/`](../.github/workflows)（CI 与自动发版）、[`CHANGELOG.md`](../CHANGELOG.md) 与 [`PRIVACY.md`](../PRIVACY.md)。
+> 仓库结构：[`Sources/`](../Sources) & [`Tests/`](../Tests)（macOS SwiftUI 客户端与测试）、[`windows/`](../windows)（`TheLastSheep/Argus` 子模块，源自 [Ray-lea/Argus](https://github.com/Ray-lea/Argus)，`AGPL-3.0-or-later`）、[`linux/`](../linux)（Linux 5-crate Rust 工作区，`AGPL-3.0-only`）、[`spec/`](../spec)（macOS / Linux 统一契约）、[`website/`](../website)（静态双语官网）、[`.github/workflows/`](../.github/workflows)（CI 与自动发版）、[`CHANGELOG.md`](../CHANGELOG.md) 与 [`PRIVACY.md`](../PRIVACY.md)。
 
 ## 🙏 致谢与技术栈
 
 | 技术组件 / 参考项目 | 用途与致谢 |
 | --- | --- |
 | [Swift / SwiftUI](https://developer.apple.com/) | macOS 原生界面渲染、Darwin Mach / IOKit 与 `libproc` 采集 |
-| [egui / eframe](https://github.com/emilk/egui) | Windows 与 Linux 高帧率跨平台即时模式 UI 引擎 |
-| [windows-rs](https://github.com/microsoft/windows-rs) & [libc](https://github.com/rust-lang/libc) | Win32 / Wdk / DXGI / PDH 与 Linux `/proc`・`statvfs`・`getifaddrs` 系统调用绑定 |
-| [rusqlite](https://github.com/rusqlite/rusqlite) & [tray-icon](https://github.com/tauri-apps/tray-icon) (`ksni`) | 内嵌 SQLite WAL 30 天历史引擎、Win32 与纯 Rust Linux D-Bus 托盘 |
-| [cargo-deny](https://github.com/EmbarkStudios/cargo-deny) | 通过 [`windows/deny.toml`](../windows/deny.toml) 强校验所有第三方依赖许可合规 |
-| [Ray-lea/Argus](https://github.com/Ray-lea/Argus) & `top` / `htop` | 产品交互与本地只读 AI MCP 设计灵感来源 |
+| [egui / eframe](https://github.com/emilk/egui) | Linux 端（`linux/`）高帧率即时模式 UI 引擎 |
+| [windows-rs](https://github.com/microsoft/windows-rs) & [libc](https://github.com/rust-lang/libc) | 原生系统调用绑定（`windows/` Argus 分支与 `linux/` `/proc`·`statvfs`·`getifaddrs`） |
+| [rusqlite](https://github.com/rusqlite/rusqlite) & [tray-icon](https://github.com/tauri-apps/tray-icon) (`ksni`) | 内嵌 SQLite WAL 30 天历史引擎与纯 Rust Linux D-Bus 托盘 |
+| [cargo-deny](https://github.com/EmbarkStudios/cargo-deny) | 通过 [`linux/deny.toml`](../linux/deny.toml) 强校验 Linux 端第三方依赖许可合规 |
+| [Ray-lea/Argus](https://github.com/Ray-lea/Argus) | Windows 端上游实现（`windows/` 子模块，`© 2026 Argus contributors`，`AGPL-3.0-or-later`，Rust + GPUI Kit） |
 
 ## ⭐ Star 趋势
 
@@ -244,7 +240,7 @@ cargo build --release -p hogwatch-app
 
 ## 📄 许可证与商标
 
-HogWatch 是完全免费开源的自由软件，依据 [GNU Affero General Public License v3.0 (`AGPL-3.0-only`)](../LICENSE) 发布，零商业付费墙、零遥测上报（见 [`PRIVACY.md`](../PRIVACY.md)）；版本变更见 [`CHANGELOG.md`](../CHANGELOG.md)，名称与小猪吉祥物商标规范请查阅 [TRADEMARKS.md](../TRADEMARKS.md)。
+HogWatch macOS 端（`Sources/`）与 Linux 端（`linux/`）依据 [GNU Affero General Public License v3.0 (`AGPL-3.0-only`)](../LICENSE) 免费开源，零商业付费墙、零遥测上报（见 [`PRIVACY.md`](../PRIVACY.md)）。Windows 端（`windows/` 子模块 → [`TheLastSheep/Argus`](https://github.com/TheLastSheep/Argus)）基于 [Ray-lea/Argus](https://github.com/Ray-lea/Argus)（`© 2026 Argus contributors`）衍生集成，保留上游 [`GNU AGPL-3.0-or-later`](../windows/LICENSE) 协议与 [`THIRD-PARTY-NOTICES.txt`](../windows/THIRD-PARTY-NOTICES.txt)。版本变更见 [`CHANGELOG.md`](../CHANGELOG.md)，名称与小猪吉祥物商标规范请查阅 [TRADEMARKS.md](../TRADEMARKS.md)。
 
 <div align="center">
 <br>

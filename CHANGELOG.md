@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ---
 
+## [Unreleased]
+
+### Changed
+- **Windows backend switched to [`TheLastSheep/Argus`](https://github.com/TheLastSheep/Argus) fork submodule (`windows/`)**: Derived from [Ray-lea/Argus](https://github.com/Ray-lea/Argus) (`© 2026 Argus contributors`, `GNU AGPL-3.0-or-later`, Rust + GPUI Kit, `x64` & `ARM64`). Removed Windows `x86` (32-bit) CI/release matrix entry and `spec/windows-cleanroom-prompt.md`.
+- **Relocated Linux Rust workspace to `linux/`**: Moved the existing 5-crate `egui`/`eframe` workspace from `windows/` to `linux/` (`AGPL-3.0-only`) and updated `linux-ci.yml`, `release.yml`, READMEs, website, and docs accordingly.
+
+---
+
 ## [1.0.0] - 2026-12-16
 
 ### Added

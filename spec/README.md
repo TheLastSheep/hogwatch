@@ -11,7 +11,6 @@ This `spec/` directory defines the platform-neutral data, UI theme, telemetry pe
 | [mcp-tools.json](mcp-tools.json) | JSON-RPC 2.0 / MCP `2024-11-05` contract, 10 read-only tools, redaction rules, local IPC security |
 | [history-schema.sql](history-schema.sql) | SQLite WAL schema (`history_frames`, `history_processes`, `history_gaps`), aggregation & heatmap queries |
 | [settings-schema.json](settings-schema.json) | JSON Schema (Draft 2020-12) for `SettingsExportEnvelope` v1, bounds, and machine-local exclusions |
-| [windows-cleanroom-prompt.md](windows-cleanroom-prompt.md) | Clean-room starter prompt for building `windows/` in Rust from `spec/` + Microsoft Learn APIs |
 
 ---
 
@@ -48,19 +47,19 @@ All implementations expose these 9 pages in exact order (`1`–`9`), addressable
 
 ---
 
-## Windows Rust Monorepo Layout (`windows/`)
+## Linux Rust Workspace Layout (`linux/`)
 
-Recommended Cargo workspace layout at `windows/` (alongside the macOS repo):
+The Linux edition lives under `linux/` (the Windows edition now uses the [`TheLastSheep/Argus`](https://github.com/TheLastSheep/Argus) fork of [Ray-lea/Argus](https://github.com/Ray-lea/Argus) mounted as a Git submodule under `windows/`, `GNU AGPL-3.0-or-later`):
 
 ```text
-windows/
+linux/
 ├── Cargo.toml                      # Workspace root (resolver = "2", license = "AGPL-3.0-only")
 ├── deny.toml                       # cargo-deny license & advisory policy
 └── crates/
     ├── hogwatch-model/             # Shared cross-platform structs, settings schema, theme token loader
     ├── hogwatch-history/           # SQLite WAL HistoryStore, 5s aggregator, gap tracker, heatmap/anomaly queries
-    ├── hogwatch-mcp/               # JSON-RPC 2.0 stdio + Named Pipe bridge, privacy redactor, 10 MCP tools
-    ├── hogwatch-win-sys/           # Native Win32/NTAPI/PDH/DXGI/SCM/Restart Manager collectors & actions
+    ├── hogwatch-mcp/               # JSON-RPC 2.0 stdio + AF_UNIX bridge, privacy redactor, 10 MCP tools
+    ├── hogwatch-win-sys/           # Platform backend traits + Linux /proc, /sys, DRM, RAPL, systemd collectors
     └── hogwatch-app/               # Desktop UI (9 pages, 7 themes, 5 tray styles, Desktop HUD, i18n)
 ```
 

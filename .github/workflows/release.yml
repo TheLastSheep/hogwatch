@@ -17,8 +17,9 @@ permissions:
 
 jobs:
   build-windows:
-    name: Build Windows (${{ matrix.target }})
-    runs-on: windows-latest
+    name: Build Windows (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
     defaults:
       run:
         working-directory: windows
@@ -27,33 +28,44 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - target: x86_64-pc-windows-msvc
+          - arch: x64
+            runner: windows-latest
+            host: x86_64-pc-windows-msvc
             asset: hogwatch-windows-x86_64.exe
-          - target: i686-pc-windows-msvc
-            asset: hogwatch-windows-i686.exe
-          - target: aarch64-pc-windows-msvc
+          - arch: arm64
+            runner: windows-11-arm
+            host: aarch64-pc-windows-msvc
             asset: hogwatch-windows-aarch64.exe
     steps:
-      - name: Checkout repository
+      - name: Checkout repository with windows/ submodule
         uses: actions/checkout@v4
-
-      - name: Setup Rust toolchain (${{ matrix.target }})
-        uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.target }}
+          submodules: true
+
+      - name: Setup Node.js from windows/.node-version
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: windows/.node-version
+
+      - name: Setup Rust toolchain from windows/.rust-version
+        run: |
+          $toolchain = "$(Get-Content .rust-version -Raw).Trim()-${{ matrix.host }}"
+          rustup toolchain install $toolchain --profile minimal --no-self-update
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          rustup default $toolchain
 
       - name: Cache Cargo dependencies
         uses: Swatinem/rust-cache@v2
         with:
           workspaces: "windows -> target"
 
-      - name: Build Windows release binary
-        run: cargo build --release -p hogwatch-app --target ${{ matrix.target }}
+      - name: Build Windows release binary (Argus fork)
+        run: node scripts/build.mjs --arch ${{ matrix.arch }}
 
       - name: Stage asset
         run: |
           New-Item -ItemType Directory -Force -Path ..\release-staging | Out-Null
-          Copy-Item "target\${{ matrix.target }}\release\hogwatch-app.exe" "..\release-staging\${{ matrix.asset }}"
+          Copy-Item "target\release\argus.exe" "..\release-staging\${{ matrix.asset }}"
 
       - name: Upload ${{ matrix.asset }}
         uses: actions/upload-artifact@v4
@@ -67,7 +79,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: windows
+        working-directory: linux
         shell: bash
     strategy:
       fail-fast: false
@@ -99,7 +111,7 @@ jobs:
       - name: Cache Cargo dependencies
         uses: Swatinem/rust-cache@v2
         with:
-          workspaces: "windows -> target"
+          workspaces: "linux -> target"
 
       - name: Build Linux release binary
         run: cargo build --release -p hogwatch-app --target ${{ matrix.target }}
@@ -169,7 +181,6 @@ jobs:
           sha256sum HogWatch-macos-arm64.zip \
             HogWatch-macos-x86_64.zip \
             hogwatch-windows-x86_64.exe \
-            hogwatch-windows-i686.exe \
             hogwatch-windows-aarch64.exe \
             hogwatch-linux-x86_64.tar.gz \
             hogwatch-linux-aarch64.tar.gz > SHA256SUMS.txt
@@ -184,7 +195,6 @@ jobs:
               release-assets/HogWatch-macos-arm64.zip \
               release-assets/HogWatch-macos-x86_64.zip \
               release-assets/hogwatch-windows-x86_64.exe \
-              release-assets/hogwatch-windows-i686.exe \
               release-assets/hogwatch-windows-aarch64.exe \
               release-assets/hogwatch-linux-x86_64.tar.gz \
               release-assets/hogwatch-linux-aarch64.tar.gz \
@@ -196,7 +206,6 @@ jobs:
               release-assets/HogWatch-macos-arm64.zip \
               release-assets/HogWatch-macos-x86_64.zip \
               release-assets/hogwatch-windows-x86_64.exe \
-              release-assets/hogwatch-windows-i686.exe \
               release-assets/hogwatch-windows-aarch64.exe \
               release-assets/hogwatch-linux-x86_64.tar.gz \
               release-assets/hogwatch-linux-aarch64.tar.gz \

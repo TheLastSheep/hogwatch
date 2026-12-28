@@ -13,7 +13,7 @@ concurrency:
 
 defaults:
   run:
-    working-directory: windows
+    working-directory: linux
     shell: bash
 
 jobs:
@@ -32,7 +32,7 @@ jobs:
       - name: Cache Cargo dependencies
         uses: Swatinem/rust-cache@v2
         with:
-          workspaces: "windows -> target"
+          workspaces: "linux -> target"
 
       - name: Check formatting
         run: cargo fmt --all -- --check
@@ -89,7 +89,7 @@ jobs:
       - name: Cache Cargo dependencies
         uses: Swatinem/rust-cache@v2
         with:
-          workspaces: "windows -> target"
+          workspaces: "linux -> target"
 
       - name: Run Clippy (ARM64 Linux)
         run: cargo clippy --workspace --all-targets --target aarch64-unknown-linux-gnu -- -D warnings

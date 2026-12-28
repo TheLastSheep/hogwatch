@@ -27,7 +27,7 @@
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:url" content="https://thelastsheep.github.io/hogwatch/">
   <meta property="og:title" content="HogWatch — Native System Monitor for macOS, Windows &amp; Linux">
-  <meta property="og:description" content="Zero-Electron Activity Monitor &amp; Task Manager alternative powered by Swift &amp; Clean-Room Rust: 7 UI themes, 30-day SQLite history, file-lock finder, and local read-only AI MCP under GNU AGPL-3.0.">
+  <meta property="og:description" content="Zero-Electron Activity Monitor &amp; Task Manager alternative powered by Swift (macOS), Rust + GPUI Kit (Argus fork on Windows), and Rust + egui (Linux) under GNU AGPL-3.0.">
   <meta property="og:image" content="https://thelastsheep.github.io/hogwatch/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -60,7 +60,7 @@
           { "@type": "Question", "name": "Does HogWatch require kernel drivers or disabling SIP?", "acceptedAnswer": { "@type": "Answer", "text": "No. macOS uses user-space Darwin APIs without disabling SIP; Windows uses user-mode Win32/Wdk/DXGI/PDH/Restart Manager; Linux reads user-space /proc, /sys, and systemctl with zero kernel drivers." } },
           { "@type": "Question", "name": "How does it compare to built-in OS monitors?", "acceptedAnswer": { "@type": "Answer", "text": "Built-in monitors lack 30-day SQLite drill-down, drag-and-drop file lock inspection, 7 consistent visual themes, process efficiency rules, and local read-only MCP AI diagnostics." } },
           { "@type": "Question", "name": "Does enabling AI MCP access leak sensitive system data?", "acceptedAnswer": { "@type": "Answer", "text": "AI access is disabled by default. When enabled, macOS/Linux use a 0600 Unix socket and Windows uses a current-user SID DACL Named Pipe; responses redact command lines, usernames, IPs/MACs, and serial numbers." } },
-          { "@type": "Question", "name": "Is HogWatch completely free and how is the Rust codebase licensed?", "acceptedAnswer": { "@type": "Answer", "text": "Yes—100% free and open source under GNU AGPL-3.0 with zero paid tiers or telemetry. Windows & Linux editions live under windows/ as clean-room Rust gated by cargo-deny permissive third-party licenses." } }
+          { "@type": "Question", "name": "Is HogWatch completely free and how is the Rust codebase licensed?", "acceptedAnswer": { "@type": "Answer", "text": "Yes—100% free and open source with zero paid tiers or telemetry. macOS (Sources/) and Linux (linux/, egui/eframe) are GNU AGPL-3.0-only; Windows (windows/, TheLastSheep/Argus fork derived from Ray-lea/Argus) uses Rust + GPUI Kit under GNU AGPL-3.0-or-later." } }
         ]
       }
     ]
@@ -108,12 +108,12 @@
       <div class="site-wrap">
         <div class="hero-copy">
           <h1 data-i18n="hero.title">A faster, richer native monitor for macOS, Windows &amp; Linux</h1>
-          <p class="hero-sub" data-i18n="hero.sub">Direct Darwin Mach/IOKit probes on macOS and clean-room Rust collectors on Windows 10/11 (x64, x86, ARM64) &amp; Linux (x86_64, ARM64), unified with 30-day SQLite history, 7 design styles, and local read-only MCP AI access.</p>
+          <p class="hero-sub" data-i18n="hero.sub">Native Darwin Mach/IOKit probes on macOS, Windows 10/11 (x64, ARM64) powered by the Argus fork (Ray-lea/Argus, Rust + GPUI Kit, AGPL-3.0-or-later), and Linux (x86_64, ARM64) in native Rust + egui/eframe—all zero telemetry.</p>
           <div class="hero-cta">
             <a class="btn is-primary" href="https://github.com/TheLastSheep/hogwatch/releases" target="_blank" rel="noopener" data-i18n="hero.ctaPrimary">Download Free Releases (All Platforms)</a>
             <a class="btn" href="#build-cli" data-i18n="hero.ctaSecondary">Build from Source (AGPL-3.0)</a>
           </div>
-          <p class="hero-meta" data-i18n="hero.meta">macOS 14+ · Windows 10/11 (x64/x86/ARM64) · Linux (x86_64/ARM64) · Open Source</p>
+          <p class="hero-meta" data-i18n="hero.meta">macOS 14+ · Windows 10/11 (x64/ARM64 · Argus Fork) · Linux (x86_64/ARM64) · Open Source</p>
         </div>
 
         <div class="demo-shell">
@@ -310,14 +310,14 @@
             <a class="btn" href="https://github.com/TheLastSheep/hogwatch/releases" target="_blank" rel="noopener" data-i18n="tier1.cta">Download macOS Build</a>
           </article>
           <article class="card price-card is-featured" data-spotlight>
-            <span class="price-badge" data-i18n="tier2.badge">Windows · Clean-Room Rust</span>
+            <span class="price-badge" data-i18n="tier2.badge">Windows · Rust + GPUI (Argus Fork)</span>
             <h3 style="font-size:1.12rem;font-weight:640" data-i18n="tier2.name">HogWatch for Windows</h3>
-            <div><div class="price-amount figures" data-i18n="tier2.price">Win 10 / 11</div><div class="price-sub" data-i18n="tier2.sub">x64 · x86 32-bit · ARM64 / ARM64EC</div></div>
-            <div class="price-list"><span data-i18n="tier2.f1">• Native Win32 / Wdk / DXGI / PDH / Restart Manager</span><span data-i18n="tier2.f2">• SCM services, EcoQoS, Mica/Acrylic &amp; wgpu DX12</span><span data-i18n="tier2.f3">• Pre-built .exe binaries with SHA256SUMS</span></div>
-            <a class="btn is-primary" href="https://github.com/TheLastSheep/hogwatch/releases" target="_blank" rel="noopener" data-i18n="tier2.cta">Open GitHub Releases</a>
+            <div><div class="price-amount figures" data-i18n="tier2.price">Win 10 / 11</div><div class="price-sub" data-i18n="tier2.sub">x64 &amp; ARM64 · Ray-lea/Argus Fork</div></div>
+            <div class="price-list"><span data-i18n="tier2.f1">• Derived from Ray-lea/Argus (AGPL-3.0-or-later)</span><span data-i18n="tier2.f2">• Native Win32 / DXGI / PDH / ETW &amp; IFEO replacement</span><span data-i18n="tier2.f3">• Submodule windows/ → TheLastSheep/Argus</span></div>
+            <a class="btn is-primary" href="https://github.com/TheLastSheep/Argus" target="_blank" rel="noopener" data-i18n="tier2.cta">View Argus Fork Repo</a>
           </article>
           <article class="card price-card" data-spotlight>
-            <span class="price-badge" data-i18n="tier3.badge">Linux · Clean-Room Rust</span>
+            <span class="price-badge" data-i18n="tier3.badge">Linux · Rust + egui/eframe</span>
             <h3 style="font-size:1.12rem;font-weight:640" data-i18n="tier3.name">HogWatch for Linux</h3>
             <div><div class="price-amount figures" data-i18n="tier3.price">x86_64 &amp; ARM64</div><div class="price-sub" data-i18n="tier3.sub">X11 / Wayland · Ubuntu / Debian / Arch</div></div>
             <div class="price-list"><span data-i18n="tier3.f1">• Native /proc / /sys / DRM GPU / RAPL / netlink-proc</span><span data-i18n="tier3.f2">• systemd services, XDG .desktop &amp; ksni D-Bus tray</span><span data-i18n="tier3.f3">• Pre-built hogwatch-linux-x86_64 / aarch64.tar.gz</span></div>
@@ -345,7 +345,7 @@
           <details open><summary data-i18n="faq.q1">Does HogWatch require kernel drivers or disabling SIP?</summary><div class="faq-body" data-i18n="faq.a1">No. macOS uses user-space Darwin APIs without disabling SIP; Windows uses user-mode Win32/Wdk/DXGI/PDH/Restart Manager; Linux reads user-space /proc, /sys, and systemctl with zero kernel drivers.</div></details>
           <details><summary data-i18n="faq.q2">How does it compare to built-in OS monitors?</summary><div class="faq-body" data-i18n="faq.a2">Built-in monitors lack 30-day SQLite drill-down, drag-and-drop file lock inspection, 7 consistent visual themes, process efficiency rules, and local read-only MCP AI diagnostics.</div></details>
           <details><summary data-i18n="faq.q3">Does enabling AI MCP access leak sensitive system data?</summary><div class="faq-body" data-i18n="faq.a3">AI access is disabled by default. When enabled, macOS/Linux use a 0600 Unix socket and Windows uses a current-user SID DACL Named Pipe; responses redact command lines, usernames, IPs/MACs, and serial numbers.</div></details>
-          <details><summary data-i18n="faq.q4">Is HogWatch completely free and how is the Rust codebase licensed?</summary><div class="faq-body" data-i18n="faq.a4">Yes—100% free and open source under GNU AGPL-3.0 with zero paid tiers or telemetry. Windows &amp; Linux editions live under windows/ as clean-room Rust gated by cargo-deny permissive third-party licenses.</div></details>
+          <details><summary data-i18n="faq.q4">Is HogWatch completely free and how is the Rust codebase licensed?</summary><div class="faq-body" data-i18n="faq.a4">Yes—100% free and open source with zero paid tiers or telemetry. macOS (Sources/) and Linux (linux/, egui/eframe) are GNU AGPL-3.0-only; Windows (windows/, TheLastSheep/Argus fork derived from Ray-lea/Argus) uses Rust + GPUI Kit under GNU AGPL-3.0-or-later.</div></details>
         </div>
       </div>
     </section>

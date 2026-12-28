@@ -1,0 +1,4 @@
+[submodule "windows"]
+	path = windows
+	url = https://github.com/TheLastSheep/Argus.git
+	branch = main

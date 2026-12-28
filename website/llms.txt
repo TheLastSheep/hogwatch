@@ -12,9 +12,9 @@
 - **Pre-built Releases**: https://github.com/TheLastSheep/hogwatch/releases/latest
 
 ## Supported Platforms & Implementations
-- **macOS 14+ (`Sources/`, Swift 6 + SwiftUI)**: Native Darwin / Mach / `libproc` / IOKit telemetry, Apple Silicon P/E-core topology, IOHID thermals, AGX GPU, `launchd`, `PRIO_DARWIN_BG`. Binaries: `HogWatch-macos-arm64.zip` (Apple Silicon), `HogWatch-macos-x86_64.zip` (Intel x64).
-- **Windows 10/11 (`windows/`, Clean-Room Rust + `egui`/`eframe`)**: Native Win32 / Wdk / DXGI / PDH / Restart Manager / SCM services / `EcoQoS` / Mica & Acrylic / optional `wgpu` DX12 renderer. Binaries: `hogwatch-windows-x86_64.exe`, `hogwatch-windows-i686.exe` (32-bit/WOW64), `hogwatch-windows-aarch64.exe` (ARM64).
-- **Linux (`windows/crates/hogwatch-win-sys/src/linux/`, Clean-Room Rust)**: Native `/proc`, `/sys`, `cpu_capacity` big.LITTLE detection, DRM GPU, RAPL package power, `libc::statvfs`, `getifaddrs`, `systemd`, XDG `.desktop` & `crontab` startup items, `/proc/<pid>/fd` & `maps` file-lock lookup, and pure-Rust D-Bus `ksni` tray. Binaries: `hogwatch-linux-x86_64.tar.gz`, `hogwatch-linux-aarch64.tar.gz`.
+- **macOS 14+ (`Sources/`, Swift 6 + SwiftUI, `AGPL-3.0-only`)**: Native Darwin / Mach / `libproc` / IOKit telemetry, Apple Silicon P/E-core topology, IOHID thermals, AGX GPU, `launchd`, `PRIO_DARWIN_BG`. Binaries: `HogWatch-macos-arm64.zip` (Apple Silicon), `HogWatch-macos-x86_64.zip` (Intel x64).
+- **Windows 10/11 (`windows/`, Git submodule → `TheLastSheep/Argus`, derived from `Ray-lea/Argus`, `GNU AGPL-3.0-or-later`, Rust + GPUI Kit)**: `© 2026 Argus contributors`. Native Win32 / DXGI / PDH / ETW telemetry and Task Manager replacement (`IFEO`) for `x64` and `ARM64`.
+- **Linux (`linux/`, Rust + `egui`/`eframe`, `AGPL-3.0-only`)**: Native `/proc`, `/sys`, `cpu_capacity` big.LITTLE detection, DRM GPU, RAPL package power, `libc::statvfs`, `getifaddrs`, `systemd`, XDG `.desktop` & `crontab` startup items, `/proc/<pid>/fd` & `maps` file-lock lookup, and pure-Rust D-Bus `ksni` tray. Binaries: `hogwatch-linux-x86_64.tar.gz`, `hogwatch-linux-aarch64.tar.gz`.
 
 ## Core Capabilities
 1. **Processes & Control**: Grouped-by-App, Process Tree, and Flat views with heatmap cell shading, 60-second sparklines, leak diagnostics, Terminate, Suspend/Resume, Priority, and Efficiency Mode.

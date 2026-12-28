@@ -27,7 +27,7 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://thelastsheep.github.io/hogwatch/zh-CN/">
   <meta property="og:title" content="HogWatch — 跨平台原生系统监控与任务管理器（macOS · Windows · Linux）">
-  <meta property="og:description" content="零 Electron 跨平台原生系统监控：Swift + Clean-Room Rust 构建，7 套设计主题、30 天 SQLite 历史、文件占用追踪与本地只读 AI MCP（GNU AGPL-3.0）。">
+  <meta property="og:description" content="零 Electron 跨平台原生系统监控：Swift（macOS）、Rust + GPUI Kit（Windows，Argus 分支）与 Rust + egui（Linux）构建，遵循 GNU AGPL-3.0 零遥测开源。">
   <meta property="og:image" content="https://thelastsheep.github.io/hogwatch/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -60,7 +60,7 @@
           { "@type": "Question", "name": "HogWatch 需要内核驱动或关闭系统安全保护吗？", "acceptedAnswer": { "@type": "Answer", "text": "不需要。macOS 仅调用用户态 Darwin 接口（无需关闭 SIP）；Windows 使用用户态 Win32/Wdk/DXGI/PDH/Restart Manager；Linux 读取用户态 /proc、/sys 与 systemctl，三平台均零内核驱动。" } },
           { "@type": "Question", "name": "它和系统自带任务管理器 / 活动监视器有何不同？", "acceptedAnswer": { "@type": "Answer", "text": "系统自带工具通常缺少 30 天 SQLite 历史回放、文件占用一键溯源、跨平台一致的 7 套设计主题、进程自动化能效规则与只读 MCP AI 诊断接口。" } },
           { "@type": "Question", "name": "开启 AI 访问（--mcp）会把我的敏感信息发给大模型吗？", "acceptedAnswer": { "@type": "Answer", "text": "AI 访问默认关闭。开启后，macOS/Linux 仅监听 0600 本地 Unix Socket，Windows 仅授权当前用户 SID 的本地 Named Pipe；响应会强制脱敏命令行、用户名、IP/MAC 与设备序列号。" } },
-          { "@type": "Question", "name": "HogWatch 完全免费开源吗？三平台采用什么许可？", "acceptedAnswer": { "@type": "Answer", "text": "是的，全仓源码与全部功能以 GNU AGPL-3.0 协议完全免费开源（无收费版本、无遥测）。Windows 与 Linux 端置于 windows/ 目录采用洁净室 Rust 实现，所有第三方 crate 通过 cargo-deny 限制为 MIT/Apache-2.0 等宽松协议。" } }
+          { "@type": "Question", "name": "HogWatch 完全免费开源吗？三平台采用什么许可？", "acceptedAnswer": { "@type": "Answer", "text": "是的，完全免费开源且零遥测。macOS（Sources/）与 Linux（linux/，egui/eframe）遵循 GNU AGPL-3.0-only；Windows（windows/ 子模块，TheLastSheep/Argus）基于 Ray-lea/Argus（Rust + GPUI Kit）衍生集成，保留上游 GNU AGPL-3.0-or-later。" } }
         ]
       }
     ]
@@ -108,12 +108,12 @@
       <div class="site-wrap">
         <div class="hero-copy">
           <h1 data-i18n="hero.title">更快、更通透的 macOS、Windows 与 Linux 原生任务管理器</h1>
-          <p class="hero-sub" data-i18n="hero.sub">macOS 直连 Darwin / Mach / IOKit，Windows 10/11（x64/x86/ARM64）与 Linux（x86_64/ARM64）采用 Clean-Room Rust 原生采集器；共享 30 天 SQLite 历史回溯、7 套视觉主题与本地只读 AI MCP 服务。</p>
+          <p class="hero-sub" data-i18n="hero.sub">macOS 直连 Darwin / Mach / IOKit；Windows 10/11（x64/ARM64）基于 Ray-lea/Argus 分支（Rust + GPUI Kit，AGPL-3.0-or-later）衍生集成；Linux（x86_64/ARM64）采用原生 Rust + egui/eframe，三端零遥测。</p>
           <div class="hero-cta">
             <a class="btn is-primary" href="https://github.com/TheLastSheep/hogwatch/releases" target="_blank" rel="noopener" data-i18n="hero.ctaPrimary">下载开源发行版（全平台免费）</a>
             <a class="btn" href="#build-cli" data-i18n="hero.ctaSecondary">源码自编译（AGPL-3.0）</a>
           </div>
-          <p class="hero-meta" data-i18n="hero.meta">macOS 14+ · Windows 10/11 (x64/x86/ARM64) · Linux (x86_64/ARM64) · 完全开源零遥测</p>
+          <p class="hero-meta" data-i18n="hero.meta">macOS 14+ · Windows 10/11 (x64/ARM64 · Argus Fork) · Linux (x86_64/ARM64) · 完全开源零遥测</p>
         </div>
 
         <div class="demo-shell">
@@ -310,14 +310,14 @@
             <a class="btn" href="https://github.com/TheLastSheep/hogwatch/releases" target="_blank" rel="noopener" data-i18n="tier1.cta">下载 macOS 版</a>
           </article>
           <article class="card price-card is-featured" data-spotlight>
-            <span class="price-badge" data-i18n="tier2.badge">Windows · Clean-Room Rust</span>
+            <span class="price-badge" data-i18n="tier2.badge">Windows · Rust + GPUI (Argus Fork)</span>
             <h3 style="font-size:1.12rem;font-weight:640" data-i18n="tier2.name">HogWatch for Windows</h3>
-            <div><div class="price-amount figures" data-i18n="tier2.price">Win 10 / 11</div><div class="price-sub" data-i18n="tier2.sub">x64 · x86 32 位 · ARM64 / ARM64EC</div></div>
-            <div class="price-list"><span data-i18n="tier2.f1">• 原生 Win32 / Wdk / DXGI / PDH / Restart Manager</span><span data-i18n="tier2.f2">• SCM 服务、EcoQoS、Mica/Acrylic 与 wgpu DX12 后端</span><span data-i18n="tier2.f3">• 预编译三架构 .exe（附 SHA256SUMS 校验）</span></div>
-            <a class="btn is-primary" href="https://github.com/TheLastSheep/hogwatch/releases" target="_blank" rel="noopener" data-i18n="tier2.cta">前往 Releases 下载</a>
+            <div><div class="price-amount figures" data-i18n="tier2.price">Win 10 / 11</div><div class="price-sub" data-i18n="tier2.sub">x64 &amp; ARM64 · Ray-lea/Argus 分支</div></div>
+            <div class="price-list"><span data-i18n="tier2.f1">• 基于 Ray-lea/Argus（AGPL-3.0-or-later）衍生</span><span data-i18n="tier2.f2">• 原生 Win32 / DXGI / PDH / ETW 与任务管理器替换</span><span data-i18n="tier2.f3">• 子模块 windows/ → TheLastSheep/Argus</span></div>
+            <a class="btn is-primary" href="https://github.com/TheLastSheep/Argus" target="_blank" rel="noopener" data-i18n="tier2.cta">查看 Argus 分支仓库</a>
           </article>
           <article class="card price-card" data-spotlight>
-            <span class="price-badge" data-i18n="tier3.badge">Linux · Clean-Room Rust</span>
+            <span class="price-badge" data-i18n="tier3.badge">Linux · Rust + egui/eframe</span>
             <h3 style="font-size:1.12rem;font-weight:640" data-i18n="tier3.name">HogWatch for Linux</h3>
             <div><div class="price-amount figures" data-i18n="tier3.price">x86_64 &amp; ARM64</div><div class="price-sub" data-i18n="tier3.sub">X11 / Wayland · Ubuntu / Debian / Arch 等</div></div>
             <div class="price-list"><span data-i18n="tier3.f1">• 原生 /proc / /sys / DRM GPU / RAPL / netlink-proc 采集</span><span data-i18n="tier3.f2">• systemd 服务、XDG .desktop 自启动与 ksni 托盘</span><span data-i18n="tier3.f3">• 预编译 hogwatch-linux-x86_64 / aarch64.tar.gz</span></div>
@@ -345,7 +345,7 @@
           <details open><summary data-i18n="faq.q1">HogWatch 需要内核驱动或关闭系统安全保护吗？</summary><div class="faq-body" data-i18n="faq.a1">不需要。macOS 仅调用用户态 Darwin 接口（无需关闭 SIP）；Windows 使用用户态 Win32/Wdk/DXGI/PDH/Restart Manager；Linux 读取用户态 /proc、/sys 与 systemctl，三平台均零内核驱动。</div></details>
           <details><summary data-i18n="faq.q2">它和系统自带任务管理器 / 活动监视器有何不同？</summary><div class="faq-body" data-i18n="faq.a2">系统自带工具通常缺少 30 天 SQLite 历史回放、文件占用一键溯源、跨平台一致的 7 套设计主题、进程自动化能效规则与只读 MCP AI 诊断接口。</div></details>
           <details><summary data-i18n="faq.q3">开启 AI 访问（--mcp）会把我的敏感信息发给大模型吗？</summary><div class="faq-body" data-i18n="faq.a3">AI 访问默认关闭。开启后，macOS/Linux 仅监听 0600 本地 Unix Socket，Windows 仅授权当前用户 SID 的本地 Named Pipe；响应会强制脱敏命令行、用户名、IP/MAC 与设备序列号。</div></details>
-          <details><summary data-i18n="faq.q4">HogWatch 完全免费开源吗？三平台采用什么许可？</summary><div class="faq-body" data-i18n="faq.a4">是的，全仓源码与全部功能以 GNU AGPL-3.0 协议完全免费开源（无收费版本、无遥测）。Windows 与 Linux 端置于 windows/ 目录采用洁净室 Rust 实现，所有第三方 crate 通过 cargo-deny 限制为 MIT/Apache-2.0 等宽松协议。</div></details>
+          <details><summary data-i18n="faq.q4">HogWatch 完全免费开源吗？三平台采用什么许可？</summary><div class="faq-body" data-i18n="faq.a4">是的，完全免费开源且零遥测。macOS（Sources/）与 Linux（linux/，egui/eframe）遵循 GNU AGPL-3.0-only；Windows（windows/ 子模块，TheLastSheep/Argus）基于 Ray-lea/Argus（Rust + GPUI Kit）衍生集成，保留上游 GNU AGPL-3.0-or-later。</div></details>
         </div>
       </div>
     </section>

@@ -40,7 +40,7 @@
 
 <br>
 
-**HogWatch**는 공통 크로스 플랫폼 계약 사양([`spec/`](../spec/README.md))을 기반으로 설계된 네이티브 시스템 모니터 및 성능 진단 워크벤치입니다. macOS([`Sources/`](../Sources))는 Swift 6 + SwiftUI로 Darwin / Mach / `libproc` / IOKit에 직접 연결되며, Windows 10/11([`windows/`](../windows)) 및 Linux([`windows/crates/hogwatch-win-sys/src/linux/`](../windows/crates/hogwatch-win-sys/src/linux))는 [`spec/`](../spec/README.md)에 따라 **Clean-Room** Rust로 독립 구현되어 7가지 테마, 30일 SQLite 히스토리, 로컬 읽기 전용 AI MCP 서버를 텔레메트리 없이 무료로 공유합니다.
+**HogWatch**는 macOS, Windows, Linux용 네이티브 시스템 모니터 및 성능 진단 워크벤치입니다. macOS([`Sources/`](../Sources))는 Swift 6 + SwiftUI로 Darwin / Mach / `libproc` / IOKit에 직접 연결되며(`AGPL-3.0-only`), Windows 10/11([`windows/`](../windows), Git 서브모듈 → [`TheLastSheep/Argus`](https://github.com/TheLastSheep/Argus))은 [Ray-lea/Argus](https://github.com/Ray-lea/Argus)(`© 2026 Argus contributors`, `GNU AGPL-3.0-or-later`, Rust + GPUI Kit)를 기반으로 통합되었고, Linux([`linux/`](../linux))는 [`spec/`](../spec/README.md)에 따라 Rust + `egui`/`eframe`으로 구현되었습니다(`AGPL-3.0-only`). 세 플랫폼 모두 텔레메트리가 없습니다.
 
 <a id="comparison"></a>
 
@@ -48,7 +48,7 @@
 
 | 비교 항목 | HogWatch | OS 기본 작업 관리자 / 활성 상태 보기 |
 | --- | --- | --- |
-| **지원 OS** | macOS + Windows 10/11 (`x64`/`x86`/`ARM64`) + Linux (`x86_64`/`ARM64`) | 단일 운영체제 전용 |
+| **지원 OS** | macOS + Windows 10/11 (`x64`/`ARM64`) + Linux (`x86_64`/`ARM64`) | 단일 운영체제 전용 |
 | **히스토리 기록** | SQLite WAL 5초 단위 집계 저장 (30일 보관, 절전 구간 표시, 30×24 히트맵) | 최근 수십 초 실시간 그래프만 표시, 종료 시 초기화 |
 | **하이브리드 코어 & 센서** | P/E 코어 구분, 패키지 전력, CPU 온도, GPU VRAM 및 볼륨 통계 | 일부 OS에서 P/E 코어 그룹화 및 전력·디스크 상태 미지원 |
 | **심층 진단 도구** | 파일 드래그 잠금 프로세스 탐색, 실시간 TCP/UDP 소켓, 60초 프로세스 그래프 | 리소스 모니터 또는 CLI(`lsof`, `netstat`) 별도 실행 필요 |
@@ -158,19 +158,18 @@ brew install --cask thelastsheep/tap/hogwatch
 ```
 
 ```powershell
-# Windows 10/11 (x64 / x86 / ARM64 · Scoop)
+# Windows 10/11 (Scoop · 현재 v1.0.0 패키지; 향후 빌드는 Argus 포크로 전환)
 scoop bucket add thelastsheep https://github.com/TheLastSheep/scoop-bucket
 scoop install thelastsheep/hogwatch
 ```
 
 | 플랫폼 | 타겟 아키텍처 | 소스 디렉터리 | 스택 및 지원 범위 |
 | --- | --- | --- | --- |
-| **macOS 14+** (Apple Silicon & Intel) | `arm64`, `x86_64` | [`Sources/`](../Sources) | SwiftUI + Mach / IOKit / `libproc`, P/E 코어, `launchd`, `PRIO_DARWIN_BG` |
-| **Windows 10/11 64-bit (`x64`)** | `x86_64-pc-windows-msvc` | [`windows/`](../windows) | Clean-Room Rust + Win32 / DXGI / PDH / Mica & Acrylic |
-| **Windows 10/11 32-bit (`x86`)** | `i686-pc-windows-msvc` | [`windows/`](../windows) | 네이티브 32비트 및 WOW64 완전 지원 (`GetNativeSystemInfo` + WOW6432) |
-| **Windows 10/11 `ARM64` / `ARM64EC`** | `aarch64` / `arm64ec` | [`windows/`](../windows) | 네이티브 ARM64 바이너리; `--features wgpu-renderer` 권장 (DX12 / WARP) |
-| **Linux (`x86_64`)** | `x86_64-unknown-linux-gnu` | [`windows/`](../windows) | X11 / Wayland, `/proc`·`/sys`, DRM GPU, RAPL, `systemd`, `ksni` 트레이 |
-| **Linux `ARM64`** | `aarch64-unknown-linux-gnu` | [`windows/`](../windows) | Raspberry Pi / ARM 서버용 `cpu_capacity` big.LITTLE 네이티브 지원 |
+| **macOS 14+** (Apple Silicon & Intel) | `arm64`, `x86_64` | [`Sources/`](../Sources) | SwiftUI + Mach / IOKit / `libproc`, P/E 코어, `launchd`, `PRIO_DARWIN_BG` (`AGPL-3.0-only`) |
+| **Windows 10/11 64-bit (`x64`)** | `x86_64-pc-windows-msvc` | [`windows/`](../windows) | [Ray-lea/Argus](https://github.com/Ray-lea/Argus) 파생 (`TheLastSheep/Argus`, Rust + GPUI Kit, `AGPL-3.0-or-later`) |
+| **Windows 10/11 `ARM64`** | `aarch64-pc-windows-msvc` | [`windows/`](../windows) | [Ray-lea/Argus](https://github.com/Ray-lea/Argus) 파생 (`TheLastSheep/Argus`, Rust + GPUI Kit, `AGPL-3.0-or-later`) |
+| **Linux (`x86_64`)** | `x86_64-unknown-linux-gnu` | [`linux/`](../linux) | X11 / Wayland, `egui`/`eframe`, `/proc`·`/sys`, DRM GPU, RAPL, `systemd`, `ksni` 트레이 (`AGPL-3.0-only`) |
+| **Linux `ARM64`** | `aarch64-unknown-linux-gnu` | [`linux/`](../linux) | Raspberry Pi / ARM 서버용 `cpu_capacity` big.LITTLE 네이티브 지원 (`AGPL-3.0-only`) |
 
 <a id="shortcuts"></a>
 
@@ -197,39 +196,36 @@ bash scripts/build-app.sh
 open dist/HogWatch.app
 ```
 
-### 2. Windows 10 / 11 (Rust + MSVC Build Tools)
+### 2. Windows 10 / 11 (Argus 포크 서브모듈 · Rust + GPUI Kit)
 
 ```powershell
+git submodule update --init --recursive
 cd windows
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
-cargo build --release -p hogwatch-app          # 기본 OpenGL 백엔드
-cargo build --release -p hogwatch-app --features wgpu-renderer  # DX12 / Vulkan / WARP
-.\scripts\build-all-windows.ps1                 # x64 + x86 + ARM64 빌드
+node scripts/build.mjs --arch x64       # 또는 --arch arm64 / --installer
 ```
 
 ### 3. Linux (X11 / Wayland, Ubuntu / Debian / Arch 등)
 
 ```bash
-cd windows
+cd linux
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 cargo build --release -p hogwatch-app
 ./target/release/hogwatch-app --hidden
 ```
 
-> 저장소 구조: [`Sources/`](../Sources) & [`Tests/`](../Tests)(macOS SwiftUI 앱), [`windows/`](../windows)(Windows/Linux 5-crate Rust 워크스페이스; [`windows/WINDOWS-VERIFICATION.md`](../windows/WINDOWS-VERIFICATION.md) 참고), [`spec/`](../spec)(공통 계약 사양), [`website/`](../website)(정적 웹사이트), [`.github/workflows/`](../.github/workflows)(CI 및 자동 릴리스).
+> 저장소 구조: [`Sources/`](../Sources) & [`Tests/`](../Tests)(macOS SwiftUI 앱), [`windows/`](../windows)(`TheLastSheep/Argus` 서브모듈, [Ray-lea/Argus](https://github.com/Ray-lea/Argus) 파생, `AGPL-3.0-or-later`), [`linux/`](../linux)(Linux용 5-crate Rust 워크스페이스, `AGPL-3.0-only`), [`spec/`](../spec)(macOS / Linux 공통 사양), [`website/`](../website)(정적 웹사이트), [`.github/workflows/`](../.github/workflows)(CI 및 자동 릴리스).
 
 ## 🙏 감사의 글 & 기술 스택
 
 | 구성 요소 / 영감 | 역할 |
 | --- | --- |
 | [Swift / SwiftUI](https://developer.apple.com/) | macOS 네이티브 UI 및 Darwin Mach / IOKit / `libproc` 수집기 |
-| [egui / eframe](https://github.com/emilk/egui) | Windows·Linux 고프레임 즉시 모드 GUI 엔진 |
-| [windows-rs](https://github.com/microsoft/windows-rs) & [libc](https://github.com/rust-lang/libc) | Win32 / Wdk / DXGI / PDH 및 Linux `/proc`·`statvfs`·`getifaddrs` 바인딩 |
+| [egui / eframe](https://github.com/emilk/egui) | Linux(`linux/`) 고프레임 즉시 모드 GUI 엔진 |
+| [windows-rs](https://github.com/microsoft/windows-rs) & [libc](https://github.com/rust-lang/libc) | 네이티브 OS 바인딩 (`windows/` Argus 포크 · `linux/` `/proc`·`statvfs`) |
 | [rusqlite](https://github.com/rusqlite/rusqlite) & [tray-icon](https://github.com/tauri-apps/tray-icon) (`ksni`) | 내장 30일 SQLite WAL 히스토리 엔진 & 순수 Rust Linux D-Bus 트레이 |
-| [cargo-deny](https://github.com/EmbarkStudios/cargo-deny) | [`windows/deny.toml`](../windows/deny.toml) 기반 의존성 라이선스 검증 |
-| [Ray-lea/Argus](https://github.com/Ray-lea/Argus) & `top` / `htop` | 제품 UX 및 로컬 읽기 전용 AI MCP 설계 영감 |
+| [cargo-deny](https://github.com/EmbarkStudios/cargo-deny) | [`linux/deny.toml`](../linux/deny.toml) 기반 Linux 의존성 라이선스 검증 |
+| [Ray-lea/Argus](https://github.com/Ray-lea/Argus) | Windows 상류 구현 (`windows/` 서브모듈, `© 2026 Argus contributors`, `AGPL-3.0-or-later`, Rust + GPUI Kit) |
 
 ## ⭐ Star 추이
 
@@ -244,7 +240,7 @@ HogWatch가 시스템 모니터링에 도움이 되었다면 Star ⭐로 프로�
 
 ## 📄 라이선스 및 상표
 
-HogWatch는 [GNU Affero General Public License v3.0 (`AGPL-3.0-only`)](../LICENSE)에 따라 배포되는 무료 오픈소스 자유 소프트웨어입니다(유료 장벽·텔레메트리 없음). 이름 및 마스코트 규정은 [TRADEMARKS.md](../TRADEMARKS.md)를 확인하세요.
+HogWatch macOS(`Sources/`)와 Linux(`linux/`)는 [GNU Affero General Public License v3.0 (`AGPL-3.0-only`)](../LICENSE)에 따라 무료 배포되며 텔레메트리가 없습니다. Windows(`windows/` 서브모듈 → [`TheLastSheep/Argus`](https://github.com/TheLastSheep/Argus))는 [Ray-lea/Argus](https://github.com/Ray-lea/Argus)(`© 2026 Argus contributors`) 파생으로 상류 [`GNU AGPL-3.0-or-later`](../windows/LICENSE) 및 [`THIRD-PARTY-NOTICES.txt`](../windows/THIRD-PARTY-NOTICES.txt)를 유지합니다. 이름 및 마스코트 규정은 [TRADEMARKS.md](../TRADEMARKS.md)를 확인하세요.
 
 <div align="center">
 <br>

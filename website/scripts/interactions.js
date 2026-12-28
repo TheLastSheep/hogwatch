@@ -310,7 +310,7 @@
     const cliTemplates = {
       mac: "brew install --cask thelastsheep/tap/hogwatch",
       win: "scoop bucket add thelastsheep https://github.com/TheLastSheep/scoop-bucket && scoop install thelastsheep/hogwatch",
-      linux: "cd windows && cargo build --release -p hogwatch-app"
+      linux: "cd linux && cargo build --release -p hogwatch-app"
     };
     document.querySelectorAll("[data-cli-os]").forEach((btn) => {
       btn.addEventListener("click", () => {
