@@ -49,7 +49,8 @@ jobs:
 
       - name: Setup Rust toolchain from windows/.rust-version
         run: |
-          $toolchain = "$(Get-Content .rust-version -Raw).Trim()-${{ matrix.host }}"
+          $ver = (Get-Content .rust-version -Raw).Trim()
+          $toolchain = "$ver-${{ matrix.host }}"
           rustup toolchain install $toolchain --profile minimal --no-self-update
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           rustup default $toolchain

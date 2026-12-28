@@ -34,7 +34,8 @@ jobs:
 
       - name: Setup Rust toolchain from windows/.rust-version
         run: |
-          $toolchain = "$(Get-Content .rust-version -Raw).Trim()-x86_64-pc-windows-msvc"
+          $ver = (Get-Content .rust-version -Raw).Trim()
+          $toolchain = "$ver-x86_64-pc-windows-msvc"
           rustup toolchain install $toolchain --profile minimal --no-self-update
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           rustup default $toolchain
