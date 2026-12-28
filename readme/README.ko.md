@@ -150,18 +150,14 @@ macOS <code>launchd</code>, Windows <code>SCM</code> 서비스·레지스트리�
 
 [GitHub Releases](https://github.com/TheLastSheep/hogwatch/releases/latest)에서 아키텍처별 사전 빌드 바이너리와 `SHA256SUMS.txt`를 다운로드하거나 [공식 웹사이트](https://thelastsheep.github.io/hogwatch/)에서 데모를 체험하세요.
 
-**패키지 매니저로 간편 설치 (macOS & Windows):**
+**패키지 매니저로 간편 설치 (macOS):**
 
 ```bash
 # macOS (Apple Silicon & Intel · Homebrew)
 brew install --cask thelastsheep/tap/hogwatch
 ```
 
-```powershell
-# Windows 10/11 (Scoop · 현재 v1.0.0 패키지; 향후 빌드는 Argus 포크로 전환)
-scoop bucket add thelastsheep https://github.com/TheLastSheep/scoop-bucket
-scoop install thelastsheep/hogwatch
-```
+> **Windows 10/11 (`x64` & `ARM64`):** 기존 자체 빌드 Windows 배포(`v1.0.0`)는 종료·아카이브되었습니다. Windows 버전은 [Ray-lea/Argus](https://github.com/Ray-lea/Argus) 포크인 [`windows/`](../windows) 서브모듈([`TheLastSheep/Argus`](https://github.com/TheLastSheep/Argus))을 사용합니다.
 
 | 플랫폼 | 타겟 아키텍처 | 소스 디렉터리 | 스택 및 지원 범위 |
 | --- | --- | --- | --- |

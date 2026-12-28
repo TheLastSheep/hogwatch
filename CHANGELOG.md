@@ -12,6 +12,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Windows backend switched to [`TheLastSheep/Argus`](https://github.com/TheLastSheep/Argus) fork submodule (`windows/`)**: Derived from [Ray-lea/Argus](https://github.com/Ray-lea/Argus) (`© 2026 Argus contributors`, `GNU AGPL-3.0-or-later`, Rust + GPUI Kit, `x64` & `ARM64`). Removed Windows `x86` (32-bit) CI/release matrix entry and `spec/windows-cleanroom-prompt.md`.
 - **Relocated Linux Rust workspace to `linux/`**: Moved the existing 5-crate `egui`/`eframe` workspace from `windows/` to `linux/` (`AGPL-3.0-only`) and updated `linux-ci.yml`, `release.yml`, READMEs, website, and docs accordingly.
 
+### Removed
+- **Retired legacy self-built Windows distribution**: Deleted `hogwatch-windows-x86_64.exe`, `hogwatch-windows-i686.exe`, and `hogwatch-windows-aarch64.exe` from `v1.0.0` and `v0.1.0` releases (regenerated `SHA256SUMS.txt` with macOS & Linux checksums), withdrew Winget PR `microsoft/winget-pkgs#512759`, and removed/archived `TheLastSheep/scoop-bucket`.
+- **Stripped unused Win32/Named Pipe code from `linux/`**: Deleted `win32/`, `win_pipe*.rs`, `win32_live_tests.rs`, `win_pipe_tests.rs`, `build.rs`, and `hogwatch.exe.manifest`, along with `windows` and `raw-window-handle` Cargo dependencies and `#[cfg(windows)]` branches.
+
 ---
 
 ## [1.0.0] - 2026-12-16

@@ -1,4 +1,4 @@
-//! HogWatch native Windows telemetry collectors and control actions (Win32/NTAPI/PDH/DXGI/SCM/RM).
+//! HogWatch native Linux and cross-platform telemetry collectors and control actions.
 
 pub mod compat;
 pub mod error;
@@ -11,8 +11,6 @@ mod mock_seed_hw;
 mod mock_seed_procs;
 mod mock_seed_sys;
 pub mod traits;
-#[cfg(windows)]
-pub mod win32;
 
 pub use compat::{
     current_process_arch, format_host_architecture, host_supports_system_backdrop,
@@ -30,17 +28,8 @@ pub use traits::{
     StartupScanner, SystemBackend, TelemetryProvider, WindowBackdropController,
     WindowsBackdropKind, WindowsPriorityClass,
 };
-#[cfg(windows)]
-pub use win32::Win32SystemBackend;
 
-/// Expands `%VAR%` environment placeholders using native `ExpandEnvironmentStringsW` on Windows.
+/// Expands `%VAR%` environment placeholders (pass-through outside legacy Windows backends).
 pub fn expand_windows_env_vars(input: &str) -> String {
-    #[cfg(windows)]
-    {
-        win32::util::expand_env_strings(input)
-    }
-    #[cfg(not(windows))]
-    {
-        input.to_string()
-    }
+    input.to_string()
 }

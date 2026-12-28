@@ -418,18 +418,10 @@ pub fn startup_target_exists(item: &StartupItem) -> bool {
     if trimmed.is_empty() {
         return false;
     }
-    #[cfg(windows)]
-    {
-        let expanded = hogwatch_win_sys::expand_windows_env_vars(trimmed);
-        Path::new(&expanded).exists()
-    }
-    #[cfg(not(windows))]
-    {
-        if trimmed.starts_with('/') {
-            Path::new(trimmed).exists()
-        } else {
-            !trimmed.to_ascii_lowercase().contains("missing")
-        }
+    if trimmed.starts_with('/') {
+        Path::new(trimmed).exists()
+    } else {
+        !trimmed.to_ascii_lowercase().contains("missing")
     }
 }
 

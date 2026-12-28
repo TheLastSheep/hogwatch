@@ -1,12 +1,8 @@
-# cargo-deny v2 policy for HogWatch Windows Rust workspace
+# cargo-deny v2 policy for HogWatch Linux Rust workspace
 # See ../spec/README.md ("Rust Dependency License Policy & Redlines")
 
 [graph]
 targets = [
-    "x86_64-pc-windows-msvc",
-    "i686-pc-windows-msvc",
-    "aarch64-pc-windows-msvc",
-    "arm64ec-pc-windows-msvc",
     "aarch64-apple-darwin",
     "x86_64-apple-darwin",
     "x86_64-unknown-linux-gnu",

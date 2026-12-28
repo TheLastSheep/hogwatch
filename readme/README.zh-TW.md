@@ -150,18 +150,14 @@
 
 前往 [GitHub Releases](https://github.com/TheLastSheep/hogwatch/releases/latest) 下載各平台預編譯執行檔與 `SHA256SUMS.txt` 校驗檔，或於 [官方網站](https://thelastsheep.github.io/hogwatch/) 線上互動預覽。
 
-**套件管理器一鍵安裝（macOS & Windows）：**
+**套件管理器一鍵安裝（macOS）：**
 
 ```bash
 # macOS (Apple Silicon & Intel · Homebrew)
 brew install --cask thelastsheep/tap/hogwatch
 ```
 
-```powershell
-# Windows 10/11 (Scoop · 目前 v1.0.0 歷史套件；後續版本將切換至 Argus 分支建置)
-scoop bucket add thelastsheep https://github.com/TheLastSheep/scoop-bucket
-scoop install thelastsheep/hogwatch
-```
+> **Windows 10/11（`x64` & `ARM64`）：** 舊版自研獨立 Windows 套件（`v1.0.0`）已下線封存，Windows 端現已切換至基於 [Ray-lea/Argus](https://github.com/Ray-lea/Argus) 的 [`windows/`](../windows) 子模組（[`TheLastSheep/Argus`](https://github.com/TheLastSheep/Argus)）。
 
 | 平台 | 目標架構 | 原始碼目錄 | 執行後端與系統需求 |
 | --- | --- | --- | --- |

@@ -150,18 +150,14 @@ Driven by [`spec/theme-tokens.json`](spec/theme-tokens.json) for consistent pale
 
 Download pre-built binaries and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/TheLastSheep/hogwatch/releases/latest), or explore interactive demos on the [Official Website](https://thelastsheep.github.io/hogwatch/).
 
-**Package Managers (macOS & Windows):**
+**Package Manager (macOS):**
 
 ```bash
 # macOS (Apple Silicon & Intel via Homebrew)
 brew install --cask thelastsheep/tap/hogwatch
 ```
 
-```powershell
-# Windows 10/11 (x64 & ARM64 via Scoop; v1.0.0 legacy release, future builds track Argus fork)
-scoop bucket add thelastsheep https://github.com/TheLastSheep/scoop-bucket
-scoop install thelastsheep/hogwatch
-```
+> **Windows 10/11 (`x64` & `ARM64`):** Legacy standalone Windows builds (`v1.0.0`) have been retired. Windows now tracks our fork of [Ray-lea/Argus](https://github.com/Ray-lea/Argus) at [`windows/`](windows) ([`TheLastSheep/Argus`](https://github.com/TheLastSheep/Argus)).
 
 | Platform | Target | Source Dir | Stack & OS Support |
 | --- | --- | --- | --- |

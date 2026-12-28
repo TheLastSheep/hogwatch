@@ -8,7 +8,7 @@ publish = false
 
 [features]
 default = []
-# Enables eframe's DirectX 12 / Vulkan / WARP wgpu backend (useful on Win10/11 ARM without OpenGL ICD)
+# Enables eframe's wgpu backend (Vulkan / software fallback on Linux)
 wgpu-renderer = ["eframe/wgpu"]
 
 [dependencies]
@@ -24,9 +24,6 @@ serde_json = { workspace = true }
 thiserror = { workspace = true }
 tray-icon = { workspace = true }
 uuid = { workspace = true }
-
-[target.'cfg(windows)'.dependencies]
-raw-window-handle = { workspace = true }
 
 [dev-dependencies]
 tempfile = { workspace = true }

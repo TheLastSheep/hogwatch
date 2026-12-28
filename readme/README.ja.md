@@ -150,18 +150,14 @@ macOS <code>launchd</code>、Windows <code>SCM</code> サービス＆タスク�
 
 [GitHub Releases](https://github.com/TheLastSheep/hogwatch/releases/latest) から各 OS 向けビルド済みバイナリと `SHA256SUMS.txt` を入手できるほか、[公式ウェブサイト](https://thelastsheep.github.io/hogwatch/) でもインタラクティブデモを体験できます。
 
-**パッケージマネージャーでインストール（macOS & Windows）：**
+**パッケージマネージャーでインストール（macOS）：**
 
 ```bash
 # macOS (Apple Silicon & Intel · Homebrew)
 brew install --cask thelastsheep/tap/hogwatch
 ```
 
-```powershell
-# Windows 10/11 (Scoop · 現行 v1.0.0 パッケージ；今後のビルドは Argus フォーク準拠)
-scoop bucket add thelastsheep https://github.com/TheLastSheep/scoop-bucket
-scoop install thelastsheep/hogwatch
-```
+> **Windows 10/11（`x64` & `ARM64`）：** 旧版の独自 Windows ビルド（`v1.0.0`）は廃止・アーカイブされました。Windows 版は [Ray-lea/Argus](https://github.com/Ray-lea/Argus) のフォークである [`windows/`](../windows) サブモジュール（[`TheLastSheep/Argus`](https://github.com/TheLastSheep/Argus)）をご利用ください。
 
 | プラットフォーム | ターゲット | ソースディレクトリ | スタック＆対応詳細 |
 | --- | --- | --- | --- |

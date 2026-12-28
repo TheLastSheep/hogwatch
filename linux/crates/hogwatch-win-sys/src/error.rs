@@ -79,14 +79,4 @@ impl WinSysError {
     pub fn pdh(operation: &'static str, status: u32) -> Self {
         Self::Pdh { operation, status }
     }
-
-    /// Converts a `windows::core::Error` into a structured [`WinSysError`].
-    #[cfg(windows)]
-    pub fn from_windows_error(operation: &'static str, err: windows::core::Error) -> Self {
-        let code = err.code().0;
-        if let Some(win32) = windows::Win32::Foundation::WIN32_ERROR::from_error(&err) {
-            return Self::win32(operation, win32.0, err.message());
-        }
-        Self::hresult(operation, code, err.message())
-    }
 }

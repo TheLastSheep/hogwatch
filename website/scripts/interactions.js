@@ -309,7 +309,7 @@
     const cliCode = document.getElementById("buildCmdCode");
     const cliTemplates = {
       mac: "brew install --cask thelastsheep/tap/hogwatch",
-      win: "scoop bucket add thelastsheep https://github.com/TheLastSheep/scoop-bucket && scoop install thelastsheep/hogwatch",
+      win: "git submodule update --init --recursive && cd windows && node scripts/build.mjs --arch x64",
       linux: "cd linux && cargo build --release -p hogwatch-app"
     };
     document.querySelectorAll("[data-cli-os]").forEach((btn) => {

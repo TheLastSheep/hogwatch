@@ -11,16 +11,10 @@ pub mod stdio;
 pub mod tools;
 mod tools_history;
 mod tools_live;
-#[cfg(not(windows))]
 pub mod unix_ipc;
-#[cfg(windows)]
-pub mod win_pipe;
-#[cfg(windows)]
-mod win_pipe_io;
 
 pub use error::McpError;
 pub use host::{dispatch_envelope, McpHostState};
-#[cfg(not(windows))]
 pub use ipc::try_acquire_single_instance_at;
 pub use ipc::{
     start_ipc_server, try_acquire_single_instance, windows_instance_mutex_name, windows_pipe_name,

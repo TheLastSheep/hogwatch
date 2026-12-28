@@ -100,14 +100,7 @@ pub fn format_host_architecture(native_arch: &str, process_arch: &str) -> String
     format!("{native_arch} ({process_arch} emulated/WOW64)")
 }
 
-/// Returns whether the current host supports translucent DWM window backdrops (Win11 22H2+ on Windows).
+/// Returns whether the current host supports translucent native window backdrops.
 pub fn host_supports_system_backdrop() -> bool {
-    #[cfg(windows)]
-    {
-        supports_system_backdrop(crate::win32::util::read_windows_build_number())
-    }
-    #[cfg(not(windows))]
-    {
-        cfg!(target_os = "macos")
-    }
+    cfg!(target_os = "macos")
 }

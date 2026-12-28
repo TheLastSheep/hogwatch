@@ -282,15 +282,11 @@ impl<T> SystemBackend for T where
 
 /// Instantiates the platform-appropriate [`SystemBackend`] implementation.
 pub fn create_platform_backend() -> Box<dyn SystemBackend> {
-    #[cfg(windows)]
-    {
-        Box::new(crate::win32::Win32SystemBackend::new())
-    }
     #[cfg(target_os = "linux")]
     {
         Box::new(crate::linux::LinuxSystemBackend::new())
     }
-    #[cfg(not(any(windows, target_os = "linux")))]
+    #[cfg(not(target_os = "linux"))]
     {
         Box::new(crate::mock::MockSystemBackend::new())
     }

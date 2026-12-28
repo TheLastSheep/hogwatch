@@ -1,5 +1,3 @@
-#![cfg(not(windows))]
-
 use std::io::Cursor;
 use std::os::unix::fs::PermissionsExt;
 use std::sync::Arc;

@@ -14,12 +14,7 @@ hogwatch-model = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
-
-[target.'cfg(not(windows))'.dependencies]
 tokio = { workspace = true }
-
-[target.'cfg(windows)'.dependencies]
-windows = { workspace = true }
 
 [dev-dependencies]
 hogwatch-win-sys = { workspace = true }

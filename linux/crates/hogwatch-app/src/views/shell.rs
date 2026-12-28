@@ -390,17 +390,6 @@ pub fn apply_native_backdrop_if_needed(
     }
 }
 
-#[cfg(windows)]
-fn current_native_hwnd(frame: &eframe::Frame) -> Option<isize> {
-    use raw_window_handle::{HasWindowHandle, RawWindowHandle};
-    let handle = frame.window_handle().ok()?;
-    match handle.as_raw() {
-        RawWindowHandle::Win32(win32) => Some(win32.hwnd.get()),
-        _ => None,
-    }
-}
-
-#[cfg(not(windows))]
 fn current_native_hwnd(_frame: &eframe::Frame) -> Option<isize> {
     None
 }
