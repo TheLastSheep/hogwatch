@@ -137,16 +137,8 @@ jobs:
           if-no-files-found: error
 
   build-macos:
-    name: Build macOS (${{ matrix.arch }})
-    runs-on: macos-15
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - arch: arm64
-            asset: HogWatch-macos-arm64.zip
-          - arch: x86_64
-            asset: HogWatch-macos-x86_64.zip
+    name: Build, Sign & Notarize macOS (arm64 & x86_64)
+    runs-on: macos-15-intel
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -203,40 +195,43 @@ jobs:
           security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
           security find-identity -v -p codesigning "$KEYCHAIN_PATH"
 
-      - name: Build and sign HogWatch.app (${{ matrix.arch }})
+      - name: Build, sign, notarize, staple, and archive macOS (arm64 & x86_64)
         env:
           DEVELOPER_ID_APP: ${{ env.HAS_MACOS_SIGNING == 'true' && secrets.APPLE_SIGNING_IDENTITY || '' }}
-        run: |
-          bash scripts/build-app.sh --arch "${{ matrix.arch }}" --version "${{ steps.ver.outputs.version }}"
-          lipo -info dist/HogWatch.app/Contents/MacOS/HogWatch | grep -q "${{ matrix.arch }}"
-          if [[ "${HAS_MACOS_SIGNING}" == "true" ]]; then
-            codesign --verify --deep --strict --verbose=2 dist/HogWatch.app
-          fi
-
-      - name: Notarize and staple HogWatch.app (${{ matrix.arch }})
-        if: env.HAS_MACOS_SIGNING == 'true' && env.HAS_MACOS_NOTARY == 'true'
-        env:
           APPLE_ASC_API_KEY_BASE64: ${{ secrets.APPLE_ASC_API_KEY_BASE64 }}
           APPLE_ASC_API_KEY_ID: ${{ secrets.APPLE_ASC_API_KEY_ID }}
           APPLE_ASC_API_ISSUER_ID: ${{ secrets.APPLE_ASC_API_ISSUER_ID }}
         run: |
+          set -euo pipefail
           umask 077
           API_KEY_PATH="$RUNNER_TEMP/AuthKey.p8"
-          NOTARIZE_ZIP="$RUNNER_TEMP/HogWatch-notarize.zip"
-          printf '%s' "$APPLE_ASC_API_KEY_BASE64" | base64 --decode > "$API_KEY_PATH"
-          chmod 600 "$API_KEY_PATH"
-          ditto -c -k --sequesterRsrc --keepParent dist/HogWatch.app "$NOTARIZE_ZIP"
-          xcrun notarytool submit "$NOTARIZE_ZIP" \
-            --key "$API_KEY_PATH" \
-            --key-id "$APPLE_ASC_API_KEY_ID" \
-            --issuer "$APPLE_ASC_API_ISSUER_ID" \
-            --wait
-          xcrun stapler staple dist/HogWatch.app
-          xcrun stapler validate dist/HogWatch.app
-          spctl -a -vvv -t exec dist/HogWatch.app
-
-      - name: Archive ${{ matrix.asset }}
-        run: ditto -c -k --sequesterRsrc --keepParent dist/HogWatch.app "${{ matrix.asset }}"
+          if [[ "${HAS_MACOS_SIGNING}" == "true" && "${HAS_MACOS_NOTARY}" == "true" ]]; then
+            printf '%s' "$APPLE_ASC_API_KEY_BASE64" | base64 --decode > "$API_KEY_PATH"
+            chmod 600 "$API_KEY_PATH"
+          fi
+          for arch in arm64 x86_64; do
+            echo "=== Processing macOS ${arch} ==="
+            rm -rf dist/HogWatch.app "HogWatch-macos-${arch}.zip"
+            bash scripts/build-app.sh --arch "$arch" --version "${{ steps.ver.outputs.version }}"
+            lipo -info dist/HogWatch.app/Contents/MacOS/HogWatch | grep -q "$arch"
+            if [[ "${HAS_MACOS_SIGNING}" == "true" ]]; then
+              codesign --verify --deep --strict --verbose=2 dist/HogWatch.app
+            fi
+            if [[ "${HAS_MACOS_SIGNING}" == "true" && "${HAS_MACOS_NOTARY}" == "true" ]]; then
+              NOTARIZE_ZIP="$RUNNER_TEMP/HogWatch-${arch}-notarize.zip"
+              rm -f "$NOTARIZE_ZIP"
+              ditto -c -k --sequesterRsrc --keepParent dist/HogWatch.app "$NOTARIZE_ZIP"
+              xcrun notarytool submit "$NOTARIZE_ZIP" \
+                --key "$API_KEY_PATH" \
+                --key-id "$APPLE_ASC_API_KEY_ID" \
+                --issuer "$APPLE_ASC_API_ISSUER_ID" \
+                --wait
+              xcrun stapler staple dist/HogWatch.app
+              xcrun stapler validate dist/HogWatch.app
+              spctl -a -vvv -t exec dist/HogWatch.app
+            fi
+            ditto -c -k --sequesterRsrc --keepParent dist/HogWatch.app "HogWatch-macos-${arch}.zip"
+          done
 
       - name: Cleanup ephemeral signing files
         if: always()
@@ -244,13 +239,20 @@ jobs:
           if [[ -f "$RUNNER_TEMP/app-signing.keychain-db" ]]; then
             security delete-keychain "$RUNNER_TEMP/app-signing.keychain-db" || true
           fi
-          rm -f "$RUNNER_TEMP/dev_id.p12" "$RUNNER_TEMP/AuthKey.p8" "$RUNNER_TEMP/HogWatch-notarize.zip"
+          rm -f "$RUNNER_TEMP/dev_id.p12" "$RUNNER_TEMP/AuthKey.p8" "$RUNNER_TEMP"/HogWatch-*-notarize.zip
 
-      - name: Upload ${{ matrix.asset }}
+      - name: Upload HogWatch-macos-arm64.zip
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.asset }}
-          path: ${{ matrix.asset }}
+          name: HogWatch-macos-arm64.zip
+          path: HogWatch-macos-arm64.zip
+          if-no-files-found: error
+
+      - name: Upload HogWatch-macos-x86_64.zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: HogWatch-macos-x86_64.zip
+          path: HogWatch-macos-x86_64.zip
           if-no-files-found: error
 
   publish-release:
