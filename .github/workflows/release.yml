@@ -11,6 +11,11 @@ on:
         required: true
         default: "v1.0.0"
         type: string
+      macos_only:
+        description: "Rebuild and upload only signed/notarized macOS assets (preserves existing non-macOS release assets)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -18,6 +23,7 @@ permissions:
 jobs:
   build-windows:
     name: Build Windows (${{ matrix.arch }})
+    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.macos_only }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     defaults:
@@ -77,6 +83,7 @@ jobs:
 
   build-linux:
     name: Build Linux (${{ matrix.target }})
+    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.macos_only }}
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -249,6 +256,7 @@ jobs:
   publish-release:
     name: Publish GitHub Release
     needs: [build-windows, build-linux, build-macos]
+    if: ${{ always() && needs.build-macos.result == 'success' && ((github.event_name == 'workflow_dispatch' && inputs.macos_only) || (needs.build-windows.result == 'success' && needs.build-linux.result == 'success')) }}
     runs-on: ubuntu-latest
     steps:
       - name: Download build artifacts
@@ -259,20 +267,44 @@ jobs:
 
       - name: Generate SHA256SUMS.txt
         working-directory: release-assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          MACOS_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.macos_only || false }}
         run: |
-          sha256sum HogWatch-macos-arm64.zip \
-            HogWatch-macos-x86_64.zip \
-            hogwatch-windows-x86_64.exe \
-            hogwatch-windows-aarch64.exe \
-            hogwatch-linux-x86_64.tar.gz \
-            hogwatch-linux-aarch64.tar.gz > SHA256SUMS.txt
+          if [[ "$MACOS_ONLY" == "true" ]]; then
+            sha256sum HogWatch-macos-arm64.zip HogWatch-macos-x86_64.zip > SHA256SUMS.mac.txt
+            if gh release download "$TAG" --repo "${{ github.repository }}" -p SHA256SUMS.txt -O SHA256SUMS.prev.txt 2>/dev/null; then
+              grep -v 'HogWatch-macos-.*\.zip' SHA256SUMS.prev.txt > SHA256SUMS.other.txt || true
+              cat SHA256SUMS.mac.txt SHA256SUMS.other.txt > SHA256SUMS.txt
+              rm -f SHA256SUMS.prev.txt SHA256SUMS.other.txt
+            else
+              mv SHA256SUMS.mac.txt SHA256SUMS.txt
+            fi
+            rm -f SHA256SUMS.mac.txt
+            grep -q 'HogWatch-macos-arm64.zip' SHA256SUMS.txt
+            grep -q 'HogWatch-macos-x86_64.zip' SHA256SUMS.txt
+          else
+            sha256sum HogWatch-macos-arm64.zip \
+              HogWatch-macos-x86_64.zip \
+              hogwatch-windows-x86_64.exe \
+              hogwatch-windows-aarch64.exe \
+              hogwatch-linux-x86_64.tar.gz \
+              hogwatch-linux-aarch64.tar.gz > SHA256SUMS.txt
+          fi
 
       - name: Create or update GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          MACOS_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.macos_only || false }}
         run: |
-          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+          if [[ "$MACOS_ONLY" == "true" ]]; then
+            gh release upload "$TAG" --repo "${{ github.repository }}" --clobber \
+              release-assets/HogWatch-macos-arm64.zip \
+              release-assets/HogWatch-macos-x86_64.zip \
+              release-assets/SHA256SUMS.txt
+          elif gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
             gh release upload "$TAG" --repo "${{ github.repository }}" --clobber \
               release-assets/HogWatch-macos-arm64.zip \
               release-assets/HogWatch-macos-x86_64.zip \
