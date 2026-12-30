@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- **Automated Homebrew Tap sync**: Added `update-homebrew-tap` job to [`.github/workflows/release.yml`](.github/workflows/release.yml) using a scoped write Deploy Key (`HOMEBREW_TAP_DEPLOY_KEY`) to verify release URLs and update `TheLastSheep/homebrew-tap` (`Casks/hogwatch.rb`) automatically on stable releases.
 - **Automated macOS Developer ID signing & Apple notarization**: Updated [`.github/workflows/release.yml`](.github/workflows/release.yml) (`build-macos`) to import the Developer ID Application certificate into an ephemeral keychain, sign with hardened runtime + timestamp, submit to Apple Notary Service (`notarytool`), staple the ticket, verify via `spctl`, and archive after stapling (with graceful ad-hoc fallback when signing secrets are absent).
 
 ### Changed

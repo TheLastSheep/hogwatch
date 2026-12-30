@@ -327,3 +327,76 @@ jobs:
               release-assets/hogwatch-linux-aarch64.tar.gz \
               release-assets/SHA256SUMS.txt
           fi
+
+  update-homebrew-tap:
+    name: Update Homebrew Tap
+    needs: [publish-release]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resolve version and check tap credentials
+        env:
+          HOMEBREW_TAP_DEPLOY_KEY: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
+        run: |
+          TAG="${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
+          VERSION="${TAG#v}"
+          echo "TAG=${TAG}" >> "$GITHUB_ENV"
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+          if [[ -z "$HOMEBREW_TAP_DEPLOY_KEY" ]]; then
+            echo "SHOULD_SYNC=false" >> "$GITHUB_ENV"
+            echo "::notice::HOMEBREW_TAP_DEPLOY_KEY is not configured; skipping Homebrew tap sync."
+          elif [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "SHOULD_SYNC=false" >> "$GITHUB_ENV"
+            echo "::notice::Tag ${TAG} is not a stable semver release; skipping Homebrew tap sync."
+          else
+            echo "SHOULD_SYNC=true" >> "$GITHUB_ENV"
+          fi
+
+      - name: Download macOS release artifacts
+        if: env.SHOULD_SYNC == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: HogWatch-macos-*.zip
+          path: release-assets
+          merge-multiple: true
+
+      - name: Checkout TheLastSheep/homebrew-tap
+        if: env.SHOULD_SYNC == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: TheLastSheep/homebrew-tap
+          ref: main
+          ssh-key: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
+          path: homebrew-tap
+
+      - name: Update Casks/hogwatch.rb, validate, and push
+        if: env.SHOULD_SYNC == 'true'
+        run: |
+          set -euo pipefail
+          ARM_SHA="$(sha256sum release-assets/HogWatch-macos-arm64.zip | awk '{print $1}')"
+          INTEL_SHA="$(sha256sum release-assets/HogWatch-macos-x86_64.zip | awk '{print $1}')"
+          for arch in arm64 x86_64; do
+            url="https://github.com/TheLastSheep/hogwatch/releases/download/${TAG}/HogWatch-macos-${arch}.zip"
+            curl -fsIL --retry 3 --retry-delay 3 "$url" >/dev/null
+          done
+          python3 - "$VERSION" "$ARM_SHA" "$INTEL_SHA" homebrew-tap/Casks/hogwatch.rb <<'PY'
+          import pathlib, re, sys
+          version, arm_sha, intel_sha, cask_path = sys.argv[1:5]
+          p = pathlib.Path(cask_path)
+          text = p.read_text(encoding="utf-8")
+          text, n_ver = re.subn(r'(^\s*version\s+)"[^"]+"', rf'\1"{version}"', text, flags=re.M)
+          text, n_arm = re.subn(r'(arm:\s+)"[0-9a-f]{64}"', rf'\1"{arm_sha}"', text)
+          text, n_intel = re.subn(r'(intel:\s+)"[0-9a-f]{64}"', rf'\1"{intel_sha}"', text)
+          assert (n_ver, n_arm, n_intel) == (1, 1, 1), f"Unexpected counts: {(n_ver, n_arm, n_intel)}"
+          p.write_text(text, encoding="utf-8")
+          PY
+          ruby -c homebrew-tap/Casks/hogwatch.rb
+          cd homebrew-tap
+          if git diff --quiet Casks/hogwatch.rb; then
+            echo "Casks/hogwatch.rb already up to date for ${VERSION}."
+            exit 0
+          fi
+          git diff Casks/hogwatch.rb
+          git add Casks/hogwatch.rb
+          git -c user.name="TheLastSheep" -c user.email="90374775+TheLastSheep@users.noreply.github.com" \
+            commit -m "$(printf 'chore(cask): update hogwatch to %s\n\nAI-Co-Authored-By: Antigravity' "$VERSION")"
+          git push origin main
